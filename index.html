@@ -800,11 +800,18 @@
      Каждый раздел — панель на точечном фоне: точки видны только в полях
      и зазорах, под текстом фон ровный. */
   @media (min-width:1000px){
-    body{--dot:#D9D4C8; --panel-line:var(--line);}
-    body.dark{--dot:#262D38; --panel-line:var(--line);}
+    /* Узор фона — полупрозрачный --ink поверх --bg, поэтому остаётся едва
+       заметным на любом цвете из палитры K2b. Выбор узора — body[data-bgp]
+       (только ≥1024, ставит applyColors); без атрибута — точки. */
+    body{--dot:color-mix(in srgb, var(--ink) 15%, transparent); --rule:color-mix(in srgb, var(--ink) 7%, transparent); --panel-line:var(--line);}
+    body.dark{--dot:color-mix(in srgb, var(--ink) 10%, transparent); --rule:color-mix(in srgb, var(--ink) 6%, transparent); --panel-line:var(--line);}
+    body, .bgp-sw[data-bgp="dots"]{--bgp-img:radial-gradient(var(--dot) 1.1px, transparent 1.3px); --bgp-size:22px 22px;}
+    body[data-bgp="lines"], .bgp-sw[data-bgp="lines"]{--bgp-img:linear-gradient(var(--rule) 1px, transparent 1px); --bgp-size:100% 28px;}
+    body[data-bgp="grid"], .bgp-sw[data-bgp="grid"]{--bgp-img:linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); --bgp-size:22px 22px;}
+    body[data-bgp="solid"], .bgp-sw[data-bgp="solid"]{--bgp-img:none;}
     body:not(.topic-open){
-      background-image:radial-gradient(var(--dot) 1.1px, transparent 1.3px);
-      background-size:22px 22px;
+      background-image:var(--bgp-img);
+      background-size:var(--bgp-size);
     }
     .settings-bar, .blockbar{max-width:1152px;}
     #home.active{
@@ -1012,6 +1019,17 @@
     .color-pop label{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0;}
     .color-pop input[type=color]{width:46px; height:28px; padding:0; border:1.5px solid var(--line-strong); border-radius:6px; background:none; cursor:pointer;}
     .color-pop button{margin-top:6px; background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; padding:2px 0;}
+    .color-pop .bgp-title{margin:12px 0 6px;}
+    .color-pop .bgp-row{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;}
+    .color-pop .bgp-row button{margin:0; padding:0; text-decoration:none; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:0.74rem;}
+    .color-pop .bgp-row button[aria-pressed="true"]{color:var(--ink); font-weight:600;}
+    .bgp-sw{display:block; width:100%; height:32px; border-radius:6px; border:1.5px solid var(--line-strong); background-color:var(--bg);
+      background-image:var(--bgp-img); background-size:var(--bgp-size); --dot:color-mix(in srgb, var(--ink) 30%, transparent); --rule:color-mix(in srgb, var(--ink) 16%, transparent);}
+    .bgp-sw[data-bgp="dots"]{--bgp-size:9px 9px;}
+    .bgp-sw[data-bgp="lines"]{--bgp-size:100% 9px;}
+    .bgp-sw[data-bgp="grid"]{--bgp-size:9px 9px;}
+    .color-pop .bgp-row button[aria-pressed="true"] .bgp-sw{border-color:var(--negiz); box-shadow:0 0 0 1.5px var(--negiz);}
+    .color-pop .bgp-row button:focus-visible{outline:2px solid var(--negiz); outline-offset:2px; border-radius:6px;}
     /* Список тем на главной живёт в левой панели — второй раз в центре он только шумит. */
     #home .sec-block, #home .reset-row{display:none !important;}
     /* Без блоков Құралдар остаётся один: во всю ширину, строки в две колонки. */
@@ -1324,7 +1342,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-05.2";
+var APP_VERSION = "2026-12-05.3";
 </script>
 
 <script>
@@ -11956,6 +11974,16 @@ var APP_VERSION = "2026-12-05.2";
     var st = document.body.style;
     if(c.bg) st.setProperty("--bg", c.bg); else st.removeProperty("--bg");
     if(c.side) st.setProperty("--side-bg", c.side); else st.removeProperty("--side-bg");
+    var p = isLaptop() ? loadBgPattern() : "dots";
+    if(p !== "dots") document.body.setAttribute("data-bgp", p); else document.body.removeAttribute("data-bgp");
+  }
+  // Узор фона — один на обе темы (цвет линий и так берётся из --ink темы).
+  var BGP_KEY = "kkBgPatV1";
+  var BGP_LIST = [["dots", "Точки"], ["lines", "Линейка"], ["grid", "Клетка"], ["solid", "Сплошной"]];
+  function loadBgPattern(){
+    var v = null;
+    try{ v = localStorage.getItem(BGP_KEY); }catch(e){}
+    return BGP_LIST.some(function(x){ return x[0] === v; }) ? v : "dots";
   }
   // --side-bg у «Жалғау» — color-mix от канвы, поэтому значение для поля
   // берём из готового цвета элемента (rgb или color(srgb …)), а не из переменной.
@@ -11975,8 +12003,15 @@ var APP_VERSION = "2026-12-05.2";
     pop.innerHTML = '<b>Цвета</b><small>' + (dark ? "для тёмной темы" : "для светлой темы") + ' · у каждой темы свои</small>' +
       '<label>Левая панель<input type="color" data-ck="side"></label>' +
       '<label>Фон страницы<input type="color" data-ck="bg"></label>' +
+      '<div class="bgp-title" id="bgpTitle">Узор фона</div>' +
+      '<div class="bgp-row" role="group" aria-labelledby="bgpTitle">' +
+      BGP_LIST.map(function(x){
+        return '<button type="button" data-bgp-pick="' + x[0] + '" aria-pressed="false"><span class="bgp-sw" data-bgp="' + x[0] + '" aria-hidden="true"></span>' + x[1] + '</button>';
+      }).join("") + '</div>' +
       '<button type="button" data-ck="reset">Сбросить</button>';
     function fill(){
+      var cur = loadBgPattern();
+      pop.querySelectorAll("[data-bgp-pick]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.bgpPick === cur ? "true" : "false"); });
       pop.querySelector('[data-ck="side"]').value = colorHex(getComputedStyle(document.getElementById("side")).backgroundColor) || (dark ? "#0d1015" : "#e9e8e4");
       pop.querySelector('[data-ck="bg"]').value = colorHex(getComputedStyle(document.body).backgroundColor) || (dark ? "#11161c" : "#f6f5f1");
     }
@@ -11991,9 +12026,15 @@ var APP_VERSION = "2026-12-05.2";
       applyColors();
     });
     pop.addEventListener("click", function(e){
+      var pick = e.target.closest("[data-bgp-pick]");
+      if(pick){
+        try{ localStorage.setItem(BGP_KEY, pick.dataset.bgpPick); }catch(er){}
+        applyColors(); fill();
+        return;
+      }
       if(e.target.dataset.ck !== "reset") return;
       var all = loadColors(); delete all[themeKey()];
-      try{ localStorage.setItem(COLORS_KEY, JSON.stringify(all)); }catch(er){}
+      try{ localStorage.setItem(COLORS_KEY, JSON.stringify(all)); localStorage.removeItem(BGP_KEY); }catch(er){}
       applyColors(); fill();
     });
     pop.style.left = (document.getElementById("side").offsetWidth + 10) + "px";
