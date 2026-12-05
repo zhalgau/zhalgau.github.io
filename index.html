@@ -1217,6 +1217,27 @@
   .part-acts .btn{min-height:38px; padding:8px 16px;}
   .part-sum{margin:0 0 8px; padding-left:18px; font-family:var(--font-ru); font-size:0.88rem; line-height:1.55;}
   .part-rise{font-family:var(--font-ru); font-size:0.9rem; font-weight:700; margin:0 0 4px;}
+
+  /* K5 · очередь повторения фраз. Карточка и поле — те же .part-*, что в «Участвовать»;
+     цвета — только токены K1. */
+  .fila-box{text-align:left;}
+  .fila-box .vocab-empty{margin:0 0 10px;}
+  .fila-box .part-card{margin:10px 0 0;}
+  .fila-step{font-family:var(--font-ru); font-size:0.8rem; font-weight:700; color:var(--muted); margin:0 0 6px;}
+  .fila-again{font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); margin:8px 0 0;}
+  .fila-ans{position:relative; font-family:var(--font-kk); font-size:1.2rem; font-weight:700; line-height:1.4; margin:2px 0 2px;}
+  .fila-ans .say{margin-left:6px; vertical-align:middle;}
+  .fila-tr{font-family:var(--font-ru); font-size:0.9rem; color:var(--ink); margin:0 0 6px;}
+  .fila-meta{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:4px 0 0; line-height:1.45;}
+  .fila-box .b-tag{display:inline-block; font-family:var(--font-ru); font-size:0.74rem; font-weight:700; color:var(--muted);
+    border:1px solid var(--line-strong); border-radius:99px; padding:1px 9px; margin:0;}
+  .phrase-block{padding:0; background:none;}
+  .phrase-block .review-item{display:flex; align-items:center; gap:10px; margin:0; border-color:var(--negiz);}
+  .phrase-block .phrase-text{flex:1; min-width:0;}
+  .phrase-block .review-why{margin:0 0 2px;}
+  .phrase-min{font-family:var(--font-lat); font-size:0.78rem; font-weight:800; color:var(--negiz-ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .row-phrase-due{font-family:var(--font-lat); font-size:0.7rem; font-weight:800; font-variant-numeric:tabular-nums;
+    background:var(--negiz); color:#fff; border-radius:20px; padding:2px 8px; display:none;}
 </style>
 </head>
 <body>
@@ -1231,6 +1252,7 @@
   <symbol id="i-dialog" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
   <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-dict" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
@@ -1316,6 +1338,8 @@
   <p class="hero-note" id="totalTimeNote"></p>
   <button type="button" class="about-link" data-open="about">О приложении: что внутри и как заниматься →</button>
   <div class="continue-block" id="continueBlock" style="display:none;"></div>
+  <!-- K5: вход в очередь повторения фраз; на ноутбуке то же живёт в «Сегодня». -->
+  <div class="continue-block phrase-block" id="phraseBlock" style="display:none;"></div>
   <div class="install-tip" id="installTip" hidden>
     <b>Установить на iPhone:</b> внизу Safari нажать «Поделиться» <span aria-hidden="true">⎋</span>, затем «На экран Домой». Приложение откроется без браузера и будет работать без сети.
   </div>
@@ -1390,6 +1414,12 @@
   <div class="level-divider"><span>Құралдар — словарь и инструменты</span></div>
   <div class="topic-group" id="quraldar">
     <div class="topic-list">
+      <button type="button" class="tool-row" data-open="phrases">
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span>
+        <span class="row-title">Қайталау · повторение фраз<span class="row-title-ru">фразы пройденных тем вперемешку, ~5 минут</span></span>
+        <span class="row-phrase-due" id="phraseDueBadge"></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
       <button type="button" class="tool-row" data-open="tool-suffix">
         <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
         <span class="row-title">Подборщик суффиксов<span class="row-title-ru">вводишь слово — показывает нужный вариант и объясняет почему</span></span>
@@ -9166,6 +9196,21 @@
   </div>
 </div>
 
+<!-- ============ ҚАЙТАЛАУ: ПОВТОРЕНИЕ ФРАЗ (K5) ============ -->
+<div class="screen topic-screen" id="screen-phrases" style="--tint-color:var(--negiz)">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--negiz)"></span>
+    <h2>Қайталау · повторение фраз</h2>
+  </div>
+  <div class="topic-subtitle">Фразы из пройденных тем вперемешку: сборки из заданий и реплики диалогов. Пять минут в начале занятия.</div>
+  <div class="pane active">
+    <div class="vocab-stats" id="filaStats"></div>
+    <div class="vocab-trainer fila-box" id="filaBox"></div>
+    <div class="tip"><b>Как это работает.</b> Фразы живут в тех же коробках, что слова Сөздік. Новую фразу сначала собираешь из слов, потом — с двумя лишними, а когда она поднимется до третьей коробки, пишешь сам. Верно с первого раза — коробка выше, и фраза вернётся позже: завтра, через три дня, через неделю. С подсказкой — вернётся через 10 минут. Ответы «с подсказкой» в темах сразу ставят фразу в очередь. В каждом сеансе есть и уже знакомые фразы — они почти точно получатся.</div>
+  </div>
+</div>
+
 <button type="button" class="float-back" id="floatBack">← Все темы</button>
 
 <script>
@@ -9530,6 +9575,7 @@
     renderMeter(p);
     renderReviewBlock(p);
     renderContinueBlock();
+    renderPhraseBlock();
     renderLaptop();
   }
 
@@ -10581,12 +10627,14 @@
     return { total:total, started:started, known:known, due:due, fresh: total - started };
   }
 
+  // Один шаг коробки Лейтнера — общий у слов (Сөздік) и фраз (K5).
+  function leitnerStep(st, ok){
+    var b = ok ? Math.min((st.b || 0) + 1, MAX_BOX) : 1;
+    return { b: b, d: Date.now() + BOX_INTERVAL[b] };
+  }
   function gradeWord(word, ok){
     var state = loadVocab();
-    var st = state[word] || { b:0, d:0 };
-    st.b = ok ? Math.min(st.b + 1, MAX_BOX) : 1;
-    st.d = Date.now() + BOX_INTERVAL[st.b];
-    state[word] = st;
+    state[word] = leitnerStep(state[word] || { b:0, d:0 }, ok);
     saveVocab(state);
   }
 
@@ -10811,6 +10859,8 @@
       }
       renderBuildMsg(box);
       hintTag(box, ok && hintUsed(st));
+      // K5: сборка с опорой — фраза раньше идёт в очередь повторения.
+      if(ok && hintUsed(st) && !st.phr){ st.phr = 1; phraseHinted(box.dataset.answer); }
     });
 
     var total = inputs.length + builds.length;
@@ -11184,6 +11234,7 @@
     else window.scrollTo(0,0);
     updateFloatBack();
     renderContinueBlock();
+    renderPhraseBlock();
     renderLaptop();
   }
 
@@ -11211,6 +11262,7 @@
 
     if(el.dataset.topic){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
     if(id === "vocab"){ session = null; renderVocabScreen(); }
+    if(id === "phrases"){ fila = null; renderFila(); }
     prepareScreen(el);
     window.scrollTo(0,0);
     updateFloatBack();
@@ -11449,7 +11501,9 @@
       localStorage.removeItem(KEYS_HIDDEN_KEY);
       localStorage.removeItem(SCENES_KEY);
       localStorage.removeItem(PART_KEY);
+      localStorage.removeItem(PHR_KEY);
     }catch(e){}
+    fila = null;
     stageRose = null;
     renderSceneList();
     document.querySelectorAll("input.blank, select.mc").forEach(function(i){
@@ -11600,6 +11654,7 @@
       document.querySelectorAll(sel).forEach(function(row){
         var r = homeRowInfo(row), id = r.id, due = "";
         if(id === "vocab"){ var n = vocabDueNow(); if(n) due = '<span class="sdue" title="ждут повторения">' + n + '</span>'; }
+        if(id === "phrases"){ var n2 = phraseSize(); if(n2) due = '<span class="sdue" title="фраз к повторению">' + n2 + '</span>'; }
         var parts = r.title.split(" · ");
         out += '<button type="button" class="stool' + (id === act ? ' cur' : '') + '" data-open="' + id + '" title="' + escapeHtml(r.title) + '"><span class="sic">' + r.icon + '</span>' +
           '<span class="slbl">' + escapeHtml(parts[0]) + (parts[1] ? ' <small>· ' + escapeHtml(parts[1]) + '</small>' : '') + '</span>' + due + '</button>';
@@ -11679,23 +11734,29 @@
       if(x && typeof x === "object" && typeof x.pct === "number" && !(x.pct >= 100 && x.done && !x.hinted) && id !== t) weak.push({ id:id, pct:x.pct, solo: typeof x.solo === "number" ? x.solo : x.pct, hinted:x.hinted || 0 });
     });
     weak.sort(function(a, b){ return a.solo - b.solo; });
+    var pg = phraseGroups(), pn = phraseSize(pg);
     var rep = '<div class="tcard rep"><span class="lab">Повторить сегодня</span>';
-    if(due){
+    if(pn){
+      rep += '<h2 class="plain">Повторить ' + pn + ' ' + plural(pn, "фразу", "фразы", "фраз") + '</h2>' +
+        '<p>Фразы пройденных тем вперемешку: новые собираешь из слов, знакомые пишешь сам. Лучше в начале занятия, пока голова свежая.</p>';
+    } else if(pg.pool.length){
+      rep += '<h2 class="plain">Фразы на сегодня повторены</h2><p>Они вернутся, когда подойдёт срок, — новые добавит следующая пройденная тема.</p>';
+    } else if(due){
       rep += '<h2 class="plain">' + due + ' ' + plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' повторения</h2>' +
-        '<p>Слова из Сөздік вперемешку по темам. Лучше в начале занятия, пока голова свежая.</p>';
-    } else if(!weak.length){
-      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Слова вернутся, когда подойдёт срок. Начать тренажёр можно в любой момент.</p>';
+        '<p>Слова из Сөздік вперемешку по темам. Фразы для повторения появятся с первой пройденной темой.</p>';
     } else {
-      rep += '<h2 class="plain">Стоит повторить ' + weak.length + ' ' + plural(weak.length, "тему", "темы", "тем") + '</h2><p>Там, где в заданиях были ошибки или ответы с подсказкой.</p>';
+      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Фразы появятся с первой пройденной темой — когда решены задания и сыгран диалог.</p>';
     }
-    if(weak.length && due) rep += '<p>Ещё стоит повторить темы с ошибками:</p>';
+    if(due && pn) rep += '<div class="wlist"><button type="button" class="tlink" data-open="vocab">Сөздік · ' + due + ' ' + plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' <small>· слова отдельно от фраз</small></button></div>';
+    if(weak.length) rep += '<p>Темы с ошибками или ответами с подсказкой:</p>';
     if(weak.length){
       rep += '<div class="wlist">' + weak.slice(0, 3).map(function(w){
         var wr = topicRow(w.id), wi = wr ? homeRowInfo(wr) : { num:"", title:w.id };
         return '<button type="button" class="tlink" data-open="' + w.id + '">' + escapeHtml((wi.num ? wi.num + " " : "") + wi.title) + ' <small>· ' + w.pct + '% верных' + (w.hinted ? ', ' + w.hinted + ' с подсказкой' : '') + '</small></button>';
       }).join("") + '</div>';
     }
-    rep += '<div class="go"><button type="button" class="btn btn-line" data-open="vocab">' + (due ? "Начать повторение" : "Открыть Сөздік") + '</button>' + (due ? '<span class="mins">~5 мин</span>' : '') + '</div></div>';
+    if(pn) rep += '<div class="go"><button type="button" class="btn btn-line" data-open="phrases">Повторить ' + pn + ' ' + plural(pn, "фразу", "фразы", "фраз") + '</button><span class="mins">~5 мин</span></div></div>';
+    else rep += '<div class="go"><button type="button" class="btn btn-line" data-open="vocab">' + (due ? "Повторить слова" : "Открыть Сөздік") + '</button>' + (due ? '<span class="mins">~5 мин</span>' : '') + '</div></div>';
 
     // Ближайший финиш — конец блока, в котором стоит тема дня.
     var k = blockOfTopic(t), fin = "";
@@ -11716,7 +11777,7 @@
 
     wrap.innerHTML = '<div class="today-eyebrow">Сегодня · ' + escapeHtml(day) + '</div>' +
       '<h1>Сәлем! Продолжим с <span class="kk">' + escapeHtml((r.num ? r.num + " " : "") + r.title) + '</span></h1>' +
-      '<p class="today-sub">Занятие на 30–40 минут: повторение слов → одна тема → сцена в Сөйлесу.</p>' +
+      '<p class="today-sub">Занятие на 30–40 минут: повторение фраз → одна тема → сцена в Сөйлесу.</p>' +
       '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2>' + (r.num ? '<span class="n">' + escapeHtml(r.num) + '</span>' : '') +
       escapeHtml(r.title) + '</h2>' + (r.ru ? '<p class="ru">' + escapeHtml(r.ru) + '</p>' : '') +
       '<div class="step">' + step + '</div><div class="go"><button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>' + dlgBtn +
@@ -12162,6 +12223,7 @@
     st.shown = true; st.res = null;
     renderBuildMsg(box);
     hintTag(box, false);
+    if(!st.phr){ st.phr = 1; phraseHinted(box.dataset.answer); }
   }
   // Сборка заново после подсказки — метки места снимаются с первым касанием.
   function buildTouched(box){
@@ -12593,6 +12655,7 @@
   function partDone(st, mode, note){
     var ln = st.items[st.k];
     st.stats[mode]++;
+    if(mode === "bank" || mode === "shown") phraseHinted(ln.text);   // K5
     st.hist.push({ ln: ln, mode: mode, note2: note || "" });
     st.phase = "result";
     partRender(st);
@@ -12714,6 +12777,407 @@
     });
   }
 
+  /* ================= ОЧЕРЕДЬ ПОВТОРЕНИЯ ФРАЗ (K5) =================
+     По образцу Z4 португальского курса. Нового казахского текста нет:
+     источник — сборки .qbuild из «Тапсырма» (смысл — .ru-hint) и реплики
+     диалогов (перевод — .ru-translation по <br>, как в «Участвовать») тем,
+     которые пройдены (isPassed, ступень «Собираю»). Фраза живёт в коробках
+     Лейтнера рядом со словами Сөздік: BOX_INTERVAL, MAX_BOX и шаг
+     leitnerStep — общие; ключ свой — kkPhrasesV1 {фраза: {b, d, n, h}},
+     ключ фразы — partNorm текста, поэтому одна фраза из сборки и из диалога —
+     одна карточка. kkVocabV1 не трогается.
+     «С подсказкой» (K3, K4): сборка в заданиях с опорой, «Показать ответ» в
+     сборке, реплика из банка в «Участвовать» — фраза сразу встаёт в
+     коробку 1 со сроком «сейчас» (h:1) и попадает в очередь, даже если тема
+     ещё не пройдена.
+     Сеанс — до 10 карточек (~5 мин) вперемешку по темам; 2–3 «под гору» —
+     фразы из высоких коробок, срок которых не пришёл: верный ответ коробку
+     не двигает. Лесенка хода по коробке: первый показ — сборка только из
+     слов фразы; коробки 1–2 — сборка +2 лишних; коробка ≥3 — «Напиши сам»,
+     «Не помню» → банк. Оценка: сам — вверх; сборка на 1–2 ступени с первой
+     попытки — вверх; с подсказкой места или из «Не помню» — та же коробка,
+     но вернётся через 10 минут; «Показать ответ» — коробка 1 и конец сеанса
+     (повтор не оценивается). */
+  var PHR_KEY = "kkPhrasesV1";
+  var PHR_SIZE = 10, PHR_HILL = 3, PHR_HILL_BOX = 3, PHR_MIN_W = 2, PHR_MAX_W = 14;
+  var fila = null;   // идущий сеанс
+
+  function loadPhr(){
+    try{ return JSON.parse(localStorage.getItem(PHR_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function savePhr(s){
+    try{ localStorage.setItem(PHR_KEY, JSON.stringify(s)); }catch(e){}
+  }
+
+  function phraseOk(text){
+    var n = partWords(text).length;
+    return n >= PHR_MIN_W && n <= PHR_MAX_W;
+  }
+  // Фразы темы не меняются — считаем один раз.
+  var phrCache = {};
+  function screenPhrases(id){
+    if(phrCache[id]) return phrCache[id];
+    var scr = document.getElementById("screen-" + id), out = [];
+    if(!scr) return out;
+    scr.querySelectorAll(".pane-quiz .qitem").forEach(function(qi){
+      var box = qi.querySelector(".qbuild"), h = qi.querySelector(".ru-hint");
+      if(!box || !h || !box.dataset.answer || !phraseOk(box.dataset.answer)) return;
+      out.push({ key: partNorm(box.dataset.answer), text: box.dataset.answer,
+                 tr: h.textContent.replace(/\s+/g, " ").trim(), screen: id });
+    });
+    scr.querySelectorAll(".mini-text > .dialogue").forEach(function(dlg){
+      var trs = partTranslations(dlg.parentElement), ps = dlg.querySelectorAll(".dline");
+      if(trs.length !== ps.length) return;
+      ps.forEach(function(p, k){
+        var text = partLineText(p);
+        if(!p.querySelector(".speaker") || !text || !phraseOk(text)) return;
+        out.push({ key: partNorm(text), text: text, tr: trs[k], screen: id });
+      });
+    });
+    phrCache[id] = out;
+    return out;
+  }
+  // В копилке: фразы пройденных тем и фразы с записью (была подсказка).
+  function phrasePool(st){
+    st = st || loadPhr();
+    var p = loadProgress(), pp = loadPart(), seen = {}, out = [];
+    TOPICS.forEach(function(t){
+      var passed = isPassed(t, p, pp);
+      screenPhrases(t).forEach(function(c){
+        if(seen[c.key] || !(passed || st[c.key])) return;
+        seen[c.key] = 1; out.push(c);
+      });
+    });
+    return out;
+  }
+
+  // due — срок пришёл; fresh — ни разу не видели; hill — знакомые, срок не пришёл.
+  function phraseGroups(){
+    var st = loadPhr(), pool = phrasePool(st), now = Date.now();
+    var g = { pool: pool, due: [], fresh: [], hill: [], easy: [], known: 0, next: 0, state: st };
+    pool.forEach(function(c){
+      var s = st[c.key];
+      if(!s){ g.fresh.push(c); return; }
+      if(s.b >= 4) g.known++;
+      if(s.d <= now) g.due.push(c);
+      else {
+        if(s.b >= PHR_HILL_BOX) g.hill.push(c);
+        else if(s.b >= 2 && !s.h) g.easy.push(c);
+        if(!g.next || s.d < g.next) g.next = s.d;
+      }
+    });
+    // Пока высоких коробок нет, «под гору» берём из коробки 2.
+    if(!g.hill.length) g.hill = g.easy;
+    // Фразы с подсказкой — первыми, дальше по сроку.
+    g.due.sort(function(a, b){ return ((st[b.key].h ? 1 : 0) - (st[a.key].h ? 1 : 0)) || (st[a.key].d - st[b.key].d); });
+    return g;
+  }
+  function phraseSize(g){
+    g = g || phraseGroups();
+    var work = g.due.length + g.fresh.length;
+    return work ? Math.min(PHR_SIZE, work + Math.min(PHR_HILL, g.hill.length)) : 0;
+  }
+
+  // По одной из каждой темы по кругу — интерливинг.
+  function phraseSpread(list, n){
+    var groups = {}, order = [], out = [];
+    list.forEach(function(c){
+      if(!groups[c.screen]){ groups[c.screen] = []; order.push(c.screen); }
+      groups[c.screen].push(c);
+    });
+    while(out.length < n && order.length){
+      for(var i = 0; i < order.length && out.length < n; i++){
+        var q = groups[order[i]];
+        out.push(q.shift());
+        if(!q.length){ order.splice(i, 1); i--; }
+      }
+    }
+    return out;
+  }
+  function buildPhraseSession(){
+    var g = phraseGroups();
+    if(!g.due.length && !g.fresh.length) return [];
+    var hill = partShuffle(g.hill.slice()).slice(0, PHR_HILL);
+    var slots = PHR_SIZE - hill.length;
+    var work = phraseSpread(g.due, slots);
+    work = work.concat(phraseSpread(partShuffle(g.fresh.slice()), slots - work.length));
+    var a = partShuffle(work.concat(hill));
+    // Две подряд из одной темы — разводим.
+    for(var i = 1; i < a.length; i++){
+      if(a[i].screen !== a[i - 1].screen) continue;
+      for(var j = i + 1; j < a.length; j++){
+        if(a[j].screen !== a[i - 1].screen){ var t = a[i]; a[i] = a[j]; a[j] = t; break; }
+      }
+    }
+    return a;
+  }
+
+  // Ответ с опорой в теме (K3, K4) — фраза раньше идёт в повторение.
+  function phraseHinted(text){
+    var key = partNorm(text);
+    if(!key || !phraseOk(text)) return;
+    var st = loadPhr(), s = st[key] || {};
+    st[key] = { b: 1, d: Date.now(), n: Math.max(s.n || 0, 1), h: 1 };
+    savePhr(st);
+  }
+
+  var PHR_WHEN = ["", "через 10 минут", "завтра", "через 3 дня", "через неделю", "через 3 недели"];
+  function phraseStage(key){
+    var s = loadPhr()[key];
+    if(!s || !(s.n > 0)) return 1;
+    return s.b >= PHR_HILL_BOX ? 3 : 2;
+  }
+
+  // mode: typed | letters | build | hint | shown. Возвращает {b0, b1, moved}.
+  function gradePhrase(c, mode){
+    var st = loadPhr(), now = Date.now(), s = st[c.key], b0 = s ? s.b : 0;
+    var due = !s || s.d <= now, r;
+    if(mode === "shown") r = leitnerStep({ b: 0 }, false);
+    else if(mode === "hint") r = { b: Math.max(b0, 1), d: now + BOX_INTERVAL[1] };
+    else if(due) r = leitnerStep({ b: b0 }, true);
+    else r = { b: b0, d: s.d };   // «под гору»: верный ответ ничего не меняет
+    r.n = (s && s.n ? s.n : 0) + 1;
+    st[c.key] = r;
+    savePhr(st);
+    return { b0: b0, b1: r.b, moved: due || mode === "shown" || mode === "hint" };
+  }
+
+  /* ---- экран ---- */
+  function filaBtn(label, act, cls, hidden){
+    return '<button type="button" class="btn ' + (cls || "btn-check") + '" data-fila="' + act + '"' + (hidden ? ' hidden' : '') + '>' + label + '</button>';
+  }
+  function renderFila(){
+    renderFilaStats();
+    renderFilaBox();
+  }
+  function renderFilaStats(){
+    var box = document.getElementById("filaStats");
+    if(!box) return;
+    var g = phraseGroups();
+    box.innerHTML =
+      '<div class="vocab-stat"><b>' + g.pool.length + '</b><span>фраз в копилке</span></div>' +
+      '<div class="vocab-stat due"><b>' + (g.due.length + g.fresh.length) + '</b><span>ждут повторения</span></div>' +
+      '<div class="vocab-stat known"><b>' + g.known + '</b><span>закрепились</span></div>';
+  }
+  function filaTopicName(id){
+    var row = topicRow(id), r = row ? homeRowInfo(row) : null;
+    return r ? (r.num ? r.num + " " : "") + r.title : id;
+  }
+  function filaNextBtn(label){
+    var t = todayTopic(loadProgress()) || TOPICS[0];
+    return '<div class="vocab-actions"><button class="btn btn-check" type="button" data-open="' + t + '">' + label + escapeHtml(filaTopicName(t)) + ' →</button></div>';
+  }
+
+  function renderFilaBox(){
+    var box = document.getElementById("filaBox");
+    if(!box) return;
+    if(!fila){ renderFilaIdle(box); return; }
+    if(fila.phase === "end"){ renderFilaEnd(box); return; }
+    var cur = fila.queue[fila.i], c = cur.c, h = '<div class="vocab-progress">' + (fila.i + 1) + ' / ' + fila.queue.length + '</div>';
+    if(cur.again) h += '<p class="fila-again">Эта фраза вернулась — ещё раз, уже не в счёт.</p>';
+    h += '<div class="part-card">';
+    if(fila.phase === "turn"){
+      var write = fila.sub === "write";
+      h += '<p class="fila-step">' + (write ? "Напиши сам — «Не помню» откроет слова" : (fila.stage === 1 ? "Новая фраза — собери её из слов" : "Собери фразу из слов")) + '</p>' +
+        '<p class="part-cue"><b>' + (write ? "Напиши по-казахски" : "Собери по-казахски") + ':</b> «' + esc(c.tr) + '»</p>';
+      if(write){
+        h += '<input type="text" class="part-input fila-input" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Напиши сам по-казахски" aria-label="Фраза по-казахски">' +
+          '<p class="part-msg" aria-live="polite"></p><div class="part-acts">' + filaBtn("Проверить", "check") + filaBtn("Не помню", "forgot", "btn-reveal") +
+          '<span class="kbd-note laptop-only"><kbd>Enter</kbd> проверить · <kbd>Esc</kbd> не помню</span></div></div>';
+      } else {
+        var lw = partWords(c.text);
+        if(!fila.words) fila.words = fila.stage === 1 ? lw.slice() : lw.concat(partExtras(document.getElementById("screen-" + c.screen), lw));
+        var extra = fila.words.length > lw.length;
+        h += '<div class="qbuild" data-answer="' + esc(lw.join(" ")) + '" data-words="' + esc(fila.words.join("|")) + '"></div>' +
+          '<p class="part-msg" aria-live="polite">' + (extra ? "Два слова в банке лишние." : "") + '</p><div class="part-acts">' +
+          filaBtn("Проверить", "check") + filaBtn("Показать ответ", "reveal", "btn-reveal", !fila.canReveal) + '</div></div>';
+      }
+      box.innerHTML = h;
+      var bb = box.querySelector(".qbuild");
+      if(bb) initBuild(bb);
+      var f = box.querySelector(".fila-input");
+      if(f){ try{ f.focus({ preventScroll:true }); }catch(e){} }
+      return;
+    }
+    // результат карточки
+    var last = fila.last;
+    var tag = { typed: '<span class="b-tag">сам</span>', letters: '<span class="b-tag">сам · буквы</span>', build: '<span class="b-tag">собрал из слов</span>',
+                hint: '<span class="hint-tag">с подсказкой</span>', shown: '<span class="b-tag">ответ показан</span>' }[last.mode];
+    h += '<p class="fila-ans">' + esc(c.text) + sayBtn(c.text) + '</p><p class="fila-tr">' + esc(c.tr) + '</p>' + tag;
+    if(last.note) h += '<p class="fila-meta">' + esc(last.note) + '</p>';
+    var when = "";
+    if(cur.again) when = last.mode === "shown" ? "Ничего, она ещё придёт." : "";
+    else if(last.mode === "shown") when = "Коробка 1 — вернётся в конце сеанса и через 10 минут.";
+    else if(last.mode === "hint") when = "С подсказкой — остаётся в коробке " + last.b1 + " и вернётся через 10 минут.";
+    else if(!last.moved) when = "Знакомая фраза — остаётся в коробке " + last.b1 + ".";
+    else when = "Коробка " + last.b1 + (last.b1 > last.b0 ? " ↑" : "") + " — вернётся " + PHR_WHEN[last.b1] + ".";
+    if(when) h += '<p class="fila-meta">' + when + '</p>';
+    h += '<p class="fila-meta">Из темы ' + esc(filaTopicName(c.screen)) + '</p>';
+    h += '<div class="part-acts">' + filaBtn(fila.i + 1 < fila.queue.length ? "Дальше →" : "Итог", "next") + '</div></div>';
+    box.innerHTML = h;
+  }
+
+  function renderFilaIdle(box){
+    var g = phraseGroups(), n = phraseSize(g), html;
+    if(!g.pool.length){
+      html = '<p class="vocab-empty">Повторять пока нечего: фразы появятся, когда пройдёшь первую тему — решишь задания и сыграешь диалог (ступень «Собираю»).</p>' + filaNextBtn("К теме ");
+    } else if(!n){
+      var when = "";
+      if(g.next){
+        var hrs = (g.next - Date.now()) / 3600000;
+        when = " " + (hrs < 1 ? "Следующие придут меньше чем через час." : (hrs < 24 ? "Следующие придут сегодня." : "Следующие придут завтра или позже."));
+      }
+      html = '<p class="vocab-empty">На сегодня все фразы повторены.' + when + ' Новые появятся с каждой пройденной темой.</p>' + filaNextBtn("Следующая тема: ");
+    } else {
+      html = '<p class="vocab-empty">Готово к повторению: <b>' + n + '</b> ' + plural(n, "фраза", "фразы", "фраз") + ' · ~5 мин.</p>' +
+        '<p class="vocab-empty">Новую фразу сначала соберёшь из слов, знакомую — напишешь сам. Не вспоминается — «Не помню» откроет слова.</p>' +
+        '<div class="vocab-actions">' + filaBtn("Начать повторение", "start") + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderFilaEnd(box){
+    var s = fila.stats, more = phraseSize() > 0;
+    box.innerHTML = '<div class="part-card"><p class="part-cue"><b>Сеанс закончен.</b> Фразы:</p><ul class="part-sum">' +
+      '<li><b>' + (s.typed + s.letters) + '</b> — написал сам' + (s.letters ? ' (' + s.letters + ' — русскими буквами вместо казахских)' : '') + '</li>' +
+      '<li><b>' + s.build + '</b> — собрал из слов</li><li><b>' + s.hint + '</b> — с подсказкой</li><li><b>' + s.shown + '</b> — показан ответ</li></ul>' +
+      '<p class="' + (s.up ? 'part-rise' : 'part-cue') + '">' + (s.up
+        ? '↑ Поднялось в коробках: ' + s.up + ' ' + plural(s.up, "фраза", "фразы", "фраз") + '. Они вернутся позже — тогда и проверим.'
+        : 'Коробки пока не сдвинулись — это нормально, фразы придут ещё.') + '</p>' +
+      '<div class="part-acts">' + (more ? filaBtn("Ещё сеанс", "start") : '') + filaBtn("Закрыть", "stop", more ? "btn-reveal" : "btn-check") + '</div></div>';
+  }
+
+  function filaMsg(text){
+    var m = document.querySelector("#filaBox .part-msg");
+    if(m) m.textContent = text;
+  }
+  function filaDone(mode, note){
+    var cur = fila.queue[fila.i], g = { b0: 0, b1: 0, moved: false };
+    if(!cur.again){
+      g = gradePhrase(cur.c, mode);
+      fila.stats[mode]++;
+      if(g.b1 > g.b0 && mode !== "hint") fila.stats.up++;
+      if(mode === "shown") fila.queue.push({ c: cur.c, again: true });
+    }
+    fila.last = { mode: mode, note: note || "", b0: g.b0, b1: g.b1, moved: g.moved };
+    fila.phase = "result";
+    renderFila();
+    playQueue([cur.c.text]);
+  }
+  function filaCheck(){
+    if(!fila || fila.phase !== "turn") return;
+    var c = fila.queue[fila.i].c, box = document.getElementById("filaBox");
+    if(fila.sub === "bank"){
+      var bb = box.querySelector(".qbuild");
+      if(!bb) return;
+      if(!buildValue(bb)){ filaMsg("Нажимай на слова ниже."); return; }
+      if(buildOk(bb)){ filaDone(fila.hinted ? "hint" : "build"); return; }
+      // Лестница K3: место ошибки и вторая попытка, ответ — после второй.
+      var hs = hintSt(bb);
+      bb.querySelector(".qbuild-line").classList.add("bad");
+      if(hs.last !== buildValue(bb)){ hs.tries++; hs.last = buildValue(bb); }
+      hs.res = buildDiff(bb);
+      applyBuildMarks(bb, hs.res);
+      fila.hinted = true;
+      if(hs.tries >= 2) fila.canReveal = true;
+      filaMsg("Не то. " + buildDiffText(hs.res) + (fila.words.length > partWords(c.text).length ? " Два слова в банке лишние." : ""));
+      var rv = box.querySelector('[data-fila="reveal"]');
+      if(rv && fila.canReveal) rv.hidden = false;
+      return;
+    }
+    var inp = box.querySelector(".fila-input");
+    if(!inp) return;
+    if(!partNorm(inp.value)){ filaMsg("Напиши фразу или нажми «Не помню»."); return; }
+    if(partNorm(inp.value) === partNorm(c.text)){ filaDone("typed"); return; }
+    if(partFlat(inp.value) === partFlat(c.text)){
+      var want = partWords(c.text), got = partNorm(inp.value).split(" ");
+      var badW = want.filter(function(w, i){ return partNorm(w) !== got[i]; });
+      filaDone("letters", "Слова верные, проверь казахские буквы: " + badW.join(", "));
+      return;
+    }
+    inp.classList.add("bad");
+    var n = partWords(c.text).length;
+    filaMsg("Пока не то. Во фразе " + n + " " + plural(n, "слово", "слова", "слов") + ". Попробуй ещё или нажми «Не помню».");
+  }
+  // Ступень карточки считается при её показе, до оценки.
+  function filaTurn(){
+    var cur = fila.queue[fila.i];
+    fila.stage = cur.again ? 2 : phraseStage(cur.c.key);
+    fila.sub = fila.stage === 3 ? "write" : "bank";
+    fila.words = null; fila.last = null; fila.hinted = false; fila.canReveal = false;
+    fila.phase = "turn";
+  }
+  function handleFilaAction(a){
+    if(a === "start"){
+      stopAudio();
+      var q = buildPhraseSession();
+      fila = q.length ? { queue: q.map(function(c){ return { c: c, again: false }; }), i: 0,
+                          stats: { typed: 0, letters: 0, build: 0, hint: 0, shown: 0, up: 0 } } : null;
+      if(fila) filaTurn();
+      renderFila();
+      scrollFila();
+      return;
+    }
+    if(a === "stop"){ fila = null; renderFila(); renderFilaEntries(); return; }
+    if(!fila) return;
+    if(a === "check"){ filaCheck(); return; }
+    if(a === "forgot"){ fila.sub = "bank"; fila.words = null; fila.hinted = true; renderFilaBox(); return; }
+    if(a === "reveal"){
+      var bb = document.querySelector("#filaBox .qbuild");
+      if(bb){ revealBuild(bb); clearBuildMarks(bb); }
+      filaDone("shown");
+      return;
+    }
+    if(a === "next"){
+      stopAudio();
+      fila.i++;
+      if(fila.i >= fila.queue.length){ fila.phase = "end"; renderFilaEntries(); }
+      else filaTurn();
+      renderFila();
+      scrollFila();
+    }
+  }
+  function scrollFila(){
+    var el = document.getElementById("filaBox");
+    if(el && el.getBoundingClientRect().top < 0) try{ el.scrollIntoView({ block:"start" }); }catch(e){}
+  }
+
+  /* ---- входы: телефон — карточка на главной, Құралдар; ноутбук — «Сегодня» и панель ---- */
+  function renderPhraseBlock(){
+    var box = document.getElementById("phraseBlock"), badge = document.getElementById("phraseDueBadge");
+    var n = phraseSize();
+    if(badge){ badge.textContent = n || ""; badge.style.display = n ? "inline-block" : "none"; }
+    if(!box) return;
+    if(!n){ box.style.display = "none"; box.innerHTML = ""; return; }
+    box.innerHTML = '<button type="button" class="review-item phrase-item" data-open="phrases"><span class="phrase-text">' +
+      '<span class="review-why">Қайталау · повторение</span>' +
+      '<span class="review-title">Повторить ' + n + ' ' + plural(n, "фразу", "фразы", "фраз") + '</span></span>' +
+      '<span class="phrase-min">~5 мин</span></button>';
+    box.style.display = "block";
+  }
+  // После сеанса: карточка на главной, бейдж, «Сегодня» и панель.
+  function renderFilaEntries(){
+    renderPhraseBlock();
+    renderLaptop();
+  }
+
+  function initFila(){
+    document.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("[data-fila]");
+      if(b){ e.preventDefault(); e.stopPropagation(); handleFilaAction(b.dataset.fila); }
+    }, true);
+    document.addEventListener("keydown", function(e){
+      if(!fila || fila.phase !== "turn" || !document.getElementById("screen-phrases").classList.contains("active")) return;
+      if(e.target.classList && e.target.classList.contains("fila-input")){
+        if(e.key === "Enter"){ e.preventDefault(); filaCheck(); }
+        else if(e.key === "Escape" && isLaptop()){ e.preventDefault(); handleFilaAction("forgot"); }
+      }
+    });
+    document.addEventListener("input", function(e){
+      if(e.target.classList && e.target.classList.contains("fila-input")) e.target.classList.remove("bad");
+    });
+  }
+
   /* ================= СТАРТ ================= */
 
   (function init(){
@@ -12745,6 +13209,7 @@
     initLaptop();
     initHints();
     initParts();
+    initFila();
     renderTotalTime();
     renderVocabDueBadge();
     renderProgress();

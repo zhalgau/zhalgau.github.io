@@ -293,6 +293,25 @@ function checkDialogues() {
   if (!problems) ok(`${dialogs} диалогов в темах, ${lines} реплик — у каждой строка перевода`);
 }
 
+/* ============ 7. фразы для очереди повторения (K5) ============ */
+
+// Очередь «Қайталау» берёт сборки .qbuild из заданий: смысл фразы — текст
+// .ru-hint в том же .qitem. Сборка без подсказки смысла попала бы в очередь
+// без перевода — ученику нечего было бы вспоминать. Фраза короче двух слов
+// или длиннее 14 в очередь не идёт — это не ошибка, только счёт.
+function checkPhrases() {
+  head('7. Фразы для очереди повторения');
+  let problems = 0, builds = 0, skipped = 0;
+  for (const q of html.matchAll(/<div class="qitem">((?:(?!<div class="qitem">)[\s\S])*?)<div class="qbuild" data-answer="([^"]*)"/g)) {
+    builds++;
+    const hint = (q[1].match(/<span class="ru-hint">([\s\S]*?)<\/span>/) || [])[1];
+    if (!hint || !hint.replace(/<[^>]+>/g, '').trim()) { bad(`сборка «${q[2]}»: нет .ru-hint со смыслом`); problems++; }
+    const n = q[2].split(/\s+/).filter(Boolean).length;
+    if (n < 2 || n > 14) skipped++;
+  }
+  if (!problems) ok(`${builds} сборок, у каждой смысл по-русски${skipped ? ` · ${skipped} не по длине` : ''}`);
+}
+
 /* ============ ============ */
 
 console.log('Проверка index.html');
@@ -302,6 +321,7 @@ checkVocabCoverage();
 checkQuizData();
 checkCheats();
 checkDialogues();
+checkPhrases();
 
 console.log('');
 if (failed) {
