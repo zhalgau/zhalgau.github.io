@@ -233,6 +233,38 @@ function checkQuizData() {
   }
 }
 
+/* ============ 5. шпаргалки (K3) ============ */
+
+// Кнопка «Подсказка» открывает шпаргалку — ядро правила, собранное из
+// элементов «Ереже» с data-cheat. Тема с заданиями без data-cheat осталась бы
+// без кнопки, и ученик снова ушёл бы читать правило целиком. Скрытая строка
+// (data-cheat hidden) должна быть короткой: это одна мысль, а не абзац.
+function checkCheats() {
+  head('5. Шпаргалки');
+  let problems = 0, lines = 0, topics = 0;
+  const re = /<div class="screen topic-screen" id="screen-([^"]+)"[^>]*>([\s\S]*?)(?=<div class="screen |<script)/g;
+  for (const m of html.matchAll(re)) {
+    const body = m[2];
+    if (!/<div class="pane pane-quiz"/.test(body)) continue;
+    topics++;
+    const rule = (body.match(/<div class="pane pane-rule[^"]*">([\s\S]*?)<div class="pane pane-/) || [])[1] || '';
+    const n = (rule.match(/ data-cheat[ >]/g) || []).length;
+    const outside = (body.match(/ data-cheat[ >]/g) || []).length - n;
+    if (!n) { bad(`тема ${m[1]}: есть задания, но нет ни одного data-cheat в «Ереже»`); problems++; }
+    if (outside) { bad(`тема ${m[1]}: data-cheat вне «Ереже» — в шпаргалку не попадёт`); problems++; }
+    for (const h of rule.matchAll(/<p class="cheat-line" data-cheat hidden>([\s\S]*?)<\/p>/g)) {
+      const len = h[1].replace(/<[^>]+>/g, '').length;
+      if (len > 160) { bad(`тема ${m[1]}: строка только для шпаргалки длиннее 160 знаков (${len})`); problems++; }
+    }
+    // <p> внутри <table> браузер выносит над таблицей — строка встанет не там.
+    for (const t of rule.matchAll(/<table[^>]*>([\s\S]*?)<\/table>/g)) {
+      if (/data-cheat hidden/.test(t[1])) { bad(`тема ${m[1]}: строка шпаргалки внутри <table>`); problems++; }
+    }
+    lines += n;
+  }
+  if (!problems) ok(`${topics} тем с заданиями, у каждой шпаргалка · ${lines} строк ядра`);
+}
+
 /* ============ ============ */
 
 console.log('Проверка index.html');
@@ -240,6 +272,7 @@ checkBalance();
 checkStructure();
 checkVocabCoverage();
 checkQuizData();
+checkCheats();
 
 console.log('');
 if (failed) {

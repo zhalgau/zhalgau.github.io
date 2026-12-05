@@ -1095,6 +1095,78 @@
     .topic-screen:not(.words-off) .words-col .words-hidden{display:none;}
   }
   @media (min-width:1440px){ :root{--z5-gap:48px;} }
+
+  /* ---------- K3 · лестница подсказок: вспомнить сам → опора → ответ ----------
+     Все цвета — переключаемые токены K1: светлых плашек с текстом здесь нет,
+     поэтому --ink-fixed не нужен. Внутри .qbuild-line.bad — только рамки
+     цветом --bad. Шпаргалка: телефон — шторка снизу; 1024–1279 — панель
+     справа; ≥1280 — карточка в колонке K2 на месте слов. */
+  .btn-hint{background:transparent; border:1.5px solid var(--tint-color,var(--negiz)); color:var(--ink); display:inline-flex; align-items:center; gap:6px;}
+  .btn-hint .ic{width:17px; height:17px;}
+  .btn-hint[aria-pressed="true"]{background:var(--tint-color,var(--negiz)); color:#fff;}
+  .hint-tag{display:inline-block; vertical-align:middle; margin:0 0 0 6px; padding:1px 7px; border-radius:20px; line-height:1.5;
+    border:1px dashed var(--muted); color:var(--muted); font-family:var(--font-ru); font-size:0.68rem; font-weight:700; white-space:nowrap;}
+  .wbank-btn{background:none; border:none; padding:2px 0; margin-left:8px; color:var(--negiz-ink); font-family:var(--font-ru);
+    font-size:0.8rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; line-height:1.4;}
+  .wbank{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px; align-items:center; line-height:1.3;}
+  .wbank-cap{font-family:var(--font-ru); font-size:0.76rem; color:var(--muted); margin-right:2px;}
+  .wbank-chip{font-family:var(--font-kk); font-size:0.98rem; font-weight:600; padding:6px 14px; min-height:38px; min-width:48px; border-radius:var(--r-sm);
+    border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); cursor:pointer;}
+  .wbank-chip[aria-pressed="true"]{border-color:var(--negiz); background:var(--negiz-tint);}
+  .wbank-chip:active{transform:translateY(1px);}
+  .qgap{display:inline-block; width:40px; height:30px; border:2px dashed var(--bad); border-radius:var(--r-sm); vertical-align:middle; flex:none;}
+  .qbuild-line .qword.q-extra{outline:2.5px solid var(--bad); outline-offset:2px; text-decoration:line-through; opacity:0.75;}
+  .qbuild-line .qword.q-move{outline:2.5px dashed var(--bad); outline-offset:2px;}
+  .qbuild-hint{margin:2px 0 0; font-family:var(--font-ru); font-size:0.84rem; color:var(--ink); line-height:1.45;}
+  .qbuild-hint b{color:var(--bad);}
+  .qbuild-show{background:none; border:none; padding:0; margin-left:4px; color:var(--muted); font:inherit; font-weight:700;
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+
+  .cheat{position:fixed; left:0; right:0; bottom:0; z-index:75; background:var(--card); color:var(--ink);
+    border-radius:16px 16px 0 0; box-shadow:0 -6px 28px rgba(0,0,0,0.22); display:flex; flex-direction:column;
+    max-height:var(--cheat-max,46vh); transform:translateY(105%); transition:transform .22s ease; font-family:var(--font-ru);}
+  .cheat.open{transform:translateY(0);}
+  .cheat[hidden]{display:none;}
+  .cheat-grab{width:42px; height:5px; border-radius:3px; background:var(--line-strong); margin:8px auto 0; flex:none;}
+  .cheat-head{display:flex; align-items:center; gap:8px; padding:8px 14px 4px 16px; flex:none; touch-action:none;}
+  .cheat-title{flex:1; min-width:0; font-size:0.74rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted);}
+  .cheat-title span{color:var(--ink); text-transform:none; letter-spacing:0; font-size:0.92rem; font-family:var(--font-kk);}
+  .cheat-title .topic-num{color:var(--muted); font-family:var(--font-lat); font-size:0.78rem; margin-right:2px;}
+  .cheat-x{flex:none; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line-strong); background:transparent; color:var(--ink);
+    font-size:1.2rem; line-height:1; cursor:pointer;}
+  .cheat-note{margin:0 16px 6px; font-size:0.76rem; color:var(--muted); line-height:1.35; flex:none;}
+  .cheat-body{overflow:auto; padding:2px 16px 8px; overscroll-behavior:contain; font-size:0.9rem; line-height:1.5; flex:1 1 auto;}
+  .cheat-body table{margin:6px 0 12px; font-size:0.86rem;}
+  .cheat-body ul{margin:4px 0 10px;}
+  .cheat-body p{margin:6px 0 10px;}
+  .cheat-body .harm-grid{margin:6px 0 12px;}
+  .cheat-foot{flex:none; padding:8px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
+  .cheat-rule{background:none; border:none; padding:4px 0; color:var(--negiz-ink); font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer;}
+  body.cheat-on main, body.cheat-on .topic-screen{padding-bottom:calc(var(--cheat-h,0px) + 24px);}
+  @media (prefers-reduced-motion:reduce){ .cheat{transition:none;} }
+  @media (min-width:1024px){
+    .cheat{left:auto; top:0; right:0; bottom:0; width:min(380px, 36vw); max-height:none; border-radius:0;
+      border-left:1px solid var(--line); box-shadow:-8px 0 28px rgba(0,0,0,0.14); transform:translateX(105%);}
+    .cheat.open{transform:translateX(0);}
+    .cheat-grab{display:none;}
+    .cheat-head{padding-top:18px;}
+    body.cheat-on main, body.cheat-on .topic-screen{padding-bottom:0;}
+    body.cheat-on{padding-right:min(380px, 36vw);}
+  }
+  /* ≥1280: карточка в колонке K2 — в потоке колонки, слова скрыты (.cheat-on). */
+  .words-col .cheat.cheat-incol{position:static; transform:none; transition:none; max-height:none; width:auto;
+    border-radius:var(--r-lg); box-shadow:none; border:1px solid var(--line); margin:0 0 14px;}
+  .words-col .cheat.cheat-incol .cheat-head{padding-top:12px;}
+  .words-col .cheat.cheat-incol .cheat-body{overflow:visible;}
+  .words-col .cheat.cheat-incol .cheat-foot{padding-bottom:12px;}
+  /* Колонка K2 — 288px: таблицам форм тесно. Ужимаем отступы и заголовки;
+     то, что всё равно не влезло (таблицы по лицам в 1.7 и 2.4), листается
+     внутри себя, а не раздвигает колонку. */
+  .words-col .cheat.cheat-incol .cheat-body{padding:2px 12px 8px;}
+  .words-col .cheat.cheat-incol .cheat-note{margin:0 12px 6px;}
+  .words-col .cheat.cheat-incol table{font-size:0.8rem; display:block; overflow-x:auto; scrollbar-width:thin;}
+  .words-col .cheat.cheat-incol th{font-size:0.6rem; letter-spacing:0; padding-right:4px; hyphens:auto; -webkit-hyphens:auto;}
+  .words-col .cheat.cheat-incol td{padding:5px 5px 5px 0;}
 </style>
 </head>
 <body>
@@ -1120,6 +1192,7 @@
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
 </svg>
@@ -1766,7 +1839,7 @@
 
   <div class="pane pane-rule active">
     <p>В русском окончание одно на все слова: <i>стол-<b>ы</b></i>, <i>шкаф-<b>ы</b></i>, <i>ключ-<b>и</b></i>. В казахском у каждого окончания есть <b>две версии</b> — твёрдая и мягкая, и слово само выбирает, какая ему подходит.</p>
-    <div class="harm-grid">
+    <div data-cheat class="harm-grid">
       <div class="harm-cell zhuan">
         <div class="h-title">Жуан · твёрдые</div>
         <div class="h-vowels">а о ұ ы</div>
@@ -1779,11 +1852,12 @@
       </div>
     </div>
     <ul class="rule-list">
-      <li>Смотри на <b>последний гласный</b> слова — он и командует</li>
-      <li>Последний гласный твёрдый → берём твёрдый вариант: <span class="kk zh">бала → балалар</span></li>
-      <li>Последний гласный мягкий → берём мягкий вариант: <span class="kk zi">әже → әжелер</span></li>
+      <li data-cheat>Смотри на <b>последний гласный</b> слова — он и командует</li>
+      <li data-cheat>Последний гласный твёрдый → берём твёрдый вариант: <span class="kk zh">бала → балалар</span></li>
+      <li data-cheat>Последний гласный мягкий → берём мягкий вариант: <span class="kk zi">әже → әжелер</span></li>
       <li>В одном казахском слове гласные обычно из одной группы: <span class="kk zh">қалалар</span>, <span class="kk zi">үйлер</span> — смешения не бывает</li>
     </ul>
+    <p class="cheat-line" data-cheat hidden><b>и, у</b> сами не решают — смотри на гласный перед ними: <span class="kk">тау → тау<b>лар</b></span> (решает а).</p>
     <ul class="examples">
       <li><span class="zh">бала → бала<b>лар</b></span><span class="ru">ребёнок → дети (а — твёрдый)</span></li>
       <li><span class="zi">әже → әже<b>лер</b></span><span class="ru">бабушка → бабушки (е — мягкий)</span></li>
@@ -1926,12 +2000,12 @@
     <p>В теме 0.1 мы выбирали между <span class="kk zh">-лар</span> и <span class="kk zi">-лер</span>. Но на самом деле вариантов не два, а шесть: <span class="kk">-лар/-лер</span>, <span class="kk">-дар/-дер</span>, <span class="kk">-тар/-тер</span>. Гласный уже выбран последним гласным слова — теперь надо выбрать <b>первую согласную</b> суффикса.</p>
     <ul class="rule-list">
       <li>Все казахские согласные делятся на три класса по звонкости</li>
-      <li><b>Қатаң</b> — глухие: <span class="kk">к қ п с т ф х һ ц ч ш щ</span></li>
-      <li><b>Ұяң</b> — звонкие: <span class="kk">б в г ғ д ж з</span></li>
-      <li><b>Үнді</b> — сонорные: <span class="kk">р л м н ң й у</span></li>
+      <li data-cheat><b>Қатаң</b> — глухие: <span class="kk">к қ п с т ф х һ ц ч ш щ</span></li>
+      <li data-cheat><b>Ұяң</b> — звонкие: <span class="kk">б в г ғ д ж з</span></li>
+      <li data-cheat><b>Үнді</b> — сонорные: <span class="kk">р л м н ң й у</span></li>
       <li>Суффикс подстраивается: после глухой он тоже глухой, после звонкой — звонкий</li>
     </ul>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Мн. число</th><th>Пример</th></tr>
       <tr><td>гласный, а также <span class="kk">р у й</span></td><td class="kk">-лар / -лер</td><td class="kk">бала<b>лар</b>, дәрігер<b>лер</b></td></tr>
       <tr><td><span class="kk">л м н ң</span> и <span class="kk">ж з</span></td><td class="kk">-дар / -дер</td><td class="kk">қыз<b>дар</b>, ел<b>дер</b></td></tr>
@@ -2064,9 +2138,9 @@
   <div class="pane pane-rule active">
     <p>По-русски мы говорим «Я читаю книгу»: глагол в середине. В казахском глагол уходит в самый конец: <span class="kk">Мен кітап оқимын</span> — дословно «Я книгу читаю». Это не поэтическая вольность, а обычный, единственно нейтральный порядок.</p>
     <ul class="rule-list">
-      <li>Схема: <b>кто</b> → <b>где / когда / что</b> → <b>что делает</b></li>
-      <li>Глагол — <b>всегда последний</b>. Если в предложении есть глагол, он замыкает его</li>
-      <li>Определение стоит <b>перед</b> тем, что определяет: <span class="kk">үлкен қала</span> — большой город</li>
+      <li data-cheat>Схема: <b>кто</b> → <b>где / когда / что</b> → <b>что делает</b></li>
+      <li data-cheat>Глагол — <b>всегда последний</b>. Если в предложении есть глагол, он замыкает его</li>
+      <li data-cheat>Определение стоит <b>перед</b> тем, что определяет: <span class="kk">үлкен қала</span> — большой город</li>
       <li>Предлогов нет вообще. Вместо «в городе» — окончание на самом слове: <span class="kk">қалада</span></li>
       <li>Рода нет. <span class="kk">ол</span> — это и «он», и «она», и «оно»</li>
     </ul>
@@ -2207,11 +2281,11 @@
     <p>Как сказать «Я студент»? По-русски достаточно двух слов — глагол «есть» мы просто не произносим. Казахский поступает иначе: он приклеивает лицо прямо к слову. <span class="kk">Мен студент<b>пін</b></span> — буквально «Я студент-я».</p>
     <ul class="rule-list">
       <li>Окончание ставится на <b>последнее слово</b> предложения — то, которое отвечает «кто он такой» или «какой он»</li>
-      <li>У <b>3-го лица</b> (ол, олар) окончания нет вообще: <span class="kk">Ол дәрігер</span></li>
-      <li>Выбор варианта — тот же закон созвучия: <b>м</b> после гласных и сонорных, <b>б</b> после звонких, <b>п</b> после глухих</li>
+      <li data-cheat>У <b>3-го лица</b> (ол, олар) окончания нет вообще: <span class="kk">Ол дәрігер</span></li>
+      <li data-cheat>Выбор варианта — тот же закон созвучия: <b>м</b> после гласных и сонорных, <b>б</b> после звонких, <b>п</b> после глухих</li>
       <li>Само местоимение часто опускают — окончание уже сказало, кто это: <span class="kk">Студентпін</span> = «Я студент»</li>
     </ul>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td class="kk">мен</td><td class="kk">-мын/-мін<br>-бын/-бін<br>-пын/-пін</td><td class="kk">мұғалім<b>мін</b><br>аспаз<b>бын</b><br>студент<b>пін</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">-сың/-сің</td><td class="kk">оқушы<b>сың</b></td></tr>
@@ -2367,7 +2441,7 @@
 
   <div class="pane pane-rule active">
     <p>Местоимений в казахском восемь, а не шесть, как в русском. Лишние два появляются там, где русский обходится одним «вы»: казахский различает <b>вежливое «вы»</b> и <b>«вы» про нескольких человек</b> — и умеет сочетать одно с другим.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th><th>Когда</th></tr>
       <tr><td class="kk">мен</td><td>я</td><td>—</td></tr>
       <tr><td class="kk">сен</td><td>ты</td><td>друг, ровесник, ребёнок, близкий</td></tr>
@@ -2380,7 +2454,7 @@
     </table>
     <ul class="rule-list">
       <li><span class="kk">ол</span> — сразу и «он», и «она», и «оно». Рода в казахском нет нигде: ни у местоимений, ни у существительных, ни у глаголов</li>
-      <li>Местоимение можно опустить, если личное окончание уже названо: <span class="kk">Дәрігермін</span> = «Я врач»</li>
+      <li data-cheat>Местоимение можно опустить, если личное окончание уже названо: <span class="kk">Дәрігермін</span> = «Я врач»</li>
       <li><span class="kk">өз</span> — «свой, сам»: <span class="kk">өз жұмысым</span> — «моя собственная работа»</li>
       <li>К незнакомым обращаются не по имени, а по слову родства: <span class="kk">аға</span>, <span class="kk">апай</span>, <span class="kk">әпке</span></li>
     </ul>
@@ -2529,7 +2603,7 @@
 
   <div class="pane pane-rule active">
     <p>Шесть вариантов множественного числа мы разобрали ещё в теме 0.2 — они выбираются законом созвучия и больше ничем. Здесь соберём их в одну таблицу и разберём то, о чём в 0.2 речи не было: <b>когда множественное число не ставят вообще</b>. Это место, где русская привычка мешает сильнее всего.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный, <span class="kk">р у й</span></td><td class="kk">-лар</td><td class="kk">-лер</td><td class="kk">бала<b>лар</b>, көше<b>лер</b></td></tr>
       <tr><td><span class="kk">л м н ң ж з</span></td><td class="kk">-дар</td><td class="kk">-дер</td><td class="kk">қыз<b>дар</b>, дүкен<b>дер</b></td></tr>
@@ -2537,10 +2611,10 @@
     </table>
     <p><b>Когда множественного числа нет:</b></p>
     <ul class="rule-list">
-      <li><b>После числа</b> — никогда: <span class="kk">екі кітап</span>, <span class="kk">бес бала</span>. Число само уже сказало, что предметов много</li>
-      <li><b>После слов «много», «мало»</b> — обычно тоже нет: <span class="kk">көп адам</span>, <span class="kk">аз ақша</span></li>
+      <li data-cheat><b>После числа</b> — никогда: <span class="kk">екі кітап</span>, <span class="kk">бес бала</span>. Число само уже сказало, что предметов много</li>
+      <li data-cheat><b>После слов «много», «мало»</b> — обычно тоже нет: <span class="kk">көп адам</span>, <span class="kk">аз ақша</span></li>
       <li><b>У неисчисляемого</b> — как и в русском: <span class="kk">су</span>, <span class="kk">ақша</span>, <span class="kk">шай</span></li>
-      <li>Если ставишь и то и другое сразу — <b>сначала множественное, потом остальное</b>: <span class="kk">бала<b>лар</b>ым</span> — «мои дети»</li>
+      <li data-cheat>Если ставишь и то и другое сразу — <b>сначала множественное, потом остальное</b>: <span class="kk">бала<b>лар</b>ым</span> — «мои дети»</li>
     </ul>
     <ul class="examples">
       <li><b class="kk">екі</b> кітап<span class="ru">две книги — без -тар!</span></li>
@@ -2704,7 +2778,7 @@
 
   <div class="pane pane-rule active">
     <p>«Моя книга» по-русски — два слова, и первое ещё и меняется по роду: моя книга, мой дом, моё окно. Казахский делает это одним словом и без всякого рода: <span class="kk">кітаб<b>ым</b></span> — «книга-моя».</p>
-    <table>
+    <table data-cheat>
       <tr><th>Чьё</th><th>После согласного</th><th>После гласного</th></tr>
       <tr><td class="kk">менің <span class="hint">мой</span></td><td class="kk">-ым / -ім<br><span class="hint">кітаб<b>ым</b></span></td><td class="kk">-м<br><span class="hint">бала<b>м</b></span></td></tr>
       <tr><td class="kk">сенің <span class="hint">твой</span></td><td class="kk">-ың / -ің<br><span class="hint">кітаб<b>ың</b></span></td><td class="kk">-ң<br><span class="hint">бала<b>ң</b></span></td></tr>
@@ -2713,11 +2787,12 @@
       <tr><td class="kk">біздің <span class="hint">наш</span></td><td class="kk">-ымыз / -іміз<br><span class="hint">кітаб<b>ымыз</b></span></td><td class="kk">-мыз / -міз<br><span class="hint">бала<b>мыз</b></span></td></tr>
     </table>
     <ul class="rule-list">
-      <li>Окончание ставится на то, <b>чем владеют</b>, а не на владельца</li>
+      <li data-cheat>Окончание ставится на то, <b>чем владеют</b>, а не на владельца</li>
       <li>Слово <span class="kk">менің</span> можно опустить — окончание уже сказало, чьё: <span class="kk">кітабым</span> = «моя книга»</li>
       <li>Рода нет: <span class="kk">оның</span> и <span class="kk">-ы</span> одинаковы для «его» и «её»</li>
-      <li>Если есть и множественное число, оно идёт <b>первым</b>: <span class="kk">бала<b>лар</b>ым</span> — «мои дети»</li>
+      <li data-cheat>Если есть и множественное число, оно идёт <b>первым</b>: <span class="kk">бала<b>лар</b>ым</span> — «мои дети»</li>
     </ul>
+    <p class="cheat-line" data-cheat hidden><span class="kk">қ, к, п</span> на конце перед гласным звенят — <span class="kk">ғ, г, б</span>: <span class="kk">кітап → кітабым</span>, <span class="kk">жүрек → жүрегім</span>.</p>
     <ul class="examples">
       <li>Менің үй<b>ім</b> үлкен.<span class="ru">Мой дом большой.</span></li>
       <li>Сенің дос<b>ың</b> келеді.<span class="ru">Твой друг придёт.</span></li>
@@ -2868,11 +2943,12 @@
     <p>В казахском нельзя сказать «я имею книгу» — такого глагола просто нет. Есть два слова: <span class="kk"><b>бар</b></span> — «имеется, есть», и <span class="kk"><b>жоқ</b></span> — «отсутствует, нет». Они ставятся в конец предложения, на место глагола.</p>
     <ul class="rule-list">
       <li><b>Что-то где-то есть:</b> <span class="kk">Алматыда таулар <b>бар</b></span> — «В Алматы есть горы»</li>
-      <li><b>У кого-то что-то есть:</b> ставим принадлежность из темы 0.7 и добавляем <span class="kk">бар</span> — <span class="kk">Менің кітабым <b>бар</b></span></li>
-      <li><b>Отрицание — просто замена слова:</b> <span class="kk">Менің кітабым <b>жоқ</b></span>. Ничего больше менять не надо</li>
-      <li><b>Вопрос</b> — частица <span class="kk">ма/ме/ба/бе/па/пе</span> после <span class="kk">бар</span>: <span class="kk">Кітабың бар <b>ма</b>?</span></li>
+      <li data-cheat><b>У кого-то что-то есть:</b> ставим принадлежность из темы 0.7 и добавляем <span class="kk">бар</span> — <span class="kk">Менің кітабым <b>бар</b></span></li>
+      <li data-cheat><b>Отрицание — просто замена слова:</b> <span class="kk">Менің кітабым <b>жоқ</b></span>. Ничего больше менять не надо</li>
+      <li data-cheat><b>Вопрос</b> — частица <span class="kk">ма/ме/ба/бе/па/пе</span> после <span class="kk">бар</span>: <span class="kk">Кітабың бар <b>ма</b>?</span></li>
       <li><span class="kk">Жоқ</span> — это ещё и просто ответ «нет», как <span class="kk">иә</span> — «да»</li>
     </ul>
+    <p class="cheat-line" data-cheat hidden>Нет чего-то — <span class="kk">жоқ</span>, не <span class="kk">емес</span>: <span class="kk">Менің кітабым емес</span> — «это не моя книга».</p>
     <ul class="examples">
       <li>Менің көлігім <b>бар</b>.<span class="ru">У меня есть машина. (букв. «машина-моя имеется»)</span></li>
       <li>Менің уақытым <b>жоқ</b>.<span class="ru">У меня нет времени.</span></li>
@@ -3020,7 +3096,7 @@
 
   <div class="pane pane-rule active">
     <p>Русский указывает двумя словами: «этот» — поближе, «тот» — подальше. Казахский различает не только расстояние, но и то, <b>называешь</b> ли ты предмет впервые или <b>возвращаешься</b> к уже упомянутому.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово</th><th>Перевод</th><th>Когда</th></tr>
       <tr><td class="kk">бұл</td><td>это, этот</td><td>называешь, представляешь: <span class="kk">Бұл — менің үйім</span></td></tr>
       <tr><td class="kk">осы</td><td>этот самый</td><td>тот конкретный, о котором речь: <span class="kk">осы кітап</span></td></tr>
@@ -3030,8 +3106,8 @@
       <tr><td class="kk">анау</td><td>вон то</td><td>показываешь рукой, далеко</td></tr>
     </table>
     <ul class="rule-list">
-      <li><span class="kk">бұл</span> чаще стоит <b>само по себе</b>, как подлежащее: <span class="kk">Бұл — кітап</span></li>
-      <li><span class="kk">осы</span> и <span class="kk">сол</span> чаще стоят <b>перед словом</b>, как определение: <span class="kk">осы қала</span>, <span class="kk">сол күні</span></li>
+      <li data-cheat><span class="kk">бұл</span> чаще стоит <b>само по себе</b>, как подлежащее: <span class="kk">Бұл — кітап</span></li>
+      <li data-cheat><span class="kk">осы</span> и <span class="kk">сол</span> чаще стоят <b>перед словом</b>, как определение: <span class="kk">осы қала</span>, <span class="kk">сол күні</span></li>
       <li><span class="kk">мынау</span> и <span class="kk">анау</span> — для настоящего жеста: в магазине, дома, на улице</li>
       <li>Указательное слово, как и любое определение, стоит <b>перед</b> тем, к чему относится, и само не меняется</li>
     </ul>
@@ -3205,7 +3281,7 @@
       <li>Мен <b>ертең</b> барамын. → Сен <b>қашан</b> барасың?<span class="ru">Я поеду завтра. → Когда ты поедешь?</span></li>
       <li>Бұл <b>бес мың</b> теңге. → Бұл <b>қанша</b> тұрады?<span class="ru">Это пять тысяч тенге. → Сколько это стоит?</span></li>
     </ul>
-    <table>
+    <table data-cheat>
       <tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>
       <tr><td class="kk">кім</td><td>кто</td><td class="kk">Ол кім?</td></tr>
       <tr><td class="kk">не</td><td>что</td><td class="kk">Бұл не?</td></tr>
@@ -3218,6 +3294,7 @@
       <tr><td class="kk">қандай</td><td>какой</td><td class="kk">Қандай кітап?</td></tr>
       <tr><td class="kk">қай</td><td>который</td><td class="kk">Қай үй?</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Вопросительное слово встаёт туда, где будет ответ, — не в начало: <span class="kk">Сен қайда тұрасың?</span> — <span class="kk">Мен Алматыда тұрамын</span>.</p>
     <div class="contrast">
       <div class="label">қандай или қай</div>
       <p><span class="kk">Қандай кітап?</span> — «какая книга?» в смысле «что за книга, какого рода». Ответ: интересная, толстая, казахская.</p>
@@ -3360,11 +3437,11 @@
     <p>По-русски утверждение превращается в вопрос одной интонацией: «Ты студент.» → «Ты студент?». В казахском так нельзя — нужна частица. Она ставится <b>в самый конец</b> и пишется <b>отдельным словом</b>.</p>
     <ul class="rule-list">
       <li>Шесть вариантов, и выбор — снова закон созвучия, теперь уже привычный</li>
-      <li><span class="kk">-ма / -ме</span> — после гласных и <span class="kk">р, у, й, л</span></li>
-      <li><span class="kk">-ба / -бе</span> — после <span class="kk">м, н, ң</span> и звонких</li>
-      <li><span class="kk">-па / -пе</span> — после глухих</li>
+      <li data-cheat><span class="kk">-ма / -ме</span> — после гласных и <span class="kk">р, у, й, л</span></li>
+      <li data-cheat><span class="kk">-ба / -бе</span> — после <span class="kk">м, н, ң</span> и звонких</li>
+      <li data-cheat><span class="kk">-па / -пе</span> — после глухих</li>
       <li>Отвечают на такой вопрос словом <span class="kk">иә</span> или <span class="kk">жоқ</span></li>
-      <li><b>С вопросительным словом частица не нужна:</b> в <span class="kk">Сен қайда тұрасың?</span> никакого <span class="kk">ма</span> нет</li>
+      <li data-cheat><b>С вопросительным словом частица не нужна:</b> в <span class="kk">Сен қайда тұрасың?</span> никакого <span class="kk">ма</span> нет</li>
     </ul>
     <ul class="examples">
       <li>Бұл кітап <b>па</b>?<span class="ru">Это книга? (п — глухой → па)</span></li>
@@ -3498,16 +3575,16 @@
 
   <div class="pane pane-rule active">
     <p>Русское «не» умеет всё сразу: «я не врач», «у меня нет времени», «я не знаю». Казахский эти три случая разводит, и выбор между ними — не стилистика, а грамматика.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Смысл</th><th>Чем</th><th>Пример</th></tr>
       <tr><td>не является<br><span class="hint">отрицаем признак</span></td><td class="kk">емес</td><td class="kk">Мен дәрігер <b>емеспін</b><span class="hint">я не врач</span></td></tr>
       <tr><td>отсутствует<br><span class="hint">отрицаем наличие</span></td><td class="kk">жоқ</td><td class="kk">Уақытым <b>жоқ</b><span class="hint">у меня нет времени</span></td></tr>
       <tr><td>не делает<br><span class="hint">отрицаем действие</span></td><td class="kk">-ма/-ме на глаголе</td><td class="kk">Мен біл<b>ме</b>ймін<span class="hint">я не знаю</span></td></tr>
     </table>
     <ul class="rule-list">
-      <li><span class="kk">Емес</span> ставится <b>после</b> слова и само получает личное окончание: <span class="kk">емеспін, емессің, емессіз, емес, емеспіз</span></li>
+      <li data-cheat><span class="kk">Емес</span> ставится <b>после</b> слова и само получает личное окончание: <span class="kk">емеспін, емессің, емессіз, емес, емеспіз</span></li>
       <li><span class="kk">Жоқ</span> ничего вокруг не меняет — просто встаёт вместо <span class="kk">бар</span></li>
-      <li>Отрицание глагола вставляется <b>внутрь слова</b>, между основой и остальным: <span class="kk">біл-<b>ме</b>-ймін</span></li>
+      <li data-cheat>Отрицание глагола вставляется <b>внутрь слова</b>, между основой и остальным: <span class="kk">біл-<b>ме</b>-ймін</span></li>
       <li>Варианты <span class="kk">-ма/-ме/-ба/-бе/-па/-пе</span> — тот же закон созвучия, что и у вопросительной частицы</li>
     </ul>
     <ul class="examples">
@@ -3668,12 +3745,13 @@
       <p><span class="kk">бала<b>ның</b> кітаб<b>ы</b></span> — дословно «ребёнка книга-его». Обе половины обязательны: убери любую, и связь распадётся.</p>
       <p>Русскому это кажется избыточным — «книга ребёнка», одного окончания хватает. Но в казахском нет предлогов и почти нет порядка слов как средства связи, поэтому связь помечается с обоих концов. Зато и понять её можно, даже если слова стоят далеко друг от друга.</p>
     </div>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный, <span class="kk">м н ң</span></td><td class="kk">-ның</td><td class="kk">-нің</td><td class="kk">бала<b>ның</b>, адам<b>ның</b></td></tr>
       <tr><td><span class="kk">р у й л</span> и <span class="kk">ж з</span></td><td class="kk">-дың</td><td class="kk">-дің</td><td class="kk">ел<b>дің</b>, қыз<b>дың</b></td></tr>
       <tr><td>глухие, <span class="kk">б в г д</span></td><td class="kk">-тың</td><td class="kk">-тің</td><td class="kk">кітап<b>тың</b>, дос<b>тың</b></td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Вещь тоже получает окончание — тәуелдік 3-го лица: <span class="kk">баланың кітаб<b>ы</b></span>, не «баланың кітап».</p>
     <ul class="examples">
       <li>бала<b>ның</b> кітаб<b>ы</b><span class="ru">книга ребёнка</span></li>
       <li>Айгүл<b>дің</b> үй<b>і</b><span class="ru">дом Айгуль</span></li>
@@ -3681,7 +3759,7 @@
       <li>қала<b>ның</b> көше<b>лері</b><span class="ru">улицы города</span></li>
       <li>Абай<b>дың</b> өлең<b>дері</b><span class="ru">стихи Абая</span></li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">менің, сенің, сіздің, оның, біздің, сендердің, сіздердің, олардың</span> — это тот же ілік, просто в готовом виде.</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">менің, сенің, сіздің, оның, біздің, сендердің, сіздердің, олардың</span> — это тот же ілік, просто в готовом виде.</p>
     <div class="trap"><b>Забыть вторую половину — ошибка номер один.</b> «Баланың кітап» звучит как оборванная фраза: владелец назван, а вещь как будто ничья. Проверяй пару целиком: если в начале стоит <span class="kk">-ның</span>, в конце обязано быть <span class="kk">-ы/-і</span> (или <span class="kk">-сы/-сі</span> после гласного). Работает и обратная проверка.</div>
     <div class="tip"><b>Бывает и без -ның.</b> Когда связь не «чья-то», а «какого рода», первая половина остаётся голой: <span class="kk">қазақ тілі</span> (казахский язык), <span class="kk">мектеп директоры</span> (директор школы), <span class="kk">ағаш үй</span> (деревянный дом). Признак простой: если можно спросить «чей?» — нужен <span class="kk">-ның</span>. Если «какой?» — не нужен.</div>
   </div>
@@ -3806,7 +3884,7 @@
 
   <div class="pane pane-rule active">
     <p>Русский различает направление предлогами: <b>в</b> школу, <b>на</b> работу, <b>к</b> врачу, <b>до</b> вечера. Казахский делает это одним окончанием — <span class="kk">-ға/-ге</span> или <span class="kk">-қа/-ке</span>. Выбирать между «в» и «на» больше не нужно, и это заметно проще.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный, <span class="kk">ж з</span></td><td class="kk">-ға</td><td class="kk">-ге</td><td class="kk">қала<b>ға</b>, үй<b>ге</b></td></tr>
       <tr><td>глухие, <span class="kk">б в г д</span></td><td class="kk">-қа</td><td class="kk">-ке</td><td class="kk">жұмыс<b>қа</b>, мектеп<b>ке</b></td></tr>
@@ -3818,7 +3896,7 @@
       <li><b>К какому времени:</b> <span class="kk">Сағат беске</span> — к пяти часам</li>
       <li>После притяжательного окончания форма короче: <span class="kk">үйім<b>е</b></span> (к моему дому), <span class="kk">үйі<b>не</b></span> (к его дому)</li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">маған, саған, сізге, оған, бізге, сендерге, сіздерге, оларға</span>. Первые две неправильные — <span class="kk">маған</span>, а не «менге»; запомни их отдельно.</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">маған, саған, сізге, оған, бізге, сендерге, сіздерге, оларға</span>. Первые две неправильные — <span class="kk">маған</span>, а не «менге»; запомни их отдельно.</p>
     <div class="contrast">
       <div class="label">Куда ↔ где</div>
       <p><span class="kk">Мектеп<b>ке</b> барамын</span> — иду <b>в</b> школу. Есть движение, есть цель.</p>
@@ -3949,7 +4027,7 @@
 
   <div class="pane pane-rule active">
     <p>Табыс отвечает на «кого? что?» — это то, на что направлено действие. Формы обычные, а вот употребление устроено интереснее: <b>окончание ставится не всегда</b>, и разница в смысле настоящая.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный</td><td class="kk">-ны</td><td class="kk">-ні</td><td class="kk">бала<b>ны</b>, көше<b>ні</b></td></tr>
       <tr><td>сонорный, <span class="kk">ж з</span></td><td class="kk">-ды</td><td class="kk">-ді</td><td class="kk">адам<b>ды</b>, ел<b>ді</b></td></tr>
@@ -3962,12 +4040,12 @@
       <p>По-русски эту разницу несёт контекст или слово «эту». В казахском её несёт окончание, и в этом смысле оно ближе к английскому артиклю <i>the</i>, чем к падежу.</p>
     </div>
     <ul class="rule-list">
-      <li><b>Окончание обязательно</b>, если предмет конкретный, уже упоминался или на него показывают</li>
+      <li data-cheat><b>Окончание обязательно</b>, если предмет конкретный, уже упоминался или на него показывают</li>
       <li><b>Окончание обязательно</b> у имён и местоимений: <span class="kk">Айгүлді көремін</span>, <span class="kk">оны білемін</span></li>
-      <li><b>Окончание не нужно</b>, если предмет неопределённый и стоит прямо перед глаголом: <span class="kk">су ішемін</span>, <span class="kk">нан аламын</span></li>
+      <li data-cheat><b>Окончание не нужно</b>, если предмет неопределённый и стоит прямо перед глаголом: <span class="kk">су ішемін</span>, <span class="kk">нан аламын</span></li>
       <li>После притяжательного 3-го лица окончание короткое — <span class="kk">-н</span>: <span class="kk">кітабы<b>н</b> оқимын</span></li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">мені, сені, сізді, оны, бізді, сендерді, сіздерді, оларды</span>.</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">мені, сені, сізді, оны, бізді, сендерді, сіздерді, оларды</span>.</p>
     <div class="trap"><b>Если между дополнением и глаголом что-то вклинилось — окончание нужно.</b> <span class="kk">Нан аламын</span> («покупаю хлеб») можно без окончания, потому что слова стоят вплотную. Но <span class="kk">Нан<b>ды</b> дүкеннен аламын</span> — уже с окончанием: между «хлебом» и «покупаю» встало «в магазине», и без пометки становится непонятно, что с чем связано.</div>
     <div class="tip"><b>Практическая проверка.</b> Подставь мысленно английский артикль. «Читаю <i>a</i> book» — окончание не нужно. «Читаю <i>the</i> book» — нужно. Способ грубоватый, но в девяти случаях из десяти даёт верный ответ, а главное — работает быстро, прямо в момент речи.</div>
   </div>
@@ -4091,7 +4169,7 @@
 
   <div class="pane pane-rule active">
     <p>Ты уже встречал этот падеж десятки раз с первой темы: <span class="kk">Алматыда</span>, <span class="kk">мектепте</span>, <span class="kk">үйде</span>. Теперь соберём его правило целиком — оно короткое, потому что вариантов всего два.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный, <span class="kk">ж з</span></td><td class="kk">-да</td><td class="kk">-де</td><td class="kk">қала<b>да</b>, үй<b>де</b></td></tr>
       <tr><td>глухие, <span class="kk">б в г д</span></td><td class="kk">-та</td><td class="kk">-те</td><td class="kk">жұмыс<b>та</b>, мектеп<b>те</b></td></tr>
@@ -4100,9 +4178,9 @@
       <li><b>Где:</b> <span class="kk">Мен Алматыда тұрамын</span></li>
       <li><b>Когда:</b> <span class="kk">Сағат бесте</span> — в пять часов, <span class="kk">қыста</span> — зимой</li>
       <li><b>У кого:</b> <span class="kk">Менде ақша бар</span> — у меня есть деньги</li>
-      <li>После притяжательного 3-го лица добавляется <b>н</b>: <span class="kk">үйі<b>нде</b></span> — в его доме</li>
+      <li data-cheat>После притяжательного 3-го лица добавляется <b>н</b>: <span class="kk">үйі<b>нде</b></span> — в его доме</li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">менде, сенде, сізде, онда, бізде, сендерде, сіздерде, оларда</span>.</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">менде, сенде, сізде, онда, бізде, сендерде, сіздерде, оларда</span>.</p>
     <div class="contrast">
       <div class="label">Два способа сказать «у меня есть»</div>
       <p><span class="kk">Менің кітабым бар</span> — через принадлежность. Книга моя, я её владелец.</p>
@@ -4226,7 +4304,7 @@
 
   <div class="pane pane-rule active">
     <p>Помнишь <span class="kk">Мен Алматыданмын</span> из самой первой темы — фразу, которую мы просили просто выучить? Вот теперь она разобрана целиком: <span class="kk">-дан</span> и есть шығыс, «из».</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Твёрдое</th><th>Мягкое</th><th>Пример</th></tr>
       <tr><td>гласный, <span class="kk">р у й л ж з</span></td><td class="kk">-дан</td><td class="kk">-ден</td><td class="kk">қала<b>дан</b>, үй<b>ден</b></td></tr>
       <tr><td>глухие, <span class="kk">б в г д</span></td><td class="kk">-тан</td><td class="kk">-тен</td><td class="kk">жұмыс<b>тан</b>, мектеп<b>тен</b></td></tr>
@@ -4239,7 +4317,7 @@
       <li><b>С какого времени:</b> <span class="kk">Таңнан бері</span> — с утра</li>
       <li><b>Сравнение:</b> <span class="kk">Бұл кітап одан қызық</span> — эта книга интереснее той</li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">менен, сенен, сізден, одан, бізден, сендерден, сіздерден, олардан</span>.</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">менен, сенен, сізден, одан, бізден, сендерден, сіздерден, олардан</span>.</p>
     <div class="contrast">
       <div class="label">Сравнение через «откуда»</div>
       <p>По-русски мы сравниваем словом «чем»: «эта книга интереснее <b>чем</b> та». Казахский вместо этого ставит то, с чем сравнивают, в шығыс: <span class="kk">Бұл кітап <b>одан</b> қызық</span> — буквально «эта книга <b>от той</b> интересная».</p>
@@ -4364,19 +4442,20 @@
 
   <div class="pane pane-rule active">
     <p>Последний падеж — и самый простой: у него нет твёрдого и мягкого вариантов. Гласный всегда <b>е</b>, меняется только первая буква.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Слово кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>гласный и сонорный</td><td class="kk">-мен</td><td class="kk">бала<b>мен</b>, дос<b>тарымен</b></td></tr>
       <tr><td>звонкие <span class="kk">ж з</span></td><td class="kk">-бен</td><td class="kk">қыз<b>бен</b></td></tr>
       <tr><td>глухие, <span class="kk">б в г д</span></td><td class="kk">-пен</td><td class="kk">дос<b>пен</b>, автобус<b>пен</b></td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Ряда здесь нет — гласный всегда <b>е</b>: <span class="kk">бала<b>мен</b></span>, не «баламан».</p>
     <ul class="rule-list">
       <li><b>С кем:</b> <span class="kk">Досыммен барамын</span> — иду с другом</li>
       <li><b>Чем:</b> <span class="kk">Қаламмен жазамын</span> — пишу ручкой</li>
       <li><b>На чём:</b> <span class="kk">Автобуспен келемін</span> — приезжаю на автобусе</li>
       <li>Есть длинный вариант <span class="kk">-менен/-бенен/-пенен</span> — он звучит в песнях и стихах, в обычной речи не нужен</li>
     </ul>
-    <p><b>Местоимения:</b> <span class="kk">менімен, сенімен, сізбен, онымен, бізбен, сендермен, сіздермен, олармен</span>. Первые две снова неправильные — <span class="kk">менімен</span>, а не «менмен».</p>
+    <p data-cheat><b>Местоимения:</b> <span class="kk">менімен, сенімен, сізбен, онымен, бізбен, сендермен, сіздермен, олармен</span>. Первые две снова неправильные — <span class="kk">менімен</span>, а не «менмен».</p>
     <div class="contrast">
       <div class="label">Одно окончание — три русских способа</div>
       <p>«С другом» — предлог. «Ручкой» — творительный падеж без предлога. «На автобусе» — снова предлог, но уже другой. Русский тратит на это три разные конструкции.</p>
@@ -4500,7 +4579,7 @@
 
   <div class="pane pane-rule active">
     <p>Семь падежей пройдены поодиночке. Теперь главное — научиться выбирать между ними за долю секунды, а для этого удобнее всего опираться не на названия, а на <b>вопрос</b>.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Падеж</th><th>Вопрос</th><th>Окончания</th><th>Пример</th></tr>
       <tr><td>Атау</td><td class="kk">кім? не?</td><td>—</td><td class="kk">бала</td></tr>
       <tr><td>Ілік</td><td class="kk">кімнің?</td><td class="kk">-ның -дың -тың</td><td class="kk">бала<b>ның</b></td></tr>
@@ -4511,7 +4590,7 @@
       <tr><td>Көмектес</td><td class="kk">кіммен?</td><td class="kk">-мен -бен -пен</td><td class="kk">бала<b>мен</b></td></tr>
     </table>
     <p><b>Местоимения склоняются неправильно — их проще выучить таблицей:</b></p>
-    <table>
+    <table data-cheat>
       <tr><th></th><th class="kk">мен</th><th class="kk">сен</th><th class="kk">ол</th><th class="kk">біз</th></tr>
       <tr><td>Ілік</td><td class="kk">менің</td><td class="kk">сенің</td><td class="kk">оның</td><td class="kk">біздің</td></tr>
       <tr><td>Барыс</td><td class="kk">маған</td><td class="kk">саған</td><td class="kk">оған</td><td class="kk">бізге</td></tr>
@@ -4659,7 +4738,7 @@
     <p>Буква <span class="kk">н</span> в середине — не новость: она вставляется между тәуелдік 3-го лица и падежом, это правило из темы 1.7. Там было <span class="kk">үй<b>ін</b>де</span> — «в его доме». Здесь ровно то же самое.</p>
 
     <p><b>1. Список.</b> Одно из них ты знаешь с темы 0.8 — набор слов там назывался <span class="kk">Үй ішінде</span>.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Форма</th><th>Дословно</th><th>Русский</th></tr>
       <tr><td class="kk">үст<b>інде</b></td><td>в его верхе</td><td>на</td></tr>
       <tr><td class="kk">аст<b>ында</b></td><td>в его низе</td><td>под</td></tr>
@@ -4673,10 +4752,11 @@
       <tr><td class="kk">ара<b>сында</b></td><td>в его промежутке</td><td>между</td></tr>
       <tr><td class="kk">маң<b>ында</b></td><td>в его окрестности</td><td>около</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Между тәуелдік 3-го лица и падежом всегда <b>н</b>: <span class="kk">үсті<b>н</b>де, алды<b>н</b>да</span>; после гласного — <span class="kk">орта<b>сы</b>нда</span>.</p>
     <p><span class="kk">Орта</span> и <span class="kk">ара</span> кончаются на гласный, поэтому тәуелдік у них <span class="kk">-сы</span>, а не <span class="kk">-ы</span>: <span class="kk">орта<b>сы</b>нда</span>, <span class="kk">ара<b>сы</b>нда</span>. Закон тот же, что в теме 0.7.</p>
 
     <p><b>2. Три направления.</b> Служебное имя — существительное, а значит само берёт падеж. Поменяй падеж — поменяется направление:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Падеж</th><th>Форма</th><th>Русский</th></tr>
       <tr><td>жатыс</td><td class="kk">үстелдің үст<b>інде</b></td><td>на столе — где</td></tr>
       <tr><td>барыс</td><td class="kk">үстелдің үст<b>іне</b></td><td>на стол — куда</td></tr>
@@ -4685,7 +4765,7 @@
     <p>Это та же тройка «где / куда / откуда» из тем 1.2, 1.4 и 1.5. Ничего нового учить не нужно — падежи навешиваются на служебное имя так же, как на любое другое слово.</p>
 
     <p><b>3. С местоимением тәуелдік согласуется по лицу.</b> Здесь ошибаются чаще всего:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">менің алд<b>ым</b>да</td><td>передо мной</td></tr>
       <tr><td class="kk">сенің алд<b>ың</b>да</td><td>перед тобой</td></tr>
@@ -4854,7 +4934,7 @@
 
   <div class="pane pane-rule active">
     <p>В словаре глагол стоит в форме на <b>-у</b>: <span class="kk">бару, келу, жазу</span> — «идти, приходить, писать». Но окончания цепляются не к ней. Снимаешь <b>-у</b> — получаешь <b>основу</b> (<span class="kk">негіз</span>), и уже к основе приклеивается всё остальное: время, лицо, отрицание.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Словарная форма</th><th>Основа</th><th>Это же — приказ «сен»</th></tr>
       <tr><td class="kk">бару</td><td class="kk"><b>бар</b></td><td class="kk">Бар! <span class="hint">иди</span></td></tr>
       <tr><td class="kk">келу</td><td class="kk"><b>кел</b></td><td class="kk">Кел! <span class="hint">приходи</span></td></tr>
@@ -4862,9 +4942,10 @@
       <tr><td class="kk">беру</td><td class="kk"><b>бер</b></td><td class="kk">Бер! <span class="hint">дай</span></td></tr>
       <tr><td class="kk">істеу</td><td class="kk"><b>істе</b></td><td class="kk">Істе! <span class="hint">делай</span></td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Не всегда «отрезать -у»: <span class="kk">оқу → оқы</span>, <span class="kk">шығу → шық</span>, <span class="kk">қорқу → қорық</span>.</p>
     <p>Голая основа — это и есть приказ на «ты». Ничего добавлять не нужно, и короче в казахском не бывает.</p>
     <p><b>Кому говоришь — то и добавляешь:</b></p>
-    <table>
+    <table data-cheat>
       <tr><th>Кому</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td class="kk">сен</td><td>— <span class="hint">голая основа</span></td><td class="kk"><b>Кел!</b> <span class="hint">приходи</span></td></tr>
       <tr><td class="kk">сіз</td><td class="kk">-ыңыз/-іңіз<br><span class="hint">после гласного -ңыз/-ңіз</span></td><td class="kk"><b>Келіңіз!</b> <span class="hint">приходите</span></td></tr>
@@ -4878,8 +4959,8 @@
     <ul class="rule-list">
       <li><span class="kk">бар</span> → <span class="kk"><b>барма</b></span> — не ходи · <span class="kk"><b>бармаңыз</b></span> — не ходите</li>
       <li><span class="kk">кел</span> → <span class="kk"><b>келме</b></span> · <span class="kk">ал</span> → <span class="kk"><b>алма</b></span> — не бери</li>
-      <li>после звонких <span class="kk">ж з</span> — <span class="kk">-ба/-бе</span>: <span class="kk">жаз</span> → <span class="kk"><b>жазба</b></span></li>
-      <li>после глухих — <span class="kk">-па/-пе</span>: <span class="kk">айт</span> → <span class="kk"><b>айтпа</b></span>, <span class="kk">күт</span> → <span class="kk"><b>күтпе</b></span>, <span class="kk">асық</span> → <span class="kk"><b>асықпа</b></span></li>
+      <li data-cheat>после звонких <span class="kk">ж з</span> — <span class="kk">-ба/-бе</span>: <span class="kk">жаз</span> → <span class="kk"><b>жазба</b></span></li>
+      <li data-cheat>после глухих — <span class="kk">-па/-пе</span>: <span class="kk">айт</span> → <span class="kk"><b>айтпа</b></span>, <span class="kk">күт</span> → <span class="kk"><b>күтпе</b></span>, <span class="kk">асық</span> → <span class="kk"><b>асықпа</b></span></li>
     </ul>
     <p><b>Смягчитель <span class="kk">-шы/-ші</span></b> превращает приказ в просьбу — примерно как русское «пожалуйста»: <span class="kk">айт<b>шы</b></span> — «скажи-ка», <span class="kk">беріңіз<b>ші</b></span> — «дайте, пожалуйста». Эту форму ты уже видел в теме 1.3.</p>
     <div class="contrast">
@@ -5022,7 +5103,7 @@
 
   <div class="pane pane-rule active">
     <p>Собирается из трёх кусков: <b>основа</b> + <b>-а/-е</b> (после согласного) или <b>-й</b> (после гласного) + <b>жіктік жалғау</b> из темы 0.4. Ничего нового заучивать почти не нужно — личные окончания ты уже знаешь.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th class="kk">бар- <span class="hint">твёрдая</span></th><th class="kk">кел- <span class="hint">мягкая</span></th><th class="kk">оқы- <span class="hint">на гласный</span></th></tr>
       <tr><td class="kk">мен</td><td class="kk">бар<b>амын</b></td><td class="kk">кел<b>емін</b></td><td class="kk">оқ<b>имын</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">бар<b>асың</b></td><td class="kk">кел<b>есің</b></td><td class="kk">оқ<b>исың</b></td></tr>
@@ -5031,9 +5112,10 @@
       <tr><td class="kk">біз</td><td class="kk">бар<b>амыз</b></td><td class="kk">кел<b>еміз</b></td><td class="kk">оқ<b>имыз</b></td></tr>
       <tr><td class="kk">олар</td><td class="kk">бар<b>ады</b></td><td class="kk">кел<b>еді</b></td><td class="kk">оқ<b>иды</b></td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden><span class="kk">оқы + й</span> → <span class="kk"><b>оқи</b></span>: <span class="kk">оқимын, оқиды</span>. Глухая перед гласным звенит: <span class="kk">шық + а → шыға</span>.</p>
     <ul class="rule-list">
-      <li><b>Для «мен» и «біз» всегда вариант с м</b> — <span class="kk">-мын/-мін, -мыз/-міз</span>. Мучиться с выбором <span class="kk">-пын/-бін</span>, как в теме 0.4, здесь не нужно: перед личным окончанием всегда стоит гласный или <span class="kk">й</span>, а после них суффикс берёт самый мягкий вариант</li>
-      <li><b>У «ол» здесь есть окончание</b> — <span class="kk">-ды/-ді</span>. Это отличается от именного сказуемого: <span class="kk">Ол дәрігер</span> (без окончания), но <span class="kk">Ол келеді</span></li>
+      <li data-cheat><b>Для «мен» и «біз» всегда вариант с м</b> — <span class="kk">-мын/-мін, -мыз/-міз</span>. Мучиться с выбором <span class="kk">-пын/-бін</span>, как в теме 0.4, здесь не нужно: перед личным окончанием всегда стоит гласный или <span class="kk">й</span>, а после них суффикс берёт самый мягкий вариант</li>
+      <li data-cheat><b>У «ол» здесь есть окончание</b> — <span class="kk">-ды/-ді</span>. Это отличается от именного сказуемого: <span class="kk">Ол дәрігер</span> (без окончания), но <span class="kk">Ол келеді</span></li>
       <li><b>Множественное число глагол не повторяет:</b> <span class="kk">Балалар оқиды</span>, а не «оқидылар». Раз в подлежащем уже есть <span class="kk">-лар</span>, глаголу его дублировать незачем</li>
     </ul>
     <p><b>Почему «переходное» (<span class="kk">ауыспалы</span>).</b> Одна и та же форма покрывает и настоящее, и будущее. Что именно имеется в виду, говорит не глагол, а соседнее слово:</p>
@@ -5045,7 +5127,7 @@
     </table>
     <p><b>Отрицание:</b> основа + <span class="kk">-ма/-ме/-ба/-бе/-па/-пе</span> + <b>-й</b> + жіктік. Соединитель после отрицания всегда <span class="kk">-й</span>, потому что <span class="kk">-ма/-ме</span> кончается на гласный — выбирать не приходится.</p>
     <ul class="rule-list">
-      <li><span class="kk">бар + ма + й + мын = <b>бармаймын</b></span> — не пойду</li>
+      <li data-cheat><span class="kk">бар + ма + й + мын = <b>бармаймын</b></span> — не пойду</li>
       <li><span class="kk">біл + ме + й + мін = <b>білмеймін</b></span> — не знаю</li>
       <li><span class="kk">айт + па + й + мын = <b>айтпаймын</b></span> — не скажу</li>
       <li><span class="kk">жаз + ба + й + мын = <b>жазбаймын</b></span> — не напишу</li>
@@ -5199,7 +5281,7 @@
       <tr><td class="kk">жатыр</td><td>лежит</td><td>нейтральный, годится всегда</td></tr>
     </table>
     <p><b>Сами по себе</b> эти четыре уже значат действие прямо сейчас — и берут жіктік напрямую, без всякого <span class="kk">-а/-е</span>:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th class="kk">отыр</th><th class="kk">тұр</th><th class="kk">жүр</th><th class="kk">жатыр</th></tr>
       <tr><td class="kk">мен</td><td class="kk">отыр<b>мын</b></td><td class="kk">тұр<b>мын</b></td><td class="kk">жүр<b>мін</b></td><td class="kk">жатыр<b>мын</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">отыр<b>сың</b></td><td class="kk">тұр<b>сың</b></td><td class="kk">жүр<b>сің</b></td><td class="kk">жатыр<b>сың</b></td></tr>
@@ -5210,12 +5292,13 @@
     <p>У «ол» окончания нет вообще — <span class="kk">Ол отыр</span> значит «он сидит». Это единственное место в глаголе, где 3-е лицо остаётся голым.</p>
     <p><b>Составная форма.</b> Смысловой глагол получает <span class="kk">-ып/-іп</span> (после согласного) или <span class="kk">-п</span> (после гласного), а помощник берёт на себя лицо и время:</p>
     <ul class="rule-list">
-      <li><span class="kk">жаз + ып + отырмын = <b>жазып отырмын</b></span> — пишу (сижу и пишу)</li>
-      <li><span class="kk">оқы + п + отыр = <b>оқып отыр</b></span> — читает</li>
+      <li data-cheat><span class="kk">жаз + ып + отырмын = <b>жазып отырмын</b></span> — пишу (сижу и пишу)</li>
+      <li data-cheat><span class="kk">оқы + п + отыр = <b>оқып отыр</b></span> — читает</li>
       <li><span class="kk">тыңда + п + тұрмын = <b>тыңдап тұрмын</b></span> — слушаю</li>
       <li><span class="kk">күт + іп + тұрмын = <b>күтіп тұрмын</b></span> — жду</li>
       <li><span class="kk">істе + п + жатырмын = <b>істеп жатырмын</b></span> — делаю</li>
     </ul>
+    <p class="cheat-line" data-cheat hidden>Глаголы движения перед <span class="kk">жатыр</span> — с -а/-е: <span class="kk">бара жатырмын</span>, <span class="kk">келе жатырмын</span>.</p>
     <p><b>Глаголы движения — исключение:</b> перед <span class="kk">жатыр</span> они берут не <span class="kk">-ып</span>, а <span class="kk">-а/-е</span>. <span class="kk">Бар<b>а</b> жатырмын</span> — «еду прямо сейчас», <span class="kk">кел<b>е</b> жатырмын</span> — «иду сюда». Формы редкие по правилу, но частые в речи — выучи их как есть.</p>
     <div class="contrast">
       <div class="label">Разделение, которого нет в русском</div>
@@ -5357,12 +5440,12 @@
 
   <div class="pane pane-rule active">
     <p>Основа + <b>-ды/-ді</b> или <b>-ты/-ті</b> + короткое личное окончание. Это главное прошедшее в языке: всё, что случилось вчера, на прошлой неделе или только что, берёт именно его.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный, звонкий</td><td class="kk">-ды/-ді</td><td class="kk">бар<b>ды</b>, кел<b>ді</b>, оқы<b>ды</b>, жаз<b>ды</b></td></tr>
       <tr><td>глухой <span class="hint">(қатаң)</span></td><td class="kk">-ты/-ті</td><td class="kk">айт<b>ты</b>, күт<b>ті</b>, шық<b>ты</b>, іш<b>ті</b></td></tr>
     </table>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th>Окончание</th><th class="kk">бар-</th><th class="kk">кел-</th></tr>
       <tr><td class="kk">мен</td><td class="kk">-м</td><td class="kk">барды<b>м</b></td><td class="kk">келді<b>м</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">-ң</td><td class="kk">барды<b>ң</b></td><td class="kk">келді<b>ң</b></td></tr>
@@ -5376,7 +5459,7 @@
     <p><b>Личные окончания здесь другие — и это главное, что нужно удержать.</b> Не <span class="kk">-мын/-сың</span> из темы 0.4, а короткие <span class="kk">-м / -ң / -қ</span>. Это те же окончания, что у притяжательного: <span class="kk">кітабы<b>м</b></span> — «моя книга», <span class="kk">барды<b>м</b></span> — «я пошёл».</p>
     <p><b>Отрицание:</b> основа + <span class="kk">-ма/-ме/-ба/-бе/-па/-пе</span> + <span class="kk">-ды/-ді</span> + личное. После отрицания всегда <span class="kk">-ды/-ді</span>, потому что перед ним гласный:</p>
     <ul class="rule-list">
-      <li><span class="kk">бар + ма + ды + м = <b>бармадым</b></span> — я не пошёл</li>
+      <li data-cheat><span class="kk">бар + ма + ды + м = <b>бармадым</b></span> — я не пошёл</li>
       <li><span class="kk">кел + ме + ді + м = <b>келмедім</b></span> — я не пришёл</li>
       <li><span class="kk">айт + па + ды + м = <b>айтпадым</b></span> — я не сказал</li>
       <li><span class="kk">біл + ме + ді + <span style="opacity:.55">—</span> = <b>білмеді</b></span> — он не знал</li>
@@ -5521,12 +5604,12 @@
 
   <div class="pane pane-rule active">
     <p>Второе прошедшее время. Основа + <b>-ған/-ген</b> или <b>-қан/-кен</b> + жіктік жалғау — на этот раз <b>обычное</b>, то самое из темы 0.4.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный, звонкий</td><td class="kk">-ған/-ген</td><td class="kk">бар<b>ған</b>, кел<b>ген</b>, оқы<b>ған</b>, жаз<b>ған</b></td></tr>
       <tr><td>глухой <span class="hint">(қатаң)</span></td><td class="kk">-қан/-кен</td><td class="kk">айт<b>қан</b>, шық<b>қан</b>, күт<b>кен</b>, іш<b>кен</b></td></tr>
     </table>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th class="kk">бар-</th><th class="kk">кел-</th><th class="kk">айт-</th></tr>
       <tr><td class="kk">мен</td><td class="kk">барған<b>мын</b></td><td class="kk">келген<b>мін</b></td><td class="kk">айтқан<b>мын</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">барған<b>сың</b></td><td class="kk">келген<b>сің</b></td><td class="kk">айтқан<b>сың</b></td></tr>
@@ -5535,6 +5618,7 @@
       <tr><td class="kk">біз</td><td class="kk">барған<b>мыз</b></td><td class="kk">келген<b>міз</b></td><td class="kk">айтқан<b>мыз</b></td></tr>
       <tr><td class="kk">олар</td><td class="kk">барған</td><td class="kk">келген</td><td class="kk">айтқан</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Отрицание: <span class="kk">бар + ма + ған → бармағанмын</span>, <span class="kk">келмегенмін</span>.</p>
     <p><b>Когда берут его, а не жедел өткен из темы 2.4</b> — три случая:</p>
     <ul class="rule-list">
       <li><b>Давно и не своими глазами:</b> <span class="kk">Абай 1845 жылы туған</span> — Абай родился в 1845 году. Говорящего там не было</li>
@@ -5687,7 +5771,7 @@
 
   <div class="pane pane-rule active">
     <p>Будущих времён в казахском <b>три</b>. Одно ты уже знаешь — <span class="kk">барамын</span> из темы 2.2, оно рабочее и покрывает почти всё. Два новых добавляют то, чего в русском будущем нет вообще: <b>насколько говорящий уверен</b>.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Форма</th><th>Пример</th><th>Что значит</th></tr>
       <tr><td>2.2 <span class="hint">-а/-е/-й</span></td><td class="kk">барамын</td><td>пойду — просто факт</td></tr>
       <tr><td>болжалды <span class="hint">-ар</span></td><td class="kk">барармын</td><td>наверное, пойду</td></tr>
@@ -5695,7 +5779,7 @@
     </table>
 
     <p><b>1. Болжалды келер шақ</b> <span class="hint">(предполагаемое)</span> — основа + <b>-ар/-ер/-р</b> + обычное жіктік жалғау.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>согласный, твёрдый ряд</td><td class="kk">-ар</td><td class="kk">бар<b>ар</b>, айт<b>ар</b>, жаз<b>ар</b></td></tr>
       <tr><td>согласный, мягкий ряд</td><td class="kk">-ер</td><td class="kk">кел<b>ер</b>, біл<b>ер</b>, көр<b>ер</b></td></tr>
@@ -5711,7 +5795,7 @@
       <tr><td class="kk">олар</td><td class="kk">барар</td><td class="kk">келер</td><td class="kk">оқыр</td></tr>
     </table>
     <p><b>Отрицание у него своё — на <span class="kk">-с</span>,</b> и это единственное место в глаголе, где так. Основа + <span class="kk">-ма/-ме/-ба/-бе/-па/-пе</span> + <b>с</b> + жіктік:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Утверждение</th><th>Отрицание</th><th>С лицом</th></tr>
       <tr><td class="kk">барар</td><td class="kk">бар<b>мас</b></td><td class="kk">бармас<b>пын</b></td></tr>
       <tr><td class="kk">келер</td><td class="kk">кел<b>мес</b></td><td class="kk">келмес<b>пін</b></td></tr>
@@ -5720,7 +5804,7 @@
     </table>
 
     <p><b>2. Мақсатты келер шақ</b> <span class="hint">(намеренное)</span> — основа + <b>-мақ/-мек</b> + жіктік. Выбор буквы тот же самый, что у отрицания из темы 2.1: <b>м</b> — <b>б</b> — <b>п</b>.</p>
-    <table>
+    <table data-cheat>
       <tr><th>После чего</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный</td><td class="kk">-мақ/-мек</td><td class="kk">бар<b>мақ</b>, кел<b>мек</b>, оқы<b>мақ</b></td></tr>
       <tr><td>звонкий <span class="kk">з ж</span></td><td class="kk">-бақ/-бек</td><td class="kk">жаз<b>бақ</b>, қаз<b>бақ</b></td></tr>
@@ -5737,7 +5821,7 @@
     <ul class="rule-list">
       <li><b>В живой речи чаще с <span class="kk">-шы/-ші</span></b>: <span class="kk">бармақ<b>шы</b>мын</span> — «собираюсь пойти». Тот же смягчитель, что в <span class="kk">айтшы</span> из темы 2.1, только здесь он не смягчает, а просто прирос к форме</li>
       <li><b>Отрицание — через <span class="kk">емес</span></b> из темы 0.12: <span class="kk">бармақ емеспін</span> — «не собираюсь идти». Внутрь слова тут ничего не вставляют</li>
-      <li><b>После <span class="kk">-мақ</span> личное окончание глухое</b> — <span class="kk">-пын/-пыз</span>, а не <span class="kk">-мын/-мыз</span>: перед ним стоит глухая <span class="kk">қ</span>. Правило из темы 0.4 работает как обычно</li>
+      <li data-cheat><b>После <span class="kk">-мақ</span> личное окончание глухое</b> — <span class="kk">-пын/-пыз</span>, а не <span class="kk">-мын/-мыз</span>: перед ним стоит глухая <span class="kk">қ</span>. Правило из темы 0.4 работает как обычно</li>
     </ul>
     <div class="contrast">
       <div class="label">Уверенность: русский добавляет слово, казахский — букву</div>
@@ -5891,14 +5975,14 @@
     <p>Отрицание встречалось в каждой теме блока по кусочку. Пора собрать его целиком: правило одно, а хвостов у него семь. <b>Порядок сборки не меняется никогда:</b></p>
     <p><span class="kk">бар</span> + <span class="kk">ма</span> + <span class="kk">ды</span> + <span class="kk">м</span> = <span class="kk"><b>бармадым</b></span> — <span class="hint">основа · отрицание · время · лицо</span></p>
     <p><b>Какую букву выбрать — м, б или п</b> — решает последний звук основы. Это тот же закон из темы 0.2, что и у всех остальных окончаний, только тройка другая:</p>
-    <table>
+    <table data-cheat>
       <tr><th>После чего</th><th>Форма</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный <span class="hint">р л й у м н ң</span></td><td class="kk">-ма/-ме</td><td class="kk">оқы<b>ма</b>, бар<b>ма</b>, кел<b>ме</b></td></tr>
       <tr><td>звонкий <span class="kk">з ж</span></td><td class="kk">-ба/-бе</td><td class="kk">жаз<b>ба</b>, қаз<b>ба</b></td></tr>
       <tr><td>глухой <span class="hint">(қатаң)</span></td><td class="kk">-па/-пе</td><td class="kk">айт<b>па</b>, күт<b>пе</b>, іш<b>пе</b></td></tr>
     </table>
     <p><b>Все формы глагола разом.</b> Отрицание одно и то же, меняется только то, что стоит справа от него:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Тема</th><th>Есть</th><th>Нет</th></tr>
       <tr><td>2.1 <span class="hint">бұйрық</span></td><td class="kk">бар!</td><td class="kk">бар<b>ма</b>!</td></tr>
       <tr><td>2.2 <span class="hint">ауыспалы</span></td><td class="kk">барады</td><td class="kk">бар<b>май</b>ды</td></tr>
@@ -5909,7 +5993,7 @@
       <tr><td>2.6 <span class="hint">мақсатты</span></td><td class="kk">бармақ</td><td class="kk">бармақ <b>емес</b></td></tr>
     </table>
     <ul class="rule-list">
-      <li><b>Перед <span class="kk">-а/-е</span> отрицание сливается в <span class="kk">-май/-мей</span></b>: <span class="kk">бар + ма + а + ды</span> невозможно, два гласных подряд язык не терпит, поэтому <span class="kk">бармайды</span>. Это единственное сращение во всей схеме</li>
+      <li data-cheat><b>Перед <span class="kk">-а/-е</span> отрицание сливается в <span class="kk">-май/-мей</span></b>: <span class="kk">бар + ма + а + ды</span> невозможно, два гласных подряд язык не терпит, поэтому <span class="kk">бармайды</span>. Это единственное сращение во всей схеме</li>
       <li><b>Перед <span class="kk">-ды</span> и <span class="kk">-ған</span> ничего не происходит</b>: <span class="kk">бармады</span>, <span class="kk">бармаған</span>. Выбирать между <span class="kk">-ды/-ты</span> и <span class="kk">-ған/-қан</span> тоже не приходится — перед ними всегда гласный <b>а</b> отрицания</li>
       <li><b>Только у <span class="kk">-ар</span> форма ломается</b>: <span class="kk">барар → бармас</span>. Это исключение из темы 2.6, других таких нет</li>
     </ul>
@@ -6071,7 +6155,7 @@
   <div class="pane pane-rule active">
     <p>Огромная часть казахских действий выражается <b>парой глаголов</b>. Первый несёт смысл и стоит в көсемше — форме на <span class="kk">-ып/-іп/-п</span> из темы 2.3. Второй называется <b>көмекші етістік</b>, вспомогательный: свой словарный смысл он теряет почти целиком, зато добавляет оттенок и забирает на себя время, лицо и отрицание.</p>
     <p><span class="kk">айт</span> + <span class="kk">ып</span> + <span class="kk">бер</span> + <span class="kk">ді</span> + <span class="kk">м</span> = <span class="kk"><b>айтып бердім</b></span> — <span class="hint">«я рассказал» (кому-то)</span></p>
-    <table>
+    <table data-cheat>
       <tr><th>Көмекші</th><th>Что добавляет</th><th>Пример</th></tr>
       <tr><td class="kk">алу <span class="hint">брать</span></td><td>в свою пользу, себе</td><td class="kk">сатып алу <span class="hint">купить</span></td></tr>
       <tr><td class="kk">беру <span class="hint">давать</span></td><td>для другого</td><td class="kk">айтып беру <span class="hint">рассказать</span></td></tr>
@@ -6083,13 +6167,14 @@
       <tr><td class="kk">болу <span class="hint">быть</span></td><td>завершить</td><td class="kk">жеп болу <span class="hint">доесть</span></td></tr>
     </table>
     <p><b>Всё изменяемое висит на втором глаголе.</b> Первый застыл в көсемше и не меняется больше никогда:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Форма</th><th>Перевод</th></tr>
       <tr><td class="kk">айтып <b>беремін</b></td><td>расскажу</td></tr>
       <tr><td class="kk">айтып <b>бердім</b></td><td>рассказал</td></tr>
       <tr><td class="kk">айтып <b>бермедім</b></td><td>не рассказал</td></tr>
       <tr><td class="kk">айтып <b>берген</b></td><td>рассказывал (давно)</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Первый глагол застыл в -ып; отрицание — только на втором: <span class="kk">айтып бер<b>ме</b>дім</span> — «не рассказал».</p>
     <p><b>Второе көсемше — на <span class="kk">-а/-е/-й</span></b> — сочетается только с двумя помощниками, и смысл там другой:</p>
     <ul class="rule-list">
       <li><span class="kk">оқ<b>и</b> бастадым</span> — начал читать. <span class="kk">Бастау</span> всегда идёт с этой формой, с <span class="kk">-ып</span> его не ставят</li>
@@ -6246,7 +6331,7 @@
     <p>В русском «нужно», «могу», «хочу» и «можно» — четыре отдельных слова, и глагол при них не меняется. В казахском ни одного такого слова нет: каждый смысл собирается своей конструкцией, и три из четырёх перестраивают предложение целиком.</p>
 
     <p><b>1. Керек — «нужно».</b> Глагол берётся в словарной форме на <span class="kk">-у</span>, а тот, кому нужно, уходит в барыс из темы 1.2:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Конструкция</th><th>Перевод</th></tr>
       <tr><td class="kk"><b>Маған</b> бару керек</td><td>мне нужно идти</td></tr>
       <tr><td class="kk"><b>Саған</b> оқу керек</td><td>тебе нужно учиться</td></tr>
@@ -6255,7 +6340,7 @@
     <p>Точнее и книжнее — через ілік и тәуелдік: <span class="kk">Менің бар<b>уым</b> керек</span> — «я должен пойти». Дальше по лицам: <span class="kk">бар<b>уың</b> керек</span>, <span class="kk">бар<b>уы</b> керек</span>, <span class="kk">бар<b>уымыз</b> керек</span>. Само <span class="kk">керек</span> не меняется никогда — ни по лицам, ни по числам.</p>
 
     <p><b>2. Көсемше на -а/-е/-й + алу — «мочь».</b> Тот самый <span class="kk">алу</span> из прошлой темы, но с другим көсемше он значит не «себе», а «в состоянии»:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th class="kk">бар-</th><th class="kk">оқы-</th></tr>
       <tr><td class="kk">мен</td><td class="kk">бара ала<b>мын</b></td><td class="kk">оқи ала<b>мын</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">бара ала<b>сың</b></td><td class="kk">оқи ала<b>сың</b></td></tr>
@@ -6264,12 +6349,12 @@
       <tr><td class="kk">біз</td><td class="kk">бара ала<b>мыз</b></td><td class="kk">оқи ала<b>мыз</b></td></tr>
     </table>
     <ul class="rule-list">
-      <li><b>Отрицание — на <span class="kk">алу</span></b>: <span class="kk">бара ал<b>ма</b>ймын</span> — не могу пойти, <span class="kk">айта ал<b>ма</b>йды</span> — не может сказать</li>
+      <li data-cheat><b>Отрицание — на <span class="kk">алу</span></b>: <span class="kk">бара ал<b>ма</b>ймын</span> — не могу пойти, <span class="kk">айта ал<b>ма</b>йды</span> — не может сказать</li>
       <li><b>В прошедшем то же самое</b>: <span class="kk">бара алдым</span> — смог пойти, <span class="kk">бара алмадым</span> — не смог</li>
     </ul>
 
     <p><b>3. -ғы/-гі + тәуелдік + келу — «хотеть».</b> Самая чужая конструкция блока. Дословно она значит «моё хотение-идти приходит»:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th>Хочет пойти</th></tr>
       <tr><td class="kk">мен</td><td class="kk">бар<b>ғым</b> келеді</td></tr>
       <tr><td class="kk">сен</td><td class="kk">бар<b>ғың</b> келеді</td></tr>
@@ -6277,7 +6362,8 @@
       <tr><td class="kk">ол</td><td class="kk">бар<b>ғысы</b> келеді</td></tr>
       <tr><td class="kk">біз</td><td class="kk">бар<b>ғымыз</b> келеді</td></tr>
     </table>
-    <table>
+    <p class="cheat-line" data-cheat hidden>«Хочет» — через ілік: <span class="kk">Менің барғым келеді</span>, не «мен барғым».</p>
+    <table data-cheat>
       <tr><th>Основа кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>гласный, сонорный, звонкий</td><td class="kk">-ғы/-гі</td><td class="kk">бар<b>ғы</b>м, кел<b>гі</b>м, оқы<b>ғы</b>м</td></tr>
       <tr><td>глухой <span class="hint">(қатаң)</span></td><td class="kk">-қы/-кі</td><td class="kk">айт<b>қы</b>м, іш<b>кі</b>м</td></tr>
@@ -6289,7 +6375,7 @@
     </ul>
 
     <p><b>4. -уға болады — «можно».</b> Словарная форма на <span class="kk">-у</span> + барыс + <span class="kk">болады</span>:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Форма</th><th>Перевод</th></tr>
       <tr><td class="kk">Кіру<b>ге болады</b></td><td>можно войти</td></tr>
       <tr><td class="kk">Кіру<b>ге бола ма?</b></td><td>можно войти?</td></tr>
@@ -6446,7 +6532,7 @@
 
   <div class="pane pane-rule active">
     <p><b>Есімше</b> — форма глагола, которая ведёт себя как прилагательное: она определяет существительное и всегда стоит <b>перед</b> ним. Слова «который» в казахском нет вообще, и всё русское придаточное сворачивается в одно определение.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Окончание</th><th>Когда</th><th>Пример</th></tr>
       <tr><td class="kk">-ған/-ген<br>-қан/-кен</td><td>прошедшее</td><td class="kk">барған адам <span class="hint">человек, который пошёл</span></td></tr>
       <tr><td class="kk">-атын/-етін<br>-йтын/-йтін</td><td>обычное, будущее</td><td class="kk">оқитын бала <span class="hint">ребёнок, который учится</span></td></tr>
@@ -6454,7 +6540,7 @@
       <tr><td class="kk">-ушы/-уші</td><td>деятель</td><td class="kk">оқушы <span class="hint">ученик</span></td></tr>
     </table>
     <p><b>Два первых нужны постоянно, и оба ты уже умеешь собирать.</b> <span class="kk">-ған/-қан</span> — это ровно та форма из темы 2.5, а <span class="kk">-ар</span> — из темы 2.6. Новое здесь только <span class="kk">-атын/-етін</span>:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа кончается на</th><th>Окончание</th><th>Пример</th></tr>
       <tr><td>согласный</td><td class="kk">-атын/-етін</td><td class="kk">бар<b>атын</b>, кел<b>етін</b>, айт<b>атын</b></td></tr>
       <tr><td>гласный</td><td class="kk">-йтын/-йтін</td><td class="kk">оқ<b>итын</b>, істе<b>йтін</b>, сөйле<b>йтін</b></td></tr>
@@ -6474,7 +6560,7 @@
       <li><span class="kk">Барған<b>ды</b> көрдім</span> — «я видел того, кто пошёл»</li>
     </ul>
     <p><b>Отсюда же два самых частых оборота с отрицанием</b> — те, что были обещаны в теме 2.7:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Оборот</th><th>Перевод</th></tr>
       <tr><td class="kk">Мен барған <b>жоқпын</b></td><td>я не ходил</td></tr>
       <tr><td class="kk">Ол оқып отырған <b>жоқ</b></td><td>он сейчас не читает</td></tr>
@@ -6629,7 +6715,7 @@
 
   <div class="pane pane-rule active">
     <p><b>Көсемше</b> — форма глагола, которая сама по себе ничего не говорит о времени и лице. Её работа — прицепить действие к другому действию. Ты пользуешься ею с темы 2.3, а теперь она собирается в целую систему: <b>это главный способ строить длинное предложение по-казахски</b>.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Окончание</th><th>Значение</th><th>Пример</th></tr>
       <tr><td class="kk">-ып/-іп/-п</td><td>сделав, и потом</td><td class="kk">келіп <span class="hint">придя</span></td></tr>
       <tr><td class="kk">-а/-е/-й</td><td>делая, одновременно</td><td class="kk">күле <span class="hint">смеясь</span></td></tr>
@@ -6646,8 +6732,8 @@
     <p>В цепочке может быть три, пять, восемь звеньев — окончание всё равно одно, в самом конце. Оно и задаёт время и лицо сразу для всех: <span class="kk">кеттім</span> — значит, вставал и пил чай тоже я, и тоже в прошлом.</p>
     <p><b>Разница между двумя главными формами:</b></p>
     <ul class="rule-list">
-      <li><span class="kk">-ып/-іп/-п</span> — <b>сначала одно, потом другое</b>: <span class="kk">келіп айтты</span> — пришёл и сказал</li>
-      <li><span class="kk">-а/-е/-й</span> — <b>одновременно, образ действия</b>: <span class="kk">күле айтты</span> — сказал смеясь</li>
+      <li data-cheat><span class="kk">-ып/-іп/-п</span> — <b>сначала одно, потом другое</b>: <span class="kk">келіп айтты</span> — пришёл и сказал</li>
+      <li data-cheat><span class="kk">-а/-е/-й</span> — <b>одновременно, образ действия</b>: <span class="kk">күле айтты</span> — сказал смеясь</li>
       <li><b>Удвоение <span class="kk">-а-а</span> даёт постепенность</b>: <span class="kk">жүре-жүре үйренесің</span> — «идя-идя научишься», то есть со временем. <span class="kk">Айта-айта</span> — повторяя раз за разом</li>
     </ul>
     <p><b>Отрицание в цепочке — своё:</b> не <span class="kk">-ып</span> с отрицанием, а форма <span class="kk">-май/-мей</span>, знакомая по теме 2.7:</p>
@@ -6812,7 +6898,7 @@
 
   <div class="pane pane-rule active">
     <p>Русское «если» — отдельное слово, и глагол при нём остаётся обычным: «если я <b>пойду</b>». Казахский поступает наоборот: слова «если» в предложении может не быть вовсе, а условие вешается прямо на глагол окончанием <span class="kk">-са/-се</span>. После него идёт личное окончание — то же самое, что в жедел өткен шақ из темы 2.4.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Кто</th><th class="kk">бар-</th><th class="kk">кел-</th></tr>
       <tr><td class="kk">мен</td><td class="kk">бар<b>сам</b></td><td class="kk">кел<b>сем</b></td></tr>
       <tr><td class="kk">сен</td><td class="kk">бар<b>саң</b></td><td class="kk">кел<b>сең</b></td></tr>
@@ -6825,10 +6911,11 @@
     <div class="tip"><b>Хорошая новость про выбор буквы.</b> У <span class="kk">-са/-се</span> всего два варианта, и глухие с звонкими на них не влияют: <span class="kk">айт<b>са</b></span>, <span class="kk">кет<b>се</b></span>, <span class="kk">іш<b>се</b></span>, <span class="kk">оқы<b>са</b></span>. Смотришь только на гармонию гласных из темы 0.1 — твёрдый корень или мягкий. После <span class="kk">-ды/-ті/-ты</span> из прошедшего времени это отдых.</div>
     <p><b>Отрицание</b> — обычное <span class="kk">-ма/-ме/-ба/-бе/-па/-пе</span> из темы 2.7, и уже поверх него <span class="kk">-са</span>:</p>
     <ul class="rule-list">
-      <li><span class="kk">бар<b>ма</b>сам</span> — если я не пойду</li>
-      <li><span class="kk">кел<b>ме</b>се</span> — если он не придёт</li>
+      <li data-cheat><span class="kk">бар<b>ма</b>сам</span> — если я не пойду</li>
+      <li data-cheat><span class="kk">кел<b>ме</b>се</span> — если он не придёт</li>
       <li><span class="kk">айт<b>па</b>саң</span> — если ты не скажешь</li>
     </ul>
+    <p class="cheat-line" data-cheat hidden>Условие идёт первым: <span class="kk">Уақытым болса, келемін</span>.</p>
     <p><b>Слово «егер» есть, но оно не главное.</b> Его можно поставить в начале — <span class="kk">Егер уақытың болса, кел</span>, — а можно не ставить: <span class="kk">Уақытың болса, кел</span>. Смысл один и тот же. Условие несёт окончание, а <span class="kk">егер</span> только заранее предупреждает слушателя, что сейчас будет условие.</p>
     <p><b>Условие всегда идёт первым</b>, главное предложение — вторым. Время и лицо главного предложения ставятся как обычно, а глагол на <span class="kk">-са</span> сам по себе времени не имеет:</p>
     <table>
@@ -6851,7 +6938,7 @@
       <tr><td class="kk">Осында отыр<b>саң болады</b></td><td>можешь сесть здесь</td></tr>
     </table>
     <p><b>«Если бы» — то же <span class="kk">-са</span> плюс <span class="kk">-ар еді</span>.</b> Вторая половина берётся из темы 2.6: причастие на <span class="kk">-ар/-ер</span> и вспомогательное <span class="kk">еді</span>. Получается нереальное условие — то, чего нет:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Уақытым болса, бар<b>ар едім</b></td><td>будь у меня время, я бы пошёл</td></tr>
       <tr><td class="kk">Білсем, айт<b>ар едім</b></td><td>если бы я знал, сказал бы</td></tr>
@@ -7004,7 +7091,7 @@
 
   <div class="pane pane-rule active">
     <p>В русском все желания обслуживает один глагол «хотеть»: хочу пойти, хочу, чтобы он пришёл, давай пойдём. В казахском это три разные конструкции, и выбор зависит от того, <b>чьё желание</b>. Одна из них уже знакома по теме 2.9, две новые.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Форма</th><th>Чьё желание</th><th>Пример</th></tr>
       <tr><td class="kk">-ғым келеді</td><td>моё, о себе</td><td class="kk">барғым келеді</td></tr>
       <tr><td class="kk">-айын/-ейін</td><td>моё, решаю сам</td><td class="kk">барайын</td></tr>
@@ -7013,7 +7100,7 @@
     </table>
 
     <p><b>1. <span class="kk">-айын/-ейін</span> — «пойду-ка я».</b> Это решение, принятое вслух: не «хочу», а «сделаю, если никто не против». Формы всего две — для «мен» и для «біз»:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа</th><th class="kk">мен</th><th class="kk">біз</th></tr>
       <tr><td class="kk">бар-</td><td class="kk">бар<b>айын</b></td><td class="kk">бар<b>айық</b></td></tr>
       <tr><td class="kk">кел-</td><td class="kk">кел<b>ейін</b></td><td class="kk">кел<b>ейік</b></td></tr>
@@ -7022,9 +7109,9 @@
       <tr><td class="kk">оқы-</td><td class="kk">оқ<b>иын</b></td><td class="kk">оқ<b>иық</b></td></tr>
     </table>
     <ul class="rule-list">
-      <li><b>После согласного</b> — полное окончание <span class="kk">-айын/-ейін</span>: <span class="kk">барайын</span>, <span class="kk">келейін</span></li>
-      <li><b>После гласного</b> — короткое <span class="kk">-йын/-йін</span>: <span class="kk">сөйлейін</span>, <span class="kk">тыңдайын</span></li>
-      <li><b>Основа на <span class="kk">-ы/-і</span></b> меняет её на <span class="kk">и</span>: <span class="kk">оқы → оқиын</span>, <span class="kk">жина → жинайын</span></li>
+      <li data-cheat><b>После согласного</b> — полное окончание <span class="kk">-айын/-ейін</span>: <span class="kk">барайын</span>, <span class="kk">келейін</span></li>
+      <li data-cheat><b>После гласного</b> — короткое <span class="kk">-йын/-йін</span>: <span class="kk">сөйлейін</span>, <span class="kk">тыңдайын</span></li>
+      <li data-cheat><b>Основа на <span class="kk">-ы/-і</span></b> меняет её на <span class="kk">и</span>: <span class="kk">оқы → оқиын</span>, <span class="kk">жина → жинайын</span></li>
       <li><b>Отрицание</b> обычное: <span class="kk">бар<b>ма</b>йын</span> — не пойду-ка я</li>
     </ul>
     <p><b>С вопросительной частицей это становится вежливым предложением</b> — самый ходовой оборот темы:</p>
@@ -7037,7 +7124,7 @@
     <p>Частица выбирается по теме 0.11, по последней букве: <span class="kk">айтайы<b>н</b></span> кончается на сонорный — значит <span class="kk">ба</span>; <span class="kk">барайы<b>қ</b></span> на глухой — значит <span class="kk">па</span>.</p>
 
     <p><b>2. <span class="kk">-са екен</span> — «хоть бы».</b> Берётся шартты рай из прошлой темы и добавляется <span class="kk">екен</span>. Само <span class="kk">екен</span> не меняется никогда, а лицо показывает <span class="kk">-са</span>:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Ол кел<b>се екен</b></td><td>хоть бы он пришёл</td></tr>
       <tr><td class="kk">Жаңбыр жау<b>са екен</b></td><td>хоть бы пошёл дождь</td></tr>
@@ -7210,13 +7297,14 @@
       <tr><td>демеулік</td><td>частица</td><td class="kk">ма, ғана, ғой</td></tr>
     </table>
     <p>Главные здесь — <b>септеулік</b>. Их много, и каждый требует от предыдущего слова определённого падежа. Падеж запоминается вместе с послелогом, одной парой — иначе выучить их по отдельности не выйдет.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Падеж перед шылау</th><th>Шылаулар</th></tr>
       <tr><td>атау · без окончания</td><td class="kk">үшін, туралы, жайлы, сияқты, бойы, бойынша, арқылы, сайын</td></tr>
       <tr><td>барыс <span class="kk">-ға/-ге</span></td><td class="kk">дейін, шейін, қарай, таман, қарсы</td></tr>
       <tr><td>шығыс <span class="kk">-дан/-ден</span></td><td class="kk">кейін, соң, бұрын, бері, гөрі, басқа</td></tr>
       <tr><td>көмектес <span class="kk">-мен</span></td><td class="kk">бірге, қатар</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>Падеж перед шылау не выкидывать: <span class="kk">үйге дейін</span>, <span class="kk">сабақтан кейін</span>, а не «үй дейін».</p>
 
     <p><b>1. Атау септік — слово остаётся голым.</b> Самая простая группа: ничего к слову не добавляется, шылау просто встаёт следом.</p>
     <table>
@@ -7440,7 +7528,7 @@
 
   <div class="pane pane-rule active">
     <p>Это самая лёгкая тема блока, и вот почему. В русском прилагательное согласуется с существительным по роду, числу и падежу — «больш<b>ой</b> дом», «в больш<b>ом</b> доме», «больш<b>ие</b> дома». В казахском оно <b>не меняется никогда</b>: стоит перед существительным одной и той же формой, а все окончания достаются существительному.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk"><b>үлкен</b> үй</td><td>больш<b>ой</b> дом</td></tr>
       <tr><td class="kk"><b>үлкен</b> үйде</td><td>в больш<b>ом</b> доме</td></tr>
@@ -7459,7 +7547,7 @@
     </table>
 
     <p><b>2. Салыстырмалы дәреже <span class="kk">-рақ/-рек</span> — «немного более».</b> Вариант выбирается по закону созвучия, а полная или короткая форма — по последней букве:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Основа</th><th>Форма</th><th>Русский</th></tr>
       <tr><td class="kk">жақсы</td><td class="kk">жақсы<b>рақ</b></td><td>получше</td></tr>
       <tr><td class="kk">әдемі</td><td class="kk">әдемі<b>рек</b></td><td>покрасивее</td></tr>
@@ -7467,12 +7555,12 @@
       <tr><td class="kk">кең</td><td class="kk">кең<b>ірек</b></td><td>пошире</td></tr>
     </table>
     <ul class="rule-list">
-      <li><b>После гласного</b> — короткое <span class="kk">-рақ/-рек</span></li>
-      <li><b>После согласного</b> — полное <span class="kk">-ырақ/-ірек</span></li>
+      <li data-cheat><b>После гласного</b> — короткое <span class="kk">-рақ/-рек</span></li>
+      <li data-cheat><b>После согласного</b> — полное <span class="kk">-ырақ/-ірек</span></li>
     </ul>
 
     <p><b>3. Сравнение с предметом — через шығыс септік.</b> То, с чем сравниваем, встаёт в падеж «откуда», и это главное отличие от русского «чем»:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Мен се<b>нен</b> үлкенмін</td><td>я старше тебя</td></tr>
       <tr><td class="kk">Алматы Астана<b>дан</b> үлкен</td><td>Алматы больше Астаны</td></tr>
@@ -7682,7 +7770,7 @@
     <p><span class="kk">Мен ертең мұнда біраз жұмыс істеймін</span> — «завтра я тут немного поработаю». Порядок не жёсткий закон, но нарушенный звучит неуклюже, как «поработаю немного тут завтра» по-русски.</p>
 
     <p><b>2. <span class="kk">-ша/-ше</span> — единственное живое окончание наречия.</b> Оно значит «на манер, по-…» и цепляется и к языкам, и к людям:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">қазақ<b>ша</b></td><td>по-казахски</td></tr>
       <tr><td class="kk">орыс<b>ша</b></td><td>по-русски</td></tr>
@@ -7690,10 +7778,11 @@
       <tr><td class="kk">се<b>німше</b></td><td>по-твоему</td></tr>
       <tr><td class="kk">бала<b>ша</b></td><td>по-детски</td></tr>
     </table>
+    <p class="cheat-line" data-cheat hidden>С местоимением сначала тәуелдік: <span class="kk">мен + ім + ше → менімше</span>.</p>
     <p>С местоимением сначала встаёт тәуелдік жалғау из темы 0.7, и только потом <span class="kk">-ше</span>: <span class="kk">мен + ім + ше</span>. Отсюда <span class="kk">менімше</span>, а не «менше».</p>
 
     <p><b>3. Застывшие падежи.</b> Больша́я часть наречий — это существительные, когда-то взявшие падеж и в нём замёрзшие. Окончание видно, но менять его уже нельзя:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Наречие</th><th>Откуда</th><th>Русский</th></tr>
       <tr><td class="kk">кеш<b>ке</b></td><td>кеш + барыс</td><td>вечером</td></tr>
       <tr><td class="kk">түн<b>де</b></td><td>түн + жатыс</td><td>ночью</td></tr>
@@ -7885,8 +7974,8 @@
     <p>Составные числа собираются слева направо, без всяких союзов: <span class="kk">жиырма бес</span> — 25, <span class="kk">екі жүз он үш</span> — 213, <span class="kk">мың тоғыз жүз</span> — 1900.</p>
     <div class="trap"><b>Главная ловушка темы, и она одна.</b> После числительного существительное стоит <b>в единственном числе</b>. <span class="kk">Он адам</span>, а не «он адамдар». <span class="kk">Екі кітап</span>, <span class="kk">жүз теңге</span>, <span class="kk">бес күн</span>. Число уже сказало, сколько их — көптік жалғау становится лишним и звучит как ошибка. По-русски мы говорим «десять человек», и множественность там слышна, поэтому рука сама тянется дописать <span class="kk">-дар</span>.</div>
 
-    <p><b>2. Реттік сан — который по счёту.</b> Окончание <span class="kk">-ыншы/-інші</span> после согласного, <span class="kk">-ншы/-нші</span> после гласного:</p>
-    <table>
+    <p data-cheat><b>2. Реттік сан — который по счёту.</b> Окончание <span class="kk">-ыншы/-інші</span> после согласного, <span class="kk">-ншы/-нші</span> после гласного:</p>
+    <table data-cheat>
       <tr><th>Число</th><th>Порядковое</th><th>Русский</th></tr>
       <tr><td class="kk">бір</td><td class="kk">бір<b>інші</b></td><td>первый</td></tr>
       <tr><td class="kk">екі</td><td class="kk">екі<b>нші</b></td><td>второй</td></tr>
@@ -7897,14 +7986,14 @@
     <p><b>В составном числе окончание берёт только последнее слово:</b> <span class="kk">жиырма бес<b>інші</b></span> — двадцать пятый, <span class="kk">мың тоғыз жүз сексен<b>інші</b></span> — тысяча девятьсот восьмидесятый. Все слова перед ним остаются количественными.</p>
 
     <p><b>3. Жинақтық сан — сколько их вместе.</b> Окончание <span class="kk">-ау/-еу</span>, и работает оно <b>только от одного до семи</b>. Дальше такой формы просто нет.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">екеу</td><td>двое</td></tr>
       <tr><td class="kk">үшеу</td><td>трое</td></tr>
       <tr><td class="kk">төртеу</td><td>четверо</td></tr>
       <tr><td class="kk">бесеу</td><td>пятеро</td></tr>
     </table>
-    <p>К ним свободно цепляется тәуелдік и жіктік: <span class="kk">екеу<b>міз</b></span> — «мы вдвоём», <span class="kk">үшеу<b>і</b></span> — «трое из них». Слово <span class="kk">екеуміз</span> встречалось ещё в теме 0.5 как готовый кусок — теперь видно, из чего оно собрано.</p>
+    <p data-cheat>К ним свободно цепляется тәуелдік и жіктік: <span class="kk">екеу<b>міз</b></span> — «мы вдвоём», <span class="kk">үшеу<b>і</b></span> — «трое из них». Слово <span class="kk">екеуміз</span> встречалось ещё в теме 0.5 как готовый кусок — теперь видно, из чего оно собрано.</p>
 
     <p><b>4. Болжалдық сан — примерно сколько.</b> Три способа, все ходовые:</p>
     <table>
@@ -7914,7 +8003,7 @@
       <tr><td class="kk">бес-алты күн</td><td>пять-шесть дней</td></tr>
       <tr><td class="kk">жүз<b>ге</b> жуық</td><td>около ста</td></tr>
     </table>
-    <p><span class="kk">Жуық</span> требует барыс септік — как <span class="kk">дейін</span> и <span class="kk">қарай</span> из темы 3.3: смысл направлен к точке.</p>
+    <p data-cheat><span class="kk">Жуық</span> требует барыс септік — как <span class="kk">дейін</span> и <span class="kk">қарай</span> из темы 3.3: смысл направлен к точке.</p>
 
     <p><b>5. Топтық сан — по сколько.</b> Окончание шығыс септік <span class="kk">-дан/-ден</span>: <span class="kk">екіден</span> — по два, <span class="kk">үштен</span> — по три, <span class="kk">бірден</span> — по одному.</p>
     <p>Осторожно: <span class="kk">бірден</span> — это ещё и наречие «сразу» из темы 3.5. Одно слово, два смысла, различает только контекст: <span class="kk">бірден бер</span> — «дай сразу», <span class="kk">бірден-бірден бер</span> — «давай по одному».</p>
@@ -8075,7 +8164,7 @@
     <p>Тема почти без новой грамматики: работают числительные из 3.6, падежи из блока 1 и послелоги из 3.3. Новое — словарь и три-четыре готовых оборота, которые надо знать наизусть, потому что собрать их по правилам не получится.</p>
 
     <p><b>1. Который час.</b> Вопрос — <span class="kk">Сағат неше?</span>, ответ — <span class="kk">сағат</span> плюс число:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Сағат үш</td><td>три часа</td></tr>
       <tr><td class="kk">Сағат үш <b>жарым</b></td><td>полчетвёртого (3:30)</td></tr>
@@ -8085,7 +8174,7 @@
     <p>Два последних оборота устроены зеркально и логично: «от трёх прошло пятнадцать минут» — шығыс септік; «до четырёх осталось пятнадцать минут» — барыс септік. Тот же смысл движения, что у послелогов <span class="kk">кейін</span> и <span class="kk">дейін</span>.</p>
 
     <p><b>2. Во сколько — жатыс септік.</b> Это самое частое, что понадобится в разговоре:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Сағат үш<b>те</b></td><td>в три часа</td></tr>
       <tr><td class="kk">Сағат бес<b>те</b> келемін</td><td>приду в пять</td></tr>
@@ -8104,7 +8193,7 @@
       <tr><td class="kk">сенбі</td><td>суббота</td></tr>
       <tr><td class="kk">жексенбі</td><td>воскресенье</td></tr>
     </table>
-    <p>«В понедельник» — снова жатыс: <span class="kk">дүйсенбі<b>де</b></span>, <span class="kk">жұма<b>да</b></span>, <span class="kk">сенбі<b>де</b></span>.</p>
+    <p data-cheat>«В понедельник» — снова жатыс: <span class="kk">дүйсенбі<b>де</b></span>, <span class="kk">жұма<b>да</b></span>, <span class="kk">сенбі<b>де</b></span>.</p>
 
     <p><b>4. Месяцы.</b> Названия свои, не международные, и большинство — обычные казахские слова: <span class="kk">қазан</span> это ещё и «казан», <span class="kk">қараша</span> — «поздняя осень», <span class="kk">наурыз</span> — «новый день».</p>
     <table>
@@ -8118,7 +8207,7 @@
     </table>
 
     <p><b>5. Дата — это порядковое числительное.</b> Здесь ошибаются чаще всего:</p>
-    <table>
+    <table data-cheat>
       <tr><th>Казахский</th><th>Русский</th></tr>
       <tr><td class="kk">Бүгін не<b>шесі</b>?</td><td>какое сегодня число?</td></tr>
       <tr><td class="kk">Бүгін он<b>ыншы</b> тамыз</td><td>сегодня десятое августа</td></tr>
@@ -8331,7 +8420,7 @@
     <p>Работает и обратно, когда слово незнакомое: отрежь справа жалғау, потом жұрнақ — останется корень, который ты, скорее всего, знаешь.</p>
 
     <p><b>2. <span class="kk">-шы/-ші</span> — кто этим занимается.</b> Вариантов два, только по ряду: буква всегда <span class="kk">ш</span>, что бы ни стояло перед ней.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Корень</th><th>Слово</th><th>Русский</th></tr>
       <tr><td class="kk">балық</td><td class="kk">балық<b>шы</b></td><td>рыбак</td></tr>
       <tr><td class="kk">ән</td><td class="kk">ән<b>ші</b></td><td>певец</td></tr>
@@ -8349,18 +8438,18 @@
     </table>
 
     <p><b>3. <span class="kk">-лы/-лі</span> и <span class="kk">-сыз/-сіз</span> — «с чем-то» и «без».</b> Пара-противоположность, и учить её удобнее вместе. <span class="kk">-лы</span> даёт прилагательное «имеющий, полный чего-то», <span class="kk">-сыз</span> — «лишённый».</p>
-    <table>
+    <table data-cheat>
       <tr><th>Корень</th><th>С чем</th><th>Без чего</th></tr>
       <tr><td class="kk">тұз соль</td><td class="kk">тұз<b>ды</b> солёный</td><td class="kk">тұз<b>сыз</b> несолёный</td></tr>
       <tr><td class="kk">дәм вкус</td><td class="kk">дәм<b>ді</b> вкусный</td><td class="kk">дәм<b>сіз</b> безвкусный</td></tr>
       <tr><td class="kk">ақыл ум</td><td class="kk">ақыл<b>ды</b> умный</td><td class="kk">ақыл<b>сыз</b> глупый</td></tr>
       <tr><td class="kk">бақыт счастье</td><td class="kk">бақыт<b>ты</b> счастливый</td><td class="kk">бақыт<b>сыз</b> несчастный</td></tr>
     </table>
-    <p>У <span class="kk">-сыз</span> вариантов два, только по ряду. У <span class="kk">-лы</span> — шесть, и выбираются они точно как көптік из темы 0.6: <span class="kk">л</span> после гласного и <span class="kk">р, у, й</span> (<span class="kk">пайда<b>лы</b></span>), <span class="kk">д</span> после <span class="kk">л, м, н, ң, з, ж</span> (<span class="kk">ақыл<b>ды</b></span>), <span class="kk">т</span> после глухого (<span class="kk">бақыт<b>ты</b></span>). Новой таблицы учить не надо — она у тебя уже есть.</p>
+    <p data-cheat>У <span class="kk">-сыз</span> вариантов два, только по ряду. У <span class="kk">-лы</span> — шесть, и выбираются они точно как көптік из темы 0.6: <span class="kk">л</span> после гласного и <span class="kk">р, у, й</span> (<span class="kk">пайда<b>лы</b></span>), <span class="kk">д</span> после <span class="kk">л, м, н, ң, з, ж</span> (<span class="kk">ақыл<b>ды</b></span>), <span class="kk">т</span> после глухого (<span class="kk">бақыт<b>ты</b></span>). Новой таблицы учить не надо — она у тебя уже есть.</p>
     <p><span class="kk">-сыз</span> работает и как русское «без» во фразе: <span class="kk">шайды қант<b>сыз</b> ішемін</span> — «пью чай без сахара». Противоположность здесь — көмектес из темы 1.6: <span class="kk">қант<b>пен</b></span> «с сахаром».</p>
 
     <p><b>4. <span class="kk">-лық/-лік</span> — отвлечённое понятие.</b> Из признака делает «то, что этим признаком является», из предмета — вещь для него, из срока — то, что за этот срок.</p>
-    <table>
+    <table data-cheat>
       <tr><th>Корень</th><th>Слово</th><th>Русский</th></tr>
       <tr><td class="kk">дос друг</td><td class="kk">дос<b>тық</b></td><td>дружба</td></tr>
       <tr><td class="kk">жақсы хороший</td><td class="kk">жақсы<b>лық</b></td><td>добро</td></tr>
@@ -8370,7 +8459,7 @@
     </table>
     <p>Буква та же самая, что у <span class="kk">-лы</span> и у көптік: <span class="kk">бала → бала<b>лық</b></span> «детство», <span class="kk">шын → шын<b>дық</b></span> «правда», <span class="kk">тыныш → тыныш<b>тық</b></span> «тишина». Выходит, три окончания выбирают первую букву по одному правилу: көптік, <span class="kk">-лы</span> и <span class="kk">-лық</span>.</p>
 
-    <p><b>5. <span class="kk">-дай/-дей</span> — «как, словно».</b> Сравнение одним окончанием. Здесь букв две: <span class="kk">т</span> после глухого, <span class="kk">д</span> во всех остальных случаях.</p>
+    <p data-cheat><b>5. <span class="kk">-дай/-дей</span> — «как, словно».</b> Сравнение одним окончанием. Здесь букв две: <span class="kk">т</span> после глухого, <span class="kk">д</span> во всех остальных случаях.</p>
     <table>
       <tr><th>Слово</th><th>Русский</th></tr>
       <tr><td class="kk">тау<b>дай</b></td><td>с гору, огромный</td></tr>
@@ -9358,16 +9447,16 @@
     TOPICS.forEach(function(t){
       var v = p[t];
       if(!v || typeof v !== "object" || typeof v.pct !== "number") return;
-      if(v.pct >= 100 && v.done) return;
-      weak.push({ id:t, pct:v.pct, days: v.ts ? Math.floor((now - v.ts)/86400000) : 0 });
+      if(v.pct >= 100 && v.done && !v.hinted) return;
+      weak.push({ id:t, pct:v.pct, solo: typeof v.solo === "number" ? v.solo : v.pct, hinted:v.hinted || 0, days: v.ts ? Math.floor((now - v.ts)/86400000) : 0 });
     });
 
     if(!weak.length){ box.style.display = "none"; return; }
-    weak.sort(function(a,b){ return (a.pct - b.pct) || (b.days - a.days); });
+    weak.sort(function(a,b){ return (a.solo - b.solo) || (b.days - a.days); });
 
     var list = box.querySelector(".review-list");
     list.innerHTML = weak.slice(0,3).map(function(w){
-      var why = w.pct + "% верных" + (w.days > 0 ? " · " + w.days + " дн. назад" : "");
+      var why = w.pct + "% верных" + (w.hinted ? " · " + w.hinted + " с подсказкой" : "") + (w.days > 0 ? " · " + w.days + " дн. назад" : "");
       return '<button type="button" class="review-item" data-open="'+w.id+'">' +
              '<span class="review-title">'+(titles[w.id] || w.id)+'</span>' +
              '<span class="review-why">'+why+'</span></button>';
@@ -10555,23 +10644,43 @@
       return;
     }
 
-    var correct = 0;
+    // Проверка при открытой шпаргалке (K3): всё заполненное и ещё не
+    // бывшее верным сдано с опорой.
+    var cheatNow = cheatIsOpenFor(pane.closest(".topic-screen"));
+    var correct = 0, hinted = 0;
     inputs.forEach(function(inp){
+      var st = hintSt(inp), filled = !!norm(inp.value);
+      if(cheatNow && filled && !inp.classList.contains("ok")) st.cheat = true;
       var ok = inputOk(inp);
       inp.classList.toggle("ok", ok);
       inp.classList.toggle("bad", !ok);
-      if(ok) correct++;
+      if(ok){ correct++; if(hintUsed(st)) hinted++; dropBank(inp); }
+      else if(filled && inp.tagName === "INPUT"){ st.tries++; offerBank(inp); }
+      hintTag(inp, ok && hintUsed(st));
     });
     builds.forEach(function(box){
-      var ok = buildOk(box);
-      var line = box.querySelector(".qbuild-line");
+      var st = hintSt(box), line = box.querySelector(".qbuild-line"), filled = !!buildValue(box);
+      if(!line) return;   // сборка ещё не построена (тема не открывалась)
+      if(cheatNow && filled && !line.classList.contains("ok")) st.cheat = true;
+      var ok = !st.shown && buildOk(box);
       line.classList.toggle("ok", ok);
-      line.classList.toggle("bad", !ok);
-      if(ok) correct++;
+      line.classList.toggle("bad", !ok && !st.shown);
+      st.res = null;
+      clearBuildMarks(box);
+      if(ok){ correct++; if(hintUsed(st)) hinted++; }
+      else if(filled && !st.shown){
+        // Попытка — только новая сборка: «Проверить» без правки ответа не открывает.
+        if(st.last !== buildValue(box)){ st.tries++; st.last = buildValue(box); }
+        st.diff = true;
+        st.res = buildDiff(box);
+        applyBuildMarks(box, st.res);
+      }
+      renderBuildMsg(box);
+      hintTag(box, ok && hintUsed(st));
     });
 
     var total = inputs.length + builds.length;
-    result.textContent = correct + " / " + total + " верно";
+    result.textContent = correct + " / " + total + " верно" + (hinted ? " · " + hinted + " с подсказкой" : "");
     result.style.color = (correct === total) ? "var(--ok)" : "var(--bad)";
 
     var topic = pane.dataset.topic;
@@ -10579,9 +10688,13 @@
       var p = loadProgress();
       var prev = p[topic];
       var attempts = (prev && typeof prev === "object" && prev.attempts) ? prev.attempts : 0;
+      // Ответ с опорой засчитан (тема пройдена), но hinted держит тему в
+      // «Повторить», пока она не решена без подсказок.
       p[topic] = {
         done: correct === total || isDone(prev),
         pct: Math.round(correct/total*100),
+        hinted: hinted,
+        solo: Math.round((correct - hinted)/total*100),
         attempts: attempts + 1,
         ts: Date.now()
       };
@@ -10595,8 +10708,15 @@
       inp.value = (inp.dataset.answer || "").split("|")[0];
       inp.classList.add("ok");
       inp.classList.remove("bad");
+      dropBank(inp);
     });
-    pane.querySelectorAll(".qbuild").forEach(revealBuild);
+    pane.querySelectorAll(".qbuild").forEach(function(b){
+      revealBuild(b);
+      clearBuildMarks(b);
+      var st = hintSt(b);
+      st.res = null;
+      renderBuildMsg(b);
+    });
     var r = pane.querySelector(".quiz-result");
     r.textContent = "Ответы показаны";
     r.style.color = "var(--muted)";
@@ -10917,6 +11037,7 @@
 
   function showHome(scrollToId){
     stopAudio();
+    cheatClose();
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
     document.getElementById("home").classList.add("active");
     document.body.classList.remove("topic-open");
@@ -10939,6 +11060,7 @@
 
   function openTopic(id){
     stopAudio();
+    cheatClose();
     var el = document.getElementById("screen-" + id);
     if(!el) return false;
     rememberHomeScroll();
@@ -11197,6 +11319,9 @@
       i.value = ""; i.classList.remove("ok","bad");
     });
     document.querySelectorAll(".quiz-result").forEach(function(r){ r.textContent = ""; });
+    document.querySelectorAll(".hint-tag, .wbank, .wbank-btn, .qbuild-hint, .qgap").forEach(function(x){ x.remove(); });
+    HINT = new WeakMap();
+    cheatClose();
     session = null;
     renderVocabDueBadge();
     if(document.getElementById("screen-vocab").classList.contains("active")) renderVocabScreen();
@@ -11409,9 +11534,9 @@
     var due = vocabDueNow(), weak = [];
     TOPICS.forEach(function(id){
       var x = p[id];
-      if(x && typeof x === "object" && typeof x.pct === "number" && !(x.pct >= 100 && x.done) && id !== t) weak.push({ id:id, pct:x.pct });
+      if(x && typeof x === "object" && typeof x.pct === "number" && !(x.pct >= 100 && x.done && !x.hinted) && id !== t) weak.push({ id:id, pct:x.pct, solo: typeof x.solo === "number" ? x.solo : x.pct, hinted:x.hinted || 0 });
     });
-    weak.sort(function(a, b){ return a.pct - b.pct; });
+    weak.sort(function(a, b){ return a.solo - b.solo; });
     var rep = '<div class="tcard rep"><span class="lab">Повторить сегодня</span>';
     if(due){
       rep += '<h2 class="plain">' + due + ' ' + plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' повторения</h2>' +
@@ -11419,13 +11544,13 @@
     } else if(!weak.length){
       rep += '<h2 class="plain">Повторять пока нечего</h2><p>Слова вернутся, когда подойдёт срок. Начать тренажёр можно в любой момент.</p>';
     } else {
-      rep += '<h2 class="plain">Стоит повторить ' + weak.length + ' ' + plural(weak.length, "тему", "темы", "тем") + '</h2><p>Там, где в заданиях были ошибки.</p>';
+      rep += '<h2 class="plain">Стоит повторить ' + weak.length + ' ' + plural(weak.length, "тему", "темы", "тем") + '</h2><p>Там, где в заданиях были ошибки или ответы с подсказкой.</p>';
     }
     if(weak.length && due) rep += '<p>Ещё стоит повторить темы с ошибками:</p>';
     if(weak.length){
       rep += '<div class="wlist">' + weak.slice(0, 3).map(function(w){
         var wr = topicRow(w.id), wi = wr ? homeRowInfo(wr) : { num:"", title:w.id };
-        return '<button type="button" class="tlink" data-open="' + w.id + '">' + escapeHtml((wi.num ? wi.num + " " : "") + wi.title) + ' <small>· ' + w.pct + '% верных</small></button>';
+        return '<button type="button" class="tlink" data-open="' + w.id + '">' + escapeHtml((wi.num ? wi.num + " " : "") + wi.title) + ' <small>· ' + w.pct + '% верных' + (w.hinted ? ', ' + w.hinted + ' с подсказкой' : '') + '</small></button>';
       }).join("") + '</div>';
     }
     rep += '<div class="go"><button type="button" class="btn btn-line" data-open="vocab">' + (due ? "Начать повторение" : "Открыть Сөздік") + '</button>' + (due ? '<span class="mins">~5 мин</span>' : '') + '</div></div>';
@@ -11612,6 +11737,499 @@
     if(mqLap.addEventListener) mqLap.addEventListener("change", onMq); else if(mqLap.addListener) mqLap.addListener(onMq);
   }
 
+  /* ================= ЛЕСТНИЦА ПОДСКАЗОК (K3) =================
+     Приём из португальского курса (3.12) против «забыл правило — ушёл на
+     «Ереже» — вернулся с готовым ответом». Порядок: вспомнить сам → опора →
+     ответ. Опоры три:
+     1) шпаргалка — ядро правила темы, собранное из элементов «Ереже» с
+        data-cheat (data-cheat hidden — строка только для шпаргалки).
+        Кнопка «Подсказка» открывает её у заданий: телефон — шторка снизу,
+        1024–1279 — панель справа, ≥1280 — в колонке K2 на месте слов;
+     2) банк вариантов у поля — только после неверной проверки этого поля;
+     3) подсказка места в сборке (пропуск, лишнее, не на месте) — «Показать
+        ответ» появляется только после второй неверной сборки.
+     Ответ с опорой засчитан как верный, но помечен «с подсказкой»; число
+     таких ответов пишется в прогресс темы (hinted), и тема с ними стоит в
+     «Повторить», пока не решена без опоры. Состояние полей — в памяти
+     (WeakMap на элемент задания). */
+  var HINT = new WeakMap();
+  function hintSt(el){ var s = HINT.get(el); if(!s){ s = { tries:0 }; HINT.set(el, s); } return s; }
+  function hintUsed(s){ return !!(s && (s.cheat || s.bank || s.diff)); }
+
+  function hintTag(el, on){
+    var st = hintSt(el);
+    if(!on){ if(st.tag){ st.tag.remove(); st.tag = null; } return; }
+    if(st.tag && st.tag.isConnected) return;
+    var t = document.createElement("span");
+    t.className = "hint-tag";
+    t.textContent = "с подсказкой";
+    var anchor = el;
+    if(el.classList.contains("qbuild")){
+      var qi = el.closest(".qitem");
+      anchor = (qi && qi.querySelector(".ru-hint")) || el;
+    } else if(el.nextElementSibling && el.nextElementSibling.classList.contains("wbank-btn")) anchor = el.nextElementSibling;
+    anchor.parentNode.insertBefore(t, anchor.nextSibling);
+    st.tag = t;
+  }
+
+  /* ---- 2. банк вариантов ----
+     Почти все поля курса — окончание, вписанное прямо в слово. Лишние
+     варианты для него — не «похожие слова», а соседние клетки той же
+     таблицы, то есть ровно те развилки, на которых ошибаются:
+       • другой ряд сингармонизма: а↔е, ы↔і, ұ↔ү, о↔ө и вместе с ними қ↔к,
+         ғ↔г (тер → тар, ға → ге; у -мен это «баламан» — ловушка 1.6);
+       • соседняя согласная той же цепочки ассимиляции: л/д/т, н/д/т,
+         м/б/п, ғ/қ (дар → тар, ның → дың, бын → пын);
+       • соединительный гласный есть или нет: ім ↔ м, сы ↔ ы, іп ↔ п,
+         ыншы ↔ ншы, а ↔ й (амын ↔ ймын).
+     Свою неверную форму ученик уже видел — её в банке нет; если она
+     совпала с одной из развилок, место занимает форма с обеими ошибками.
+     Для целого слова (бар/жоқ, қайда, емеспін) лишние — ответы соседних
+     полей и слова шпаргалки, ближайшие по написанию. */
+  var HARM_PAIR = { "а":"е","е":"а","ы":"і","і":"ы","ұ":"ү","ү":"ұ","о":"ө","ө":"о","қ":"к","к":"қ","ғ":"г","г":"ғ" };
+  var CONS_NEXT = { "л":["д"], "д":["т","л"], "т":["д"], "н":["д"], "м":["б"], "б":["п","м"], "п":["б"], "ғ":["қ"], "қ":["ғ"], "г":["к"], "к":["г"] };
+  function harmFlip(s){ return s.split("").map(function(c){ return HARM_PAIR[c] || c; }).join(""); }
+  function suffixHarmony(s){
+    for(var i = s.length - 1; i >= 0; i--){
+      var c = s.charAt(i);
+      if("аоұы".indexOf(c) > -1) return "hard";
+      if("әөүіе".indexOf(c) > -1) return "soft";
+    }
+    return null;
+  }
+  // Основа, к которой приписано поле: текст прямо перед ним без пробела.
+  function fieldStem(inp){
+    var n = inp.previousSibling;
+    if(!n || n.nodeType !== 3) return "";
+    var m = n.nodeValue.match(/([а-яёәғқңөұүһі]+)$/i);
+    return m ? m[1] : "";
+  }
+  function consAlts(s, stem){
+    var out = [], c = s.charAt(0), rest = s.slice(1);
+    // Одна согласная (-м, -п, -ң) — это не ряд ассимиляции, а «после гласного».
+    if(rest) (CONS_NEXT[c] || []).forEach(function(x){ out.push(x + rest); });
+    // соединительный гласный
+    if(/^[ыі]/.test(s) && /^[^аәеиоөұүыіу]/.test(rest) && rest) out.push(rest);
+    // а/е ↔ й: барамын ↔ оқимын, баратын ↔ оқитын — перед лицом, -ды, -тын;
+    // перед остальным (-ар, -айын) после гласного гласный просто выпадает.
+    if(/^[ае]/.test(s)){
+      if(!rest || /^[мсдт]/.test(rest)) out.push("й" + rest);
+      else if(/^[^аәеиоөұүыіу]/.test(rest)) out.push(rest);
+    }
+    if(c === "й" && rest){ out.push((suffixHarmony(rest) === "soft" ? "е" : "а") + rest); }
+    // -сы/-сі тәуелдік (и -сында, -сына) ↔ -ы/-і; у -сыз, -сың «с» своя.
+    if(c === "с" && /^[ыі](н|$)/.test(rest)) out.push(rest);
+    if(/^[ыі](н|$)/.test(s)) out.push("с" + s);
+    if(/^[^аәеиоөұүыіу]/.test(s) && !suffixHarmony(s)){
+      var h = harmony(stem || "а") === "soft" ? "і" : "ы";
+      out.push(h + s);
+    }
+    return out;
+  }
+  function lev(a, b){
+    var m = a.length, n = b.length, row = [], i, j;
+    for(j = 0; j <= n; j++) row[j] = j;
+    for(i = 1; i <= m; i++){
+      var prev = row[0]; row[0] = i;
+      for(j = 1; j <= n; j++){
+        var t = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        prev = t;
+      }
+    }
+    return row[n];
+  }
+  function shuffled(a){
+    a = a.slice();
+    for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // Что встречалось на экране темы: окончания (-лар, выделенное <b> внутри
+  // казахского слова) — со всего «Ереже»; целые слова — только из строк
+  // шпаргалки, чтобы лишними были слова правила, а не случайные из примеров.
+  function topicPool(scr){
+    if(scr._pool) return scr._pool;
+    var suf = {}, words = {};
+    scr.querySelectorAll(".pane-rule .kk, .pane-rule td, .pane-rule .examples li").forEach(function(el){
+      var t = el.textContent.toLowerCase();
+      (t.match(/-[а-яёәғқңөұүһі]+/g) || []).forEach(function(x){ suf[x.slice(1)] = 1; });
+      if(el.classList.contains("kk") && el.closest("[data-cheat]")) (t.replace(/-[а-яёәғқңөұүһі]+/g, " ").match(/[а-яёәғқңөұүһі]+/g) || []).forEach(function(x){ if(x.length > 2) words[x] = 1; });
+    });
+    scr.querySelectorAll(".pane-rule .kk b").forEach(function(b){
+      var p = b.previousSibling;
+      if(p && p.nodeType === 3 && /[а-яёәғқңөұүһі]$/i.test(p.nodeValue)) suf[b.textContent.toLowerCase().trim()] = 1;
+    });
+    scr._pool = { suf: Object.keys(suf), words: Object.keys(words).filter(function(w){ return !suf[w]; }) };
+    return scr._pool;
+  }
+  function bankOptions(inp){
+    var right = (inp.dataset.answer || "").split("|")[0].trim();
+    var rn = norm(right), taken = {}, out = [];
+    variants(inp.dataset.answer).forEach(function(v){ taken[v] = 1; });
+    var typed = norm(inp.value);
+    var scr = inp.closest(".topic-screen"), pool = topicPool(scr);
+    var stem = fieldStem(inp), isSuffix = !!stem;
+    function add(x){
+      x = (x || "").trim();
+      var k = norm(x);
+      if(!k || taken[k] || k === typed || out.length >= 2) return;
+      taken[k] = 1; out.push(x);
+    }
+    if(isSuffix){
+      var hf = harmFlip(right), ca = consAlts(right, stem);
+      // Сначала развилка, которую ученик ещё не пробовал; если он ошибся
+      // рядом, то поперёк — та же форма с обеими ошибками.
+      var cands = [hf].concat(ca);
+      ca.forEach(function(c){ cands.push(harmFlip(c)); });
+      // Предпочитаем формы, которые есть на экране темы (в таблицах).
+      var met = {}; pool.suf.forEach(function(x){ met[x] = 1; });
+      var seen = cands.filter(function(c){ return met[c]; });
+      if(hf !== right) add(hf);
+      seen.forEach(add);
+      cands.forEach(add);
+      // Запас — ближайшие окончания из таблиц темы той же первой буквы.
+      function far(x){ return lev(x, rn) + (x.charAt(0) === rn.charAt(0) ? 0 : 0.5) + (x.length < 2 && rn.length > 1 ? 2 : 0); }
+      pool.suf.slice().sort(function(a, b){ return far(a) - far(b); }).forEach(add);
+    } else {
+      var near = [];
+      var pane = inp.closest(".pane-quiz");
+      if(pane) pane.querySelectorAll("input.blank").forEach(function(i){
+        if(i !== inp && !fieldStem(i)) near.push({ s:(i.dataset.answer || "").split("|")[0].trim(), d:0 });
+      });
+      pool.words.forEach(function(w){ if(Math.abs(w.length - rn.length) <= 3) near.push({ s:w, d:1 }); });
+      near.forEach(function(x){ x.d += lev(norm(x.s), rn) / Math.max(x.s.length, rn.length); });
+      near.sort(function(a, b){ return a.d - b.d; }).forEach(function(x){ add(x.s); });
+    }
+    return shuffled([right].concat(out));
+  }
+  function offerBank(inp){
+    var st = hintSt(inp);
+    if((st.bankBtn && st.bankBtn.isConnected) || (st.bankEl && st.bankEl.isConnected)) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wbank-btn"; b.dataset.hint = "bank";
+    b.textContent = "Показать варианты";
+    b._inp = inp;
+    inp.parentNode.insertBefore(b, inp.nextSibling);
+    st.bankBtn = b;
+  }
+  function openBank(btn){
+    var inp = btn._inp, st = hintSt(inp);
+    var wrap = document.createElement("div");
+    wrap.className = "wbank"; wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", "Варианты ответа");
+    wrap.innerHTML = '<span class="wbank-cap">Одно из этих:</span>' +
+      bankOptions(inp).map(function(o){ return '<button type="button" class="wbank-chip" data-hint="chip">' + escapeHtml(o) + '</button>'; }).join("");
+    wrap._inp = inp;
+    (inp.closest(".qitem") || inp.parentNode).appendChild(wrap);
+    btn.remove(); st.bankBtn = null; st.bankEl = wrap;
+  }
+  function pickBank(chip){
+    var wrap = chip.closest(".wbank"), inp = wrap && wrap._inp;
+    if(!inp || !inp.isConnected) return;
+    inp.value = chip.textContent;
+    inp.classList.remove("bad", "ok");
+    hintSt(inp).bank = true;
+    wrap.querySelectorAll(".wbank-chip").forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    // На телефоне фокус открыл бы клавиатуру поверх банка — только с мышью.
+    if(isLaptop()){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+  }
+  function dropBank(inp){
+    var st = HINT.get(inp);
+    if(!st) return;
+    if(st.bankBtn){ st.bankBtn.remove(); st.bankBtn = null; }
+    if(st.bankEl){ st.bankEl.remove(); st.bankEl = null; }
+  }
+
+  /* ---- 3. подсказка места в сборке ----
+     LCS собранного и верного. Слово, выпавшее с одной стороны и вставшее с
+     другой, — не на месте; остальные вставки — пропуски, удаления — лишние. */
+  function buildDiff(box){
+    var els = Array.prototype.slice.call(box.querySelectorAll(".qbuild-line .qword"));
+    var g = els.map(function(e){ return norm(e.textContent); });
+    var w = norm(box.dataset.answer).split(" ").filter(Boolean);
+    var n = g.length, m = w.length, T = [], i, j;
+    for(i = n; i >= 0; i--){
+      T[i] = [];
+      for(j = m; j >= 0; j--){
+        T[i][j] = (i === n || j === m) ? 0 : (g[i] === w[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]));
+      }
+    }
+    var ins = [], del = [];
+    i = 0; j = 0;
+    while(i < n && j < m){
+      if(g[i] === w[j]){ i++; j++; }
+      else if(T[i + 1][j] >= T[i][j + 1]){ del.push({ g:i, tok:g[i] }); i++; }
+      else { ins.push({ at:i, tok:w[j] }); j++; }
+    }
+    for(; i < n; i++) del.push({ g:i, tok:g[i] });
+    for(; j < m; j++) ins.push({ at:n, tok:w[j] });
+    del.forEach(function(d){
+      for(var k = 0; k < ins.length; k++){
+        if(!ins[k].used && ins[k].tok === d.tok){ ins[k].used = true; d.move = true; return; }
+      }
+    });
+    return {
+      gaps: ins.filter(function(x){ return !x.used; }).map(function(x){ return x.at; }),
+      extra: del.filter(function(x){ return !x.move; }).map(function(x){ return x.g; }),
+      moved: del.filter(function(x){ return x.move; }).map(function(x){ return x.g; })
+    };
+  }
+  function clearBuildMarks(box){
+    box.querySelectorAll(".qgap").forEach(function(x){ x.remove(); });
+    box.querySelectorAll(".q-extra, .q-move").forEach(function(x){ x.classList.remove("q-extra", "q-move"); });
+  }
+  function applyBuildMarks(box, res){
+    clearBuildMarks(box);
+    var line = box.querySelector(".qbuild-line");
+    var els = Array.prototype.slice.call(line.querySelectorAll(".qword"));
+    res.extra.forEach(function(k){ if(els[k]) els[k].classList.add("q-extra"); });
+    res.moved.forEach(function(k){ if(els[k]) els[k].classList.add("q-move"); });
+    res.gaps.slice().sort(function(a, b){ return b - a; }).forEach(function(at){
+      var gap = document.createElement("span");
+      gap.className = "qgap"; gap.setAttribute("aria-hidden", "true");
+      line.insertBefore(gap, els[at] || null);
+    });
+  }
+  function buildDiffText(res){
+    var out = [], n;
+    if((n = res.gaps.length)) out.push(n === 1 ? "Не хватает одного слова — место отмечено пунктиром." : "Не хватает слов: " + n + " — места отмечены пунктиром.");
+    if((n = res.extra.length)) out.push(n === 1 ? "Одно слово лишнее — оно зачёркнуто." : "Лишних слов: " + n + " — они зачёркнуты.");
+    if((n = res.moved.length)) out.push(n === 1 ? "Обведённое слово стоит не на своём месте." : "Обведённые слова стоят не на своих местах.");
+    return out.join(" ") || "Сверь форму слов с правилом.";
+  }
+  function renderBuildMsg(box){
+    var st = hintSt(box), p = st.msg;
+    if(!st.res && !st.shown){ if(p){ p.remove(); st.msg = null; } return; }
+    if(!p || !p.isConnected){
+      p = document.createElement("p");
+      p.className = "qbuild-hint"; p.setAttribute("aria-live", "polite");
+      box.parentNode.insertBefore(p, box.nextSibling);
+      st.msg = p;
+    }
+    if(st.shown){ p.textContent = "Ответ показан — в счёт не идёт. В следующий раз собери сам."; return; }
+    p.innerHTML = '<b>Почти.</b> ' + escapeHtml(buildDiffText(st.res)) + ' ' +
+      (st.tries >= 2 ? '<button type="button" class="qbuild-show" data-hint="show">Показать ответ</button>'
+                     : "Поправь и проверь ещё раз.");
+  }
+  function showBuildAnswer(btn){
+    var qi = btn.closest(".qitem"), box = qi && qi.querySelector(".qbuild");
+    if(!box) return;
+    var st = hintSt(box);
+    revealBuild(box);
+    clearBuildMarks(box);
+    box.querySelector(".qbuild-line").classList.remove("ok");
+    st.shown = true; st.res = null;
+    renderBuildMsg(box);
+    hintTag(box, false);
+  }
+  // Сборка заново после подсказки — метки места снимаются с первым касанием.
+  function buildTouched(box){
+    var st = HINT.get(box);
+    if(st && st.res){ clearBuildMarks(box); }
+  }
+
+  /* ---- 1. шпаргалка ---- */
+  var cheatEl = null, cheatScreen = null, cheatTimer = null, cheatDrag = null;
+  var mqWide = window.matchMedia("(min-width:1280px)");
+  function cheatIsOpenFor(scr){ return !!(scr && cheatScreen === scr); }
+  function cheatNodes(scr){
+    var wrap = document.createElement("div"), list = null;
+    scr.querySelectorAll(".pane-rule [data-cheat]").forEach(function(el){
+      var c = el.cloneNode(true);
+      c.removeAttribute("data-cheat");
+      c.removeAttribute("hidden");
+      c.querySelectorAll("button, .say").forEach(function(x){ x.remove(); });
+      c.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); });
+      if(el.tagName === "LI"){
+        if(!list || list._src !== el.parentNode){
+          list = document.createElement("ul");
+          list.className = el.parentNode.className;
+          list._src = el.parentNode;
+          wrap.appendChild(list);
+        }
+        list.appendChild(c);
+      } else { list = null; wrap.appendChild(c); }
+    });
+    return wrap;
+  }
+  function ensureCheat(){
+    if(cheatEl) return cheatEl;
+    cheatEl = document.createElement("aside");
+    cheatEl.className = "cheat cheat-panel"; cheatEl.id = "cheat"; cheatEl.hidden = true;
+    cheatEl.setAttribute("aria-label", "Шпаргалка");
+    cheatEl.innerHTML = '<div class="cheat-grab" aria-hidden="true"></div>' +
+      '<div class="cheat-head"><div class="cheat-title"></div><button type="button" class="cheat-x" data-hint="close" aria-label="Закрыть шпаргалку">×</button></div>' +
+      '<p class="cheat-note">Сначала вспомни сам. Ответ при открытой шпаргалке засчитается с пометкой «с подсказкой».</p>' +
+      '<div class="cheat-body"></div>' +
+      '<div class="cheat-foot"><button type="button" class="cheat-rule" data-hint="rule">Всё правило — вкладка «Ереже» →</button></div>';
+    document.body.appendChild(cheatEl);
+    // Свайп вниз по шапке закрывает шторку (только телефон).
+    [cheatEl.querySelector(".cheat-head"), cheatEl.querySelector(".cheat-grab")].forEach(function(h){
+      h.addEventListener("touchstart", function(e){
+        if(isLaptop() || e.target.closest("button")) return;
+        cheatDrag = { y:e.touches[0].clientY, dy:0 };
+        cheatEl.style.transition = "none";
+      }, {passive:true});
+    });
+    document.addEventListener("touchmove", function(e){
+      if(!cheatDrag) return;
+      cheatDrag.dy = Math.max(0, e.touches[0].clientY - cheatDrag.y);
+      cheatEl.style.transform = "translateY(" + cheatDrag.dy + "px)";
+    }, {passive:true});
+    document.addEventListener("touchend", function(){
+      if(!cheatDrag) return;
+      var far = cheatDrag.dy > 60;
+      cheatDrag = null;
+      cheatEl.style.transition = ""; cheatEl.style.transform = "";
+      if(far) cheatClose();
+    });
+    return cheatEl;
+  }
+  function cheatRender(){
+    var scr = cheatScreen, h2 = scr.querySelector(".topic-header h2");
+    cheatEl.querySelector(".cheat-title").innerHTML = 'Шпаргалка · <span>' +
+      escapeHtml(h2 ? h2.textContent.replace(/\s+/g, " ").trim() : "") + '</span>';
+    var body = cheatEl.querySelector(".cheat-body");
+    body.innerHTML = "";
+    body.appendChild(cheatNodes(scr));
+    body.scrollTop = 0;
+  }
+  // Шторка стоит над экранной клавиатурой и над строкой казахских букв:
+  // обе живут у нижнего края, и шторка не должна их закрывать.
+  function cheatSize(){
+    if(!cheatEl || !cheatScreen) return;
+    if(isLaptop()){ cheatEl.style.bottom = ""; cheatEl.style.removeProperty("--cheat-max"); document.body.style.removeProperty("--cheat-h"); return; }
+    var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+    var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+    var keys = (keysBar && keysBar.classList.contains("show")) ? keysBar.offsetHeight : 0;
+    cheatEl.style.bottom = (kb + keys) + "px";
+    cheatEl.style.setProperty("--cheat-max", Math.round(vh * (kb > 0 ? 0.36 : 0.46) - keys) + "px");
+    document.body.style.setProperty("--cheat-h", (cheatEl.offsetHeight + keys) + "px");
+  }
+  // Поле в фокусе не уходит под шторку.
+  function cheatKeepVisible(t){
+    if(!cheatScreen || isLaptop() || !t || !t.getBoundingClientRect) return;
+    cheatSize();
+    var r = t.getBoundingClientRect(), top = cheatEl.getBoundingClientRect().top;
+    if(r.bottom > top - 10) window.scrollBy(0, r.bottom - top + 18);
+    else if(r.top < 0) window.scrollBy(0, r.top - 18);
+  }
+  // ≥1280 и у темы есть колонка K2 — шпаргалка встаёт в неё вместо слов.
+  function cheatCol(scr){
+    var col = scr && scr.querySelector(":scope > .words-col");
+    return (mqWide.matches && scr.classList.contains("has-words") && col) ? col : null;
+  }
+  function placeCheat(){
+    if(!cheatEl || !cheatScreen) return;
+    var col = cheatCol(cheatScreen);
+    document.querySelectorAll(".words-col.cheat-on").forEach(function(c){ if(c !== col) c.classList.remove("cheat-on"); });
+    if(col){ if(cheatEl.parentNode !== col) col.appendChild(cheatEl); col.classList.add("cheat-on"); col.scrollTop = 0; }
+    else if(cheatEl.parentNode !== document.body) document.body.appendChild(cheatEl);
+    cheatEl.classList.toggle("cheat-incol", !!col);
+    document.body.classList.toggle("cheat-on", !col);
+    if(col) document.body.style.removeProperty("--cheat-h");
+  }
+  function syncHintBtns(){
+    document.querySelectorAll(".btn-hint").forEach(function(b){
+      b.setAttribute("aria-pressed", cheatScreen && b.closest(".topic-screen") === cheatScreen ? "true" : "false");
+    });
+  }
+  function cheatOpen(scr){
+    ensureCheat();
+    clearTimeout(cheatTimer);
+    cheatScreen = scr;
+    cheatRender();
+    cheatEl.hidden = false;
+    placeCheat();
+    cheatSize();
+    void cheatEl.offsetWidth;
+    cheatEl.classList.add("open");
+    syncHintBtns();
+    var a = document.activeElement;
+    if(a && a.closest && a.closest(".pane-quiz")) setTimeout(function(){ cheatKeepVisible(a); }, 260);
+  }
+  function cheatClose(){
+    if(!cheatEl || !cheatScreen) return;
+    cheatScreen = null;
+    cheatEl.classList.remove("open");
+    document.body.classList.remove("cheat-on");
+    document.body.style.removeProperty("--cheat-h");
+    document.querySelectorAll(".words-col.cheat-on").forEach(function(c){ c.classList.remove("cheat-on"); });
+    syncHintBtns();
+    clearTimeout(cheatTimer);
+    var inCol = cheatEl.classList.contains("cheat-incol");
+    cheatTimer = setTimeout(function(){
+      if(cheatScreen) return;
+      cheatEl.hidden = true;
+      cheatEl.classList.remove("cheat-incol");
+      if(cheatEl.parentNode !== document.body) document.body.appendChild(cheatEl);
+    }, inCol ? 0 : 260);
+  }
+  function toggleCheat(btn){
+    var scr = btn.closest(".topic-screen");
+    if(!scr) return;
+    if(cheatIsOpenFor(scr)) cheatClose(); else cheatOpen(scr);
+  }
+  function handleHintAction(b){
+    var a = b.dataset.hint;
+    if(a === "close"){ cheatClose(); return; }
+    if(a === "rule"){ var s = cheatScreen; cheatClose(); if(s) goPane(s, "rule"); return; }
+    if(a === "bank"){ openBank(b); return; }
+    if(a === "chip"){ pickBank(b); return; }
+    if(a === "show"){ showBuildAnswer(b); return; }
+  }
+  // Набранное или собранное при открытой шпаргалке — сдано с опорой.
+  function hintMarkEdit(e){
+    var t = e.target;
+    if(!t.closest) return;
+    var qb = t.closest(".qbuild");
+    if(qb && e.type === "click" && t.closest(".qword")) buildTouched(qb);
+    if(!cheatScreen) return;
+    var pane = t.closest(".pane-quiz");
+    if(!pane || pane.closest(".topic-screen") !== cheatScreen) return;
+    if(t.matches("input.blank, select.mc")) hintSt(t).cheat = true;
+    else if(qb && t.closest(".qword")) hintSt(qb).cheat = true;
+  }
+
+  function initHints(){
+    // Кнопка — только там, где у темы есть шпаргалка (check.js следит, чтобы была у всех).
+    document.querySelectorAll(".pane-quiz").forEach(function(pane){
+      var scr = pane.closest(".topic-screen"), chk = pane.querySelector(".quiz-actions .btn-check");
+      if(!scr || !chk || !scr.querySelector(".pane-rule [data-cheat]")) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-hint"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Подсказка';
+      chk.parentNode.insertBefore(b, chk.nextSibling);
+    });
+    // Капчер: клики по кнопкам лестницы не должны дойти до data-open и тап-перевода.
+    document.addEventListener("click", function(e){
+      var h = e.target.closest && e.target.closest("[data-hint]");
+      if(h){ e.preventDefault(); e.stopPropagation(); handleHintAction(h); return; }
+      var hb = e.target.closest && e.target.closest(".btn-hint");
+      if(hb){ e.stopPropagation(); toggleCheat(hb); }
+    }, true);
+    document.addEventListener("input", hintMarkEdit);
+    document.addEventListener("change", hintMarkEdit);
+    document.addEventListener("click", hintMarkEdit, true);
+    document.addEventListener("focusin", function(e){
+      var t = e.target;
+      if(!cheatScreen || isLaptop() || !t.closest || !t.closest(".pane-quiz")) return;
+      setTimeout(function(){ cheatKeepVisible(t); }, 320);
+    });
+    document.addEventListener("focusout", function(){
+      if(cheatScreen && !isLaptop()) setTimeout(cheatSize, 30);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && cheatScreen) cheatClose();
+    });
+    if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){
+      if(!cheatScreen) return;
+      cheatSize();
+      var a = document.activeElement;
+      if(a && a.closest && a.closest(".pane-quiz")) cheatKeepVisible(a);
+    });
+    window.addEventListener("resize", function(){ if(cheatScreen){ placeCheat(); cheatSize(); } });
+  }
+
   /* ================= СТАРТ ================= */
 
   (function init(){
@@ -11641,6 +12259,7 @@
     initInstall();
     initInappTip();
     initLaptop();
+    initHints();
     renderTotalTime();
     renderVocabDueBadge();
     renderProgress();
