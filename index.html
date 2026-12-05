@@ -40,31 +40,56 @@
   @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/golos-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
   @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
+  /* ---------- ТОКЕНЫ (K1, по образцу португальского курса) ----------
+     Канва, шрифты, радиусы и устройство общие с португальским — одна семья
+     приложений. Свой у «Жалғау» только акцент: голубой --negiz.
+     Правило пар: базовый цвет держит заливки и маркеры; пара -ink красит
+     ТЕКСТ и в тёмной теме осветлена; пара -fixed стоит на плашках, что
+     остаются светлыми в обеих темах, и не переворачивается никогда. */
   :root{
-    --bg:#F2F5F7;
+    --bg:#F6F5F1;   /* тёплая канва, общая с португальским */
     --card:#FFFFFF;
     --ink:#16202C;
     --ink-fixed:#16202C;
     --muted:#5A6675;
+    --muted-fixed:#5A6675;
+    --line:#E3DFD6;          /* hairline: рамки карточек и разделители */
+    --line-strong:#D3CEC3;   /* рамки полей ввода и пунктиры */
+    --track:#E6E2D9;         /* пустая дорожка прогресса */
 
-    /* Блоки курса */
-    --negiz:#2F7FA8;  --negiz-tint:#E4F0F7;  --negiz-deep:#1A4E69;
-    --septik:#2E9E6B; --septik-tint:#E3F6EC; --septik-deep:#1B6B49;
+    /* Блоки курса. --negiz — акцент приложения: белый текст на нём 5.4:1,
+       сам он как текст на канве 5.0:1 (был #2F7FA8: белый на нём 4.45). */
+    --negiz:#26709A;  --negiz-tint:#E4F0F7;  --negiz-deep:#1A4E69;
+    --septik:#24825A; --septik-tint:#E3F6EC; --septik-deep:#1B6B49;
     --etistik:#C2447E;--etistik-tint:#FBEAF2;--etistik-deep:#7C2C56;
-    --keneyu:#A66A1D; --keneyu-tint:#F7ECD9; --keneyu-deep:#6B430D;
+    --keneyu:#9C631A; --keneyu-tint:#F7ECD9; --keneyu-deep:#6B430D;
     /* Сөйлесу — живые фразы, вне блоков грамматики */
     --soilesu:#6A55C8; --soilesu-tint:#EEEAFB; --soilesu-deep:#3F2F8F;
+    /* Цвет блока для ТЕКСТА. На светлом — «глубокий» тон блока, в тёмной
+       теме осветлён (≥5.8:1 на --card). */
+    --negiz-ink:var(--negiz); --septik-ink:var(--septik-deep); --etistik-ink:var(--etistik-deep);
+    --keneyu-ink:var(--keneyu-deep); --soilesu-ink:var(--soilesu);
+    --link:var(--negiz-ink);
 
     /* Сингармонизм — сквозная цветовая пара всего курса.
        Жуан (твёрдый) — тёплый песочный, жіңішке (мягкий) — холодный синий.
-       Эти два цвета значат одно и то же на любом экране, это опора памяти. */
+       Эти два цвета значат одно и то же на любом экране, это опора памяти.
+       Тинты пары НЕ переворачиваются: смысл ячейки — сам её цвет. */
     --zhuan:#B4762A; --zhuan-tint:#FAEFDF;
     --zhinishke:#3B6FD6; --zhinishke-tint:#E7EEFB;
+    /* Пара для букв: --zhuan на канве даёт 3.3:1, мало для текста. */
+    --zhuan-ink:#875114;     --zhuan-ink-fixed:#875114;
+    --zhinishke-ink:#2556B5; --zhinishke-ink-fixed:#2556B5;
 
-    --ok:#2E9E5B; --ok-tint:#E4F5EA;
-    --bad:#C4453A; --bad-tint:#FDECEC;
+    --ok:#1B7542; --ok-tint:#E4F5EA;
+    --bad:#B83A30; --bad-tint:#FDECEC;
+    /* Врезки «совет» и «ловушка»: светлые на светлом; в тёмной — тёмный тинт
+       и яркая левая полоса, текст переворачивается вместе с фоном. */
+    --tip-bg:#EAF6EE; --trap-bg:#FDF0EE; --contrast-bg:var(--negiz-tint);
 
-    --radius:16px;
+    /* Радиусы: контролы, врезки и поля, карточки. */
+    --r-sm:8px; --r-md:12px; --r-lg:16px;
+    --radius:var(--r-lg);
     --font-kk:'Golos Text',sans-serif;
     --font-ru:'Golos Text',sans-serif;
     --font-lat:'Manrope','Golos Text',sans-serif;
@@ -75,30 +100,34 @@
     --card:#1A2029;
     --ink:#ECEFF3;
     --muted:#97A1AF;
+    --line:rgba(255,255,255,0.09); --line-strong:rgba(255,255,255,0.17); --track:#28303B;
+    --negiz-ink:#5AA6CE; --septik-ink:#5BC495; --etistik-ink:#E57FAE; --keneyu-ink:#D9A14E; --soilesu-ink:#A99BEA;
+    /* Тинты и «глубокие» цвета блоков переворачиваются: тёмная подложка,
+       светлая буква. Светлый тинт на тёмном экране работал как прожектор. */
+    --negiz-tint:#172633;   --negiz-deep:#A9D2EA;
+    --septik-tint:#16291F;  --septik-deep:#9EDFC0;
+    --etistik-tint:#2E1A25; --etistik-deep:#F2B5D0;
+    --keneyu-tint:#2D2214;  --keneyu-deep:#EBC68E;
+    --soilesu-tint:#221D38; --soilesu-deep:#CFC5F5;
+    --zhuan-ink:#D9973F; --zhinishke-ink:#6A9BEC;
+    --ok:#4CC281; --ok-tint:#162920;
+    --bad:#F0756C; --bad-tint:#2E1A19;
+    --tip-bg:#172821; --trap-bg:#2C1B1A; --contrast-bg:#172633;
   }
-  body.dark .subnav-btn{background:var(--card); border-color:#323A46;}
-  /* Активная вкладка: без этого правило выше перебивало .subnav-btn.active,
-     и в тёмной теме не было видно, какая вкладка открыта. */
-  body.dark .subnav-btn.active{background:var(--tint-color,var(--negiz)); border-color:var(--tint-color,var(--negiz)); color:#fff;}
-  body.dark .examples li{border-top-color:#29303B;}
-  body.dark .why-note{border-top-color:#29303B;}
-  body.dark .mini-text .ru-translation{border-top-color:#29303B;}
-  body.dark th, body.dark td{border-bottom-color:#29303B;}
-  body.dark .tool-row{border-color:#323A46;}
-  body.dark .btn-reveal, body.dark .btn-translate{border-color:#323A46;}
+  /* Островки, что остаются светлыми в обеих темах (их смысл — сам цвет):
+     ячейки жуан/жіңішке, конструктор слова. Внутри них возвращаем светлые
+     значения всем переворачиваемым токенам — и тексту, и тинтам. */
+  body.dark :is(.harm-cell, .wordbuild){
+    --ink:var(--ink-fixed); --muted:var(--muted-fixed);
+    --zhuan-ink:var(--zhuan-ink-fixed); --zhinishke-ink:var(--zhinishke-ink-fixed);
+    --negiz-tint:#E4F0F7; --negiz-deep:#1A4E69; --keneyu-tint:#F7ECD9; --keneyu-deep:#6B430D;
+  }
+  /* :not(.active) обязателен: у «body.dark .subnav-btn» специфичность выше,
+     чем у «.subnav-btn.active», и активная вкладка теряла заливку. */
+  body.dark .subnav-btn:not(.active){background:var(--card);}
   body.dark .back-btn:active{background:rgba(255,255,255,0.08);}
-  body.dark .settings-btn{border-color:#323A46;}
-  body.dark .chip{border-color:#323A46;}
-  /* Акцентные блоки намеренно сохраняют светлый фон и в тёмной теме —
-     читаются как заметки маркером. Значит и текст в них надо приколотить
-     к тёмной краске, иначе --ink перевернётся и станет невидимым. */
-  body.dark .trap, body.dark .tip, body.dark .contrast .label,
-  body.dark .contrast p,
-  body.dark .harm-cell{ color:var(--ink-fixed); }
-  /* .sufbox сюда НЕ добавлять: у неё фон var(--card), который в тёмной теме
-     переворачивается вместе со всем остальным. Приколотишь цвет — основа
-     слова станет чёрным по чёрному. То же с .review-title: кнопка
-     .review-item тоже на var(--card), и приколоченный текст пропадал. */
+  /* Ссылки в тексте: акцентный голубой, а не браузерный #0000EE. */
+  :where(a:not([class])){color:var(--link);}
 
   html{font-size:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
   html.font-plus{font-size:112%;}
@@ -117,7 +146,7 @@
   .settings-btn{
     font-family:var(--font-lat); font-weight:800; font-size:0.78rem;
     padding:7px 13px; min-height:34px; border-radius:20px;
-    border:1.5px solid #E0E4E9; background:var(--card); color:var(--muted); cursor:pointer;
+    border:1.5px solid var(--line-strong); background:var(--card); color:var(--muted); cursor:pointer;
   }
 
   /* ---------- ПЕРЕХОД ПО БЛОКАМ ---------- */
@@ -135,10 +164,10 @@
     letter-spacing:0.04em; padding:7px 12px; border-radius:20px; border:none;
     color:#fff; cursor:pointer; white-space:nowrap;
   }
-  .blockbar .negiz{background:var(--negiz);}
-  .blockbar .septik{background:var(--septik);}
-  .blockbar .etistik{background:var(--etistik);}
-  .blockbar .keneyu{background:var(--keneyu);}
+  .blockbar .negiz{background:var(--negiz-tint); color:var(--negiz-deep);}
+  .blockbar .septik{background:var(--septik-tint); color:var(--septik-deep);}
+  .blockbar .etistik{background:var(--etistik-tint); color:var(--etistik-deep);}
+  .blockbar .keneyu{background:var(--keneyu-tint); color:var(--keneyu-deep);}
 
   /* ---------- ЭКРАНЫ ---------- */
   .screen{display:none;}
@@ -147,7 +176,7 @@
   .hero{max-width:640px; margin:0 auto; padding:18px 16px 6px;}
   .eyebrow{
     font-family:var(--font-lat); font-size:0.7rem; font-weight:800; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--negiz);
+    text-transform:uppercase; color:var(--negiz-ink);
   }
   .hero h1{font-size:1.6rem; line-height:1.25; margin:8px 0 10px; font-weight:700;}
   .hero h1 .h1-sub{display:block; font-size:0.62em; font-weight:600; color:var(--muted);}
@@ -155,13 +184,12 @@
   .hero-note{font-size:0.85rem !important;}
   .about-link{
     display:block; width:100%; text-align:left; margin:6px 0 16px; padding:0;
-    background:none; border:none; color:var(--negiz); font-family:var(--font-ru);
+    background:none; border:none; color:var(--negiz-ink); font-family:var(--font-ru);
     font-size:0.88rem; font-weight:600; cursor:pointer;
   }
 
   .progress-wrap{margin:14px 0 6px;}
-  .progress-track{height:8px; border-radius:6px; background:#E2E7EC; overflow:hidden;}
-  body.dark .progress-track{background:#28303B;}
+  .progress-track{height:8px; border-radius:6px; background:var(--track); overflow:hidden;}
   .progress-fill{height:100%; width:0; background:var(--negiz); border-radius:6px; transition:width .3s;}
   .progress-text{font-size:0.82rem; color:var(--muted); margin-top:6px;}
 
@@ -172,8 +200,7 @@
   .level-meter-label{font-size:0.82rem; font-weight:700;}
   .level-meter-pct{font-family:var(--font-lat); font-weight:800; font-size:1.05rem;}
   .level-track{display:flex; gap:3px; height:10px; margin:10px 0 8px;}
-  .level-seg{border-radius:5px; overflow:hidden; background:#E2E7EC;}
-  body.dark .level-seg{background:#28303B;}
+  .level-seg{border-radius:5px; overflow:hidden; background:var(--track);}
   .level-seg span{display:block; height:100%; border-radius:5px;}
   .level-legend{display:flex; flex-wrap:wrap; gap:10px; font-size:0.72rem; color:var(--muted);}
   .level-legend b{font-family:var(--font-lat); font-weight:800;}
@@ -186,7 +213,7 @@
   .review-head{font-size:0.8rem; font-weight:800; color:var(--bad); margin-bottom:8px;}
   .review-item{
     display:block; width:100%; text-align:left; background:var(--card);
-    border:1.5px solid #F0C9C5; border-radius:10px; padding:9px 12px; margin-bottom:6px;
+    border:1.5px solid color-mix(in srgb, var(--bad) 30%, transparent); border-radius:var(--r-sm); padding:9px 12px; margin-bottom:6px;
     font-family:var(--font-ru); font-size:0.88rem; cursor:pointer; color:var(--ink);
   }
   .review-title{font-weight:600;}
@@ -195,8 +222,7 @@
   main{max-width:640px; margin:0 auto; padding:8px 16px 60px;}
 
   .level-divider{display:flex; align-items:center; gap:10px; margin:26px 0 12px; color:var(--muted);}
-  .level-divider::before, .level-divider::after{content:""; flex:1; height:1px; background:#DFE4EA;}
-  body.dark .level-divider::before, body.dark .level-divider::after{background:#29303B;}
+  .level-divider::before, .level-divider::after{content:""; flex:1; height:1px; background:var(--line);}
   .level-divider span{font-family:var(--font-lat); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;}
 
   .era-header{margin:0 0 10px;}
@@ -214,7 +240,7 @@
   .topic-list{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
   .topic-row{
     display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-    background:var(--card); border:none; border-radius:12px; padding:13px 14px;
+    background:var(--card); border:none; border-radius:var(--r-md); padding:13px 14px;
     font-family:var(--font-ru); font-size:0.95rem; color:var(--ink); cursor:pointer;
   }
   .topic-row:active{transform:scale(0.995);}
@@ -227,26 +253,25 @@
   .row-check.on{opacity:1;}
   .row-pct{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; color:var(--muted);}
   .row-soon{font-size:0.68rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;}
-  .row-arrow{color:#C3CBD4; font-size:1.1rem;}
+  .row-arrow{color:var(--line-strong); font-size:1.1rem;}
   .row-time{font-family:var(--font-lat); font-size:0.7rem; font-weight:700; color:var(--muted);}
 
   .tool-row{
     display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-    background:transparent; border:1.5px dashed #D5DBE2; border-radius:12px; padding:12px 14px;
+    background:transparent; border:1.5px dashed var(--line-strong); border-radius:var(--r-md); padding:12px 14px;
     font-family:var(--font-ru); font-size:0.92rem; color:var(--ink); cursor:pointer; font-weight:600;
   }
   .tool-icon{font-size:1.05rem;}
   .row-vocab-due{
     font-family:var(--font-lat); font-size:0.7rem; font-weight:800;
-    background:var(--bad); color:#fff; border-radius:20px; padding:2px 8px; display:none;
+    background:var(--bad); color:var(--card); border-radius:20px; padding:2px 8px; display:none;
   }
 
   .site-foot{
     margin-top:30px; padding-top:16px; border-top:1px solid var(--line, rgba(127,127,127,.2));
     text-align:center; font-size:0.82rem; color:var(--muted); line-height:1.7;
   }
-  .site-foot a, .ext-link{color:#2A7299; font-weight:700; text-decoration:none;}
-  body.dark .site-foot a, body.dark .ext-link{color:#5AA6CE;}
+  .site-foot a, .ext-link{color:var(--negiz-ink); font-weight:700; text-decoration:none;}
   .site-foot a:hover, .site-foot a:focus-visible, .ext-link:hover, .ext-link:focus-visible{text-decoration:underline;}
   .site-foot .sep{opacity:.5; margin:0 6px;}
   .reset-row{margin-top:34px; text-align:center;}
@@ -260,7 +285,7 @@
   .topic-topbar{position:sticky; top:0; background:var(--bg); padding:12px 0 8px; z-index:5;}
   .back-btn{
     background:none; border:none; padding:6px 8px 6px 0; font-family:var(--font-ru);
-    font-size:0.9rem; font-weight:600; color:var(--muted); cursor:pointer; border-radius:8px;
+    font-size:0.9rem; font-weight:600; color:var(--muted); cursor:pointer; border-radius:var(--r-sm);
   }
   .topic-header{display:flex; align-items:center; gap:10px; margin-bottom:4px;}
   .topic-header .marker{width:5px; height:26px; align-self:auto; border-radius:3px;}
@@ -275,7 +300,7 @@
   .subnav{display:flex; gap:6px; margin-bottom:14px;}
   .subnav-btn{
     flex:1; display:flex; flex-direction:column; align-items:center; gap:1px;
-    padding:7px 4px; border-radius:10px; border:1.5px solid #E0E4E9;
+    padding:7px 4px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     background:var(--card); color:var(--muted); font-family:var(--font-ru);
     cursor:pointer;
   }
@@ -290,18 +315,18 @@
   .rule-list{margin:0 0 16px; padding-left:20px;}
   .rule-list li{margin-bottom:7px;}
   .examples{list-style:none; margin:0 0 18px; padding:0;}
-  .examples li{padding:10px 0; border-top:1px solid #E5E9EE; font-family:var(--font-kk); font-size:1.02rem;}
+  .examples li{padding:10px 0; border-top:1px solid var(--line); font-family:var(--font-kk); font-size:1.02rem;}
   .examples li:first-child{border-top:none;}
   .examples .ru{display:block; font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin-top:3px;}
 
-  .contrast{background:var(--negiz-tint); border-radius:12px; padding:12px 14px; margin:0 0 16px; color:var(--ink-fixed);}
-  .contrast .label{font-size:0.78rem; font-weight:800; margin-bottom:6px; color:var(--negiz-deep);}
+  .contrast{background:var(--contrast-bg); border-left:4px solid var(--negiz-ink); border-radius:0 var(--r-md) var(--r-md) 0; padding:12px 14px; margin:0 0 16px; color:var(--ink);}
+  .contrast .label{font-size:0.78rem; font-weight:800; margin-bottom:6px; color:var(--negiz-ink);}
   .contrast p{margin:0 0 6px; font-size:0.9rem;}
   .contrast p:last-child{margin-bottom:0;}
   /* Схема «корень + жұрнақ + жалғау» в 3.8. Плашки со светлым фоном
      в обеих темах, поэтому цвет текста прибит (как у .contrast). */
   .wordbuild{display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:0 0 16px;}
-  .wb-part{display:flex; flex-direction:column; align-items:center; border-radius:10px; padding:5px 7px; color:var(--ink-fixed); border:2px solid transparent;}
+  .wb-part{display:flex; flex-direction:column; align-items:center; border-radius:var(--r-sm); padding:5px 7px; color:var(--ink-fixed); border:2px solid transparent;}
   .wb-part b{font-size:1.05rem;}
   .wb-part i{font-style:normal; font-size:0.62rem; font-weight:700; text-transform:uppercase; opacity:0.75;}
   .wb-root{background:#FFFFFF; border-color:#D8D2C4;}
@@ -311,12 +336,12 @@
   .wb-eq{flex-basis:100%; font-size:0.95rem;}
 
   .trap{
-    background:#FDF0EE; border-left:4px solid var(--bad); border-radius:0 10px 10px 0;
-    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink-fixed);
+    background:var(--trap-bg); border-left:4px solid var(--bad); border-radius:0 var(--r-md) var(--r-md) 0;
+    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink);
   }
   .tip{
-    background:#EAF6EE; border-left:4px solid var(--ok); border-radius:0 10px 10px 0;
-    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink-fixed);
+    background:var(--tip-bg); border-left:4px solid var(--ok); border-radius:0 var(--r-md) var(--r-md) 0;
+    padding:11px 13px; margin:0 0 16px; font-size:0.9rem; color:var(--ink);
   }
 
   table{width:100%; border-collapse:collapse; margin:0 0 16px; font-size:0.88rem;}
@@ -327,39 +352,39 @@
      растягивание на всю ширину. */
   html.font-plus-plus .pane table{display:block; width:100%; overflow-x:auto;}
   th{text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:800; padding:6px 6px 6px 0;}
-  td{padding:8px 6px 8px 0; border-bottom:1px solid #E5E9EE; vertical-align:top;}
+  td{padding:8px 6px 8px 0; border-bottom:1px solid var(--line); vertical-align:top;}
 
   .kk{font-family:var(--font-kk); font-weight:600;}
-  .zh{color:var(--zhuan); font-weight:700;}
-  .zi{color:var(--zhinishke); font-weight:700;}
+  .zh{color:var(--zhuan-ink); font-weight:700;}
+  .zi{color:var(--zhinishke-ink); font-weight:700;}
 
   /* Таблица гласных: две группы, цвет = та же пара, что везде */
   .harm-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px;}
-  .harm-cell{border-radius:12px; padding:12px; color:var(--ink-fixed);}
+  .harm-cell{border-radius:var(--r-md); padding:12px; color:var(--ink-fixed);}
   .harm-cell.zhuan{background:var(--zhuan-tint);}
   .harm-cell.zhinishke{background:var(--zhinishke-tint);}
   .harm-cell .h-title{font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;}
-  .harm-cell.zhuan .h-title{color:var(--zhuan);}
-  .harm-cell.zhinishke .h-title{color:var(--zhinishke);}
+  .harm-cell.zhuan .h-title{color:var(--zhuan-ink-fixed);}
+  .harm-cell.zhinishke .h-title{color:var(--zhinishke-ink-fixed);}
   .harm-cell .h-vowels{font-family:var(--font-kk); font-size:1.45rem; font-weight:700; letter-spacing:0.12em; line-height:1.4;}
   .harm-cell .h-note{font-size:0.78rem; margin-top:4px; opacity:0.85;}
 
   /* ---------- ПОДБОРЩИК СУФФИКСОВ ---------- */
-  .sufbox{background:var(--card); border-radius:14px; padding:14px; margin:0 0 16px;}
+  .sufbox{background:var(--card); border-radius:var(--r-md); padding:14px; margin:0 0 16px;}
   .sufbox-title{font-size:0.8rem; font-weight:800; margin-bottom:10px;}
   .sufbox label{display:block; font-size:0.75rem; color:var(--muted); margin:0 0 4px;}
   .suf-input{
-    width:100%; padding:11px 12px; border-radius:10px; border:1.5px solid #DDE2E8;
+    width:100%; padding:11px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     font-family:var(--font-kk); font-size:1.05rem; font-weight:600; background:var(--bg); color:var(--ink);
   }
   .suf-select{
-    width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid #DDE2E8;
+    width:100%; padding:10px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     font-family:var(--font-ru); font-size:0.9rem; background:var(--bg); color:var(--ink); margin-top:10px;
   }
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0;}
   .chip{
     display:inline-flex; flex-direction:column; align-items:center; gap:0;
-    padding:5px 11px; border-radius:14px; border:1.5px solid #E0E4E9; background:transparent;
+    padding:5px 11px; border-radius:var(--r-md); border:1.5px solid var(--line-strong); background:transparent;
     color:var(--ink); cursor:pointer; line-height:1.25;
   }
   .chip-w{font-family:var(--font-kk); font-size:0.85rem; font-weight:600;}
@@ -368,22 +393,22 @@
     display:block; font-family:var(--font-ru); font-size:0.78rem; font-weight:500;
     color:var(--muted); margin-top:3px;
   }
-  .suf-out{margin-top:14px; padding-top:12px; border-top:1px solid #E5E9EE;}
+  .suf-out{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
   .suf-word{font-family:var(--font-kk); font-size:1.5rem; font-weight:700; line-height:1.3;}
   .suf-word em{font-style:normal; padding:0 2px; border-radius:4px;}
-  .suf-word em.zhuan{background:var(--zhuan-tint); color:var(--zhuan);}
-  .suf-word em.zhinishke{background:var(--zhinishke-tint); color:var(--zhinishke);}
+  .suf-word em.zhuan{background:var(--zhuan-tint); color:var(--zhuan-ink-fixed);}
+  .suf-word em.zhinishke{background:var(--zhinishke-tint); color:var(--zhinishke-ink-fixed);}
   .suf-why{font-size:0.85rem; color:var(--muted); margin-top:8px;}
   .suf-why b{color:var(--ink);}
   .suf-why .step{display:block; margin-top:3px;}
 
   /* ---------- СӨЙЛЕСУ: ФРАЗЫ И СЦЕНЫ ---------- */
   .tag[data-group="soilesu"]{background:var(--soilesu-tint); color:var(--soilesu-deep);}
-  .blockbar .soilesu{background:var(--soilesu);}
+  .blockbar .soilesu{background:var(--soilesu-tint); color:var(--soilesu-deep);}
   .speak-row{border:none; background:var(--card); box-shadow:inset 0 0 0 2px var(--soilesu);}
   .start-here{
     display:block; width:100%; text-align:left; cursor:pointer; color:var(--ink);
-    background:var(--card); border:2px solid var(--soilesu); border-radius:12px;
+    background:var(--card); border:2px solid var(--soilesu); border-radius:var(--r-md);
     padding:11px 13px; font-family:var(--font-ru); font-size:0.88rem;
   }
   .start-here b{display:block; font-size:0.98rem;}
@@ -398,16 +423,15 @@
   .ph-head{font-weight:800; font-size:0.98rem; margin:0 0 10px;}
   .ph-head-ru{display:block; font-weight:400; font-size:0.8rem; color:var(--muted);}
   .ph-icon{margin-right:2px;}
-  .phrase{background:var(--card); border-radius:12px; padding:11px 14px; margin:0 0 8px;}
+  .phrase{background:var(--card); border-radius:var(--r-md); padding:11px 14px; margin:0 0 8px;}
   .ph-key{box-shadow:inset 4px 0 0 var(--soilesu);}
   .ph-kk{font-family:var(--font-kk); font-weight:700; font-size:1.08rem; line-height:1.4;}
   .ph-ru{font-size:0.9rem; margin-top:1px;}
   .ph-when{font-size:0.8rem; color:var(--muted); margin-top:5px;}
   .ph-link{
     background:none; border:none; padding:4px 0 0; cursor:pointer;
-    font-family:var(--font-ru); font-size:0.78rem; font-weight:700; color:#2A7299;
+    font-family:var(--font-ru); font-size:0.78rem; font-weight:700; color:var(--negiz-ink);
   }
-  body.dark .ph-link{color:#5AA6CE;}
 
   .scene-intro{font-size:0.9rem; margin:0 0 10px;}
   .scene-hints{display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin:0 0 12px; cursor:pointer;}
@@ -415,7 +439,7 @@
   .scene-list{display:flex; flex-direction:column; gap:8px; margin:0 0 16px;}
   .scene-btn{
     display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-    background:var(--card); border:2px solid transparent; border-radius:12px; padding:11px 14px;
+    background:var(--card); border:2px solid transparent; border-radius:var(--r-md); padding:11px 14px;
     font-family:var(--font-ru); font-size:0.95rem; color:var(--ink); cursor:pointer;
   }
   .scene-btn.on{border-color:var(--soilesu);}
@@ -423,35 +447,33 @@
   .scene-btn .row-check.on{opacity:1;}
 
   .scene-stage:empty{display:none;}
-  .scene-stage{background:var(--card); border-radius:14px; padding:14px; margin:0 0 16px;}
+  .scene-stage{background:var(--card); border-radius:var(--r-md); padding:14px; margin:0 0 16px;}
   .scene-title{font-weight:800; font-size:0.95rem; margin:0 0 2px;}
   .scene-setting{font-size:0.8rem; color:var(--muted); margin:0 0 12px;}
   .chat{display:flex; flex-direction:column; gap:8px;}
-  .bubble{max-width:88%; border-radius:14px; padding:8px 12px; line-height:1.4;}
+  .bubble{max-width:88%; border-radius:var(--r-md); padding:8px 12px; line-height:1.4;}
   .bubble.them{align-self:flex-start; background:var(--bg); border-bottom-left-radius:4px;}
-  .bubble.you{align-self:flex-end; background:var(--soilesu-tint); color:var(--ink-fixed); border-bottom-right-radius:4px;}
+  .bubble.you{align-self:flex-end; background:var(--soilesu-tint); color:var(--ink); border-bottom-right-radius:4px;}
   .bubble .b-who{display:block; font-size:0.72rem; font-weight:800; color:var(--muted);}
   .bubble.you .b-who{color:var(--soilesu-deep);}
   .bubble .b-kk{font-family:var(--font-kk); font-weight:600; font-size:1rem;}
   .bubble .b-ru{display:none; font-size:0.8rem; color:var(--muted); margin-top:2px;}
-  .bubble.you .b-ru{color:#4A4560;}
   .bubble.ru-line .b-kk{font-family:var(--font-ru); font-style:italic; font-weight:500;}
   .scene-stage.hints .b-ru, .scene-stage.hints .opt-ru{display:block;}
   .scene-opts{display:flex; flex-direction:column; gap:6px; margin:14px 0 0;}
   .scene-opt{
     text-align:left; background:var(--card); color:var(--ink); cursor:pointer;
-    border:1.5px solid var(--soilesu); border-radius:12px; padding:9px 12px;
+    border:1.5px solid var(--soilesu); border-radius:var(--r-md); padding:9px 12px;
     font-family:var(--font-kk); font-size:0.98rem; font-weight:600;
   }
   .scene-opt .opt-ru{display:none; font-family:var(--font-ru); font-size:0.78rem; font-weight:400; color:var(--muted);}
-  .scene-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed); cursor:default;}
-  .scene-opt.bad .opt-ru{color:#5A4A48;}
-  .scene-why{font-size:0.85rem; margin:8px 0 0; padding:9px 12px; border-radius:10px; background:var(--bad-tint); color:var(--ink-fixed);}
+  .scene-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink); cursor:default;}
+  .scene-why{font-size:0.85rem; margin:8px 0 0; padding:9px 12px; border-radius:var(--r-sm); background:var(--bad-tint); color:var(--ink);}
   .scene-why:empty{display:none;}
-  .scene-done{margin:14px 0 0; padding:11px 13px; border-radius:10px; background:var(--ok-tint); color:var(--ink-fixed); font-size:0.9rem;}
+  .scene-done{margin:14px 0 0; padding:11px 13px; border-radius:var(--r-sm); background:var(--ok-tint); color:var(--ink); font-size:0.9rem;}
   .scene-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
   .scene-actions button{
-    border:none; border-radius:10px; padding:9px 14px; cursor:pointer;
+    border:none; border-radius:var(--r-sm); padding:9px 14px; cursor:pointer;
     font-family:var(--font-ru); font-size:0.88rem; font-weight:700;
     background:var(--soilesu); color:#fff;
   }
@@ -460,24 +482,24 @@
   /* ---------- ШПАРГАЛКА: МАРШРУТ СЛОВА ---------- */
   .route-lead{margin:0 0 10px;}
   .route-q{display:flex; flex-direction:column; gap:8px; margin:0 0 12px;}
-  .rq{display:grid; grid-template-columns:28px 1fr; column-gap:10px; background:var(--card); border-radius:12px; padding:10px 12px; font-size:0.88rem;}
+  .rq{display:grid; grid-template-columns:28px 1fr; column-gap:10px; background:var(--card); border-radius:var(--r-md); padding:10px 12px; font-size:0.88rem;}
   .rq b{grid-column:2;} .rq > span:last-child{grid-column:2;}
   .rq-n{grid-row:1 / span 2; width:28px; height:28px; border-radius:50%; background:var(--negiz); color:#fff; font-family:var(--font-lat); font-weight:800; display:flex; align-items:center; justify-content:center;}
   .rq em{font-style:normal; font-family:var(--font-kk); font-weight:700;}
   .routes{display:flex; flex-direction:column; gap:6px; margin:0 0 16px;}
-  .route{display:grid; grid-template-columns:62px 1fr 1fr; grid-template-areas:"w s1 s2" "w out out"; gap:4px 8px; align-items:center; background:var(--card); border-radius:12px; padding:9px 12px;}
+  .route{display:grid; grid-template-columns:62px 1fr 1fr; grid-template-areas:"w s1 s2" "w out out"; gap:4px 8px; align-items:center; background:var(--card); border-radius:var(--r-md); padding:9px 12px;}
   .rt-word{grid-area:w; font-family:var(--font-kk); font-weight:700; font-size:1.05rem;}
   .rt-step{font-size:0.8rem; color:var(--muted);}
   .rt-step i{font-style:normal; display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.04em;}
   .rt-step b{font-family:var(--font-kk); font-size:0.98rem; color:var(--ink);}
-  .rt-step b.zh{color:var(--zhuan);} .rt-step b.zi{color:var(--zhinishke);}
+  .rt-step b.zh{color:var(--zhuan-ink);} .rt-step b.zi{color:var(--zhinishke-ink);}
   .rt-out{grid-area:out; font-family:var(--font-kk); font-weight:600; font-size:1rem;}
-  .rt-out .zh{color:var(--zhuan);} .rt-out .zi{color:var(--zhinishke);}
+  .rt-out .zh{color:var(--zhuan-ink);} .rt-out .zi{color:var(--zhinishke-ink);}
 
   /* ---------- ТЕКСТЫ ---------- */
   .reading-block{margin-bottom:20px;}
   .text-label{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
-  .mini-text{background:var(--card); border-radius:14px; padding:14px 16px;}
+  .mini-text{background:var(--card); border-radius:var(--r-md); padding:14px 16px;}
   .storytext{font-family:var(--font-kk); font-size:1.04rem; line-height:1.75; margin:0;}
   .dialogue{margin:0;}
   .dline{font-family:var(--font-kk); font-size:1.02rem; margin:0 0 7px;}
@@ -486,23 +508,21 @@
   .abc-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin:4px 0 8px;}
   .abc-grid span{
     font-family:var(--font-kk); font-weight:700; font-size:1.15rem; text-align:center;
-    padding:6px 0; border-radius:8px; background:var(--card);
+    padding:6px 0; border-radius:var(--r-sm); background:var(--card);
   }
   .abc-grid .own{background:var(--soilesu-tint); color:var(--soilesu-deep);}
-  .abc-grid .loan{color:var(--muted); font-weight:500; background:transparent; box-shadow:inset 0 0 0 1px #DFE4EA;}
-  body.dark .abc-grid .loan{box-shadow:inset 0 0 0 1px #323A46;}
+  .abc-grid .loan{color:var(--muted); font-weight:500; background:transparent; box-shadow:inset 0 0 0 1px var(--line);}
   .abc-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:0.78rem; color:var(--muted); margin:0 0 18px;}
   .abc-legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
   .abc-legend i.own{background:var(--soilesu-tint); box-shadow:inset 0 0 0 1px var(--soilesu);}
-  .abc-legend i.loan{box-shadow:inset 0 0 0 1px #B9C2CC;}
+  .abc-legend i.loan{box-shadow:inset 0 0 0 1px var(--line-strong);}
   .abc-h{font-size:1.02rem; margin:24px 0 6px;}
   .abc-cards{display:grid; gap:8px; margin:10px 0 14px;}
   @media (min-width:560px){ .abc-cards{grid-template-columns:1fr 1fr;} }
-  .abc-card{display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:12px; padding:10px 12px;}
+  .abc-card{display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:var(--r-md); padding:10px 12px;}
   .abc-card.zh-hard{box-shadow:inset 4px 0 0 var(--zhuan);}
   .abc-card.zh-soft{box-shadow:inset 4px 0 0 var(--zhinishke);}
-  .abc-big{font-family:var(--font-kk); font-weight:700; font-size:1.7rem; line-height:1.1; min-width:52px; color:var(--soilesu);}
-  body.dark .abc-big{color:#A99BEA;}
+  .abc-big{font-family:var(--font-kk); font-weight:700; font-size:1.7rem; line-height:1.1; min-width:52px; color:var(--soilesu-ink);}
   .abc-sound{font-size:0.86rem; line-height:1.45;}
   .abc-ex{margin-top:5px; font-size:0.9rem;}
   .abc-kk{font-family:var(--font-kk); font-weight:700;}
@@ -511,20 +531,18 @@
   .abc-pairs{display:block; width:100%; max-width:360px; margin:6px auto 14px;}
   .abc-pairs text{font-family:var(--font-kk);}
   .abc-pairs .ap-head{font-size:11px; font-weight:800; letter-spacing:0.03em;}
-  .abc-pairs .ap-head.zh{fill:var(--zhuan);}
-  .abc-pairs .ap-head.zi{fill:var(--zhinishke);}
-  body.dark .abc-pairs .ap-head.zi{fill:#7FA3EC;}
+  .abc-pairs .ap-head.zh{fill:var(--zhuan-ink);}
+  .abc-pairs .ap-head.zi{fill:var(--zhinishke-ink);}
   .abc-pairs .ap-row text{font-size:16px; font-weight:700; fill:var(--ink-fixed); text-anchor:middle;}
   .abc-pairs .ap-h{fill:var(--zhuan-tint); stroke:var(--zhuan); stroke-width:1;}
   .abc-pairs .ap-s{fill:var(--zhinishke-tint); stroke:var(--zhinishke); stroke-width:1;}
   .abc-pairs path{stroke:var(--muted); stroke-width:1.2; stroke-dasharray:3 4; opacity:0.6; fill:none;}
   .abc-pairs .ap-note{font-size:11px; fill:var(--muted); font-family:var(--font-ru);}
   .abc-rules{display:grid; gap:6px;}
-  .abc-rule{display:grid; grid-template-columns:76px 1fr; gap:10px; background:var(--card); border-radius:10px; padding:9px 12px; font-size:0.88rem;}
-  .abc-rule > b{font-size:1.05rem; color:var(--soilesu);}
-  body.dark .abc-rule > b{color:#A99BEA;}
+  .abc-rule{display:grid; grid-template-columns:76px 1fr; gap:10px; background:var(--card); border-radius:var(--r-sm); padding:9px 12px; font-size:0.88rem;}
+  .abc-rule > b{font-size:1.05rem; color:var(--soilesu-ink);}
   .abc-try{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0 18px;}
-  .abc-try details{background:var(--card); border-radius:10px; padding:8px 12px;}
+  .abc-try details{background:var(--card); border-radius:var(--r-sm); padding:8px 12px;}
   .abc-try summary{cursor:pointer; font-size:1.1rem; list-style:none;}
   .abc-try summary::-webkit-details-marker{display:none;}
   .abc-try summary::after{content:" ›"; color:var(--muted);}
@@ -532,11 +550,10 @@
   .abc-try details[open] summary::after{content:"";}
   .abc-try details > div{font-size:0.86rem; margin-top:4px;}
   .abc-next{margin-top:18px;}
-  .inline-link{background:none; border:none; padding:0; font:inherit; color:var(--soilesu); font-weight:700; text-decoration:underline; cursor:pointer;}
-  body.dark .inline-link{color:#A99BEA;}
+  .inline-link{background:none; border:none; padding:0; font:inherit; color:var(--soilesu-ink); font-weight:700; text-decoration:underline; cursor:pointer;}
   .continue-block .start-alt, .abc-next .start-alt{display:block;}
   .alippe-row{border:none; background:var(--card); box-shadow:inset 0 0 0 2px var(--soilesu-tint);}
-  .alippe-row .tool-icon{font-family:var(--font-kk); font-weight:800; color:var(--soilesu); width:1.1em; text-align:center;}
+  .alippe-row .tool-icon{font-family:var(--font-kk); font-weight:800; color:var(--soilesu-ink); width:1.1em; text-align:center;}
   /* ---------- ЗВУК ---------- */
   /* Фон кнопки светлый в обеих темах, поэтому цвет значка прибит. */
   .say{
@@ -555,23 +572,22 @@
   .wordset .say svg{width:12px; height:12px;}
   .dialogue .dline{position:relative; padding-left:34px;}
   .dline > .say{position:absolute; left:0; top:-1px;}
-  .dline.playing, .storytext.playing{background:var(--negiz-tint); color:var(--ink-fixed); border-radius:6px;}
-  .dline.playing .speaker{color:#2A7299;}
+  .dline.playing, .storytext.playing{background:var(--negiz-tint); color:var(--ink); border-radius:6px;}
+  .dline.playing .speaker{color:var(--negiz-ink);}
   .audio-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px;}
   .audio-play, .audio-slow{
     display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:6px 13px;
     font-family:var(--font-ru); font-size:0.8rem; font-weight:700; cursor:pointer;
-    border-radius:18px; border:1.5px solid #DDE2E8; background:transparent; color:var(--ink);
+    border-radius:18px; border:1.5px solid var(--line-strong); background:transparent; color:var(--ink);
   }
   .audio-play svg{width:13px; height:13px;}
   .audio-play.playing{background:var(--negiz); border-color:var(--negiz); color:#fff;}
   .audio-slow{color:var(--muted); font-weight:600;}
   .audio-slow[aria-pressed="true"]{border-color:var(--negiz); color:var(--negiz-deep); background:var(--negiz-tint);}
-  body.dark .audio-play, body.dark .audio-slow{border-color:#323A46;}
   body.dark .audio-slow[aria-pressed="true"]{border-color:var(--negiz);}
   .phrase .ph-kk{display:flex; align-items:center;}
   .bubble .say{width:24px; height:24px; margin:-3px 0 0 6px;}
-  .bubble.you .say{background:#fff;}
+  .bubble.you .say{background:var(--card);}
   .bubble .say svg{width:12px; height:12px;}
   .tap-popup .say{width:22px; height:22px; margin:0 0 0 8px;}
   .tap-popup .say svg{width:11px; height:11px;}
@@ -579,11 +595,10 @@
      Брендовый --negiz даёт на тёмной карточке всего 3.68, поэтому в тёмной
      теме берётся осветлённый вариант (6.07). Менять сам --negiz нельзя: он
      держит акценты всего курса. */
-  .speaker{font-weight:700; color:#2A7299; margin-right:5px;}
-  body.dark .speaker{color:#5AA6CE;}
-  .ru-translation{display:none; font-size:0.87rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid #E5E9EE;}
+  .speaker{font-weight:700; color:var(--negiz-ink); margin-right:5px;}
+  .ru-translation{display:none; font-size:0.87rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line);}
   .mini-text.show-translation .ru-translation{display:block;}
-  .why-note{font-size:0.83rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid #E5E9EE;}
+  .why-note{font-size:0.83rem; color:var(--muted); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line);}
 
   /* Наборы слов для первых тем — вместо связного текста, пока словаря нет */
   .wordset{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin:0;}
@@ -599,45 +614,44 @@
   .tap-word.on{background:var(--negiz-tint); color:var(--negiz-deep);}
   .tap-popup{
     position:fixed; z-index:60; background:var(--ink-fixed); color:#fff;
-    padding:7px 11px; border-radius:9px; font-family:var(--font-ru); font-size:0.84rem;
+    padding:7px 11px; border-radius:var(--r-sm); font-family:var(--font-ru); font-size:0.84rem;
     max-width:70vw; box-shadow:0 6px 20px rgba(0,0,0,0.25);
   }
   .tap-hint{
     display:flex; align-items:center; gap:8px;
     background:var(--negiz-tint); color:var(--negiz-deep);
-    font-size:0.8rem; font-weight:600; border-radius:10px;
+    font-size:0.8rem; font-weight:600; border-radius:var(--r-sm);
     padding:9px 12px; margin:0 0 14px;
   }
-  .tap-hint::before{content:"👆"; font-size:0.95rem;}
 
   /* ---------- ЗАДАНИЯ ---------- */
   .quiz-instruction{font-size:0.86rem; color:var(--muted); margin:0 0 14px;}
-  .qitem{background:var(--card); border-radius:12px; padding:12px 14px; margin-bottom:9px; font-family:var(--font-kk); font-size:1rem; line-height:2;}
+  .qitem{background:var(--card); border-radius:var(--r-md); padding:12px 14px; margin-bottom:9px; font-family:var(--font-kk); font-size:1rem; line-height:2;}
   .qitem .ru-hint{font-family:var(--font-ru);}
   .qnum{font-family:var(--font-lat); font-weight:800; color:var(--muted); margin-right:7px; font-size:0.85rem;}
   .hint{font-family:var(--font-ru); font-size:0.78rem; color:var(--muted);}
   .blank, .mc{
     font-family:var(--font-kk); font-size:1rem; font-weight:600; padding:5px 8px;
-    border-radius:8px; border:1.5px solid #DDE2E8; background:var(--bg); color:var(--ink);
+    border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
   }
   /* Длинный вариант ответа задаёт select-у собственную ширину, и он вылезал
      за карточку и за экран: на 375px худший уходил на 18px за край, а таких
      по курсу было 140. Ограничиваем шириной карточки — раскрытый список всё
      равно показывает вариант целиком, это делает сам браузер. */
   .mc{max-width:100%;}
-  .blank.ok, .mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
-  .blank.bad, .mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .blank.ok, .mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink);}
+  .blank.bad, .mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink);}
 
   /* Сборка предложения — порядок слов SOV ставится только руками */
   .qbuild-line{
-    min-height:52px; border-radius:10px; border:1.5px dashed #D5DBE2; background:var(--bg);
+    min-height:52px; border-radius:var(--r-sm); border:1.5px dashed var(--line-strong); background:var(--bg);
     padding:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0 8px;
   }
   .qbuild-line.ok{border-color:var(--ok); border-style:solid; background:var(--ok-tint);}
   .qbuild-line.bad{border-color:var(--bad); border-style:solid; background:var(--bad-tint);}
   .qbuild-bank{display:flex; flex-wrap:wrap; gap:6px;}
   .qword{
-    padding:6px 12px; border-radius:9px; border:1.5px solid #DDE2E8; background:var(--card);
+    padding:6px 12px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:var(--card);
     font-family:var(--font-kk); font-size:0.95rem; font-weight:600; color:var(--ink); cursor:pointer;
   }
   .qbuild-line .qword{background:var(--negiz); border-color:var(--negiz); color:#fff;}
@@ -646,47 +660,46 @@
   .quiz-actions{display:flex; align-items:center; gap:9px; margin-top:14px; flex-wrap:wrap;}
   .btn{
     font-family:var(--font-ru); font-size:0.88rem; font-weight:700; padding:10px 18px;
-    border-radius:10px; border:none; cursor:pointer; min-height:42px;
+    border-radius:var(--r-sm); border:none; cursor:pointer; min-height:42px;
   }
   .btn-check{background:var(--tint-color,var(--negiz)); color:#fff;}
-  .btn-reveal{background:transparent; border:1.5px solid #DDE2E8; color:var(--muted);}
+  .btn-reveal{background:transparent; border:1.5px solid var(--line-strong); color:var(--muted);}
   .btn-translate{
-    background:transparent; border:1.5px solid #DDE2E8; color:var(--muted);
+    background:transparent; border:1.5px solid var(--line-strong); color:var(--muted);
     font-family:var(--font-ru); font-size:0.8rem; font-weight:600; padding:6px 12px;
-    border-radius:8px; cursor:pointer; margin-top:11px;
+    border-radius:var(--r-sm); cursor:pointer; margin-top:11px;
   }
   .quiz-result{font-size:0.86rem; font-weight:700;}
 
   .next-card{
     display:flex; align-items:center; gap:11px; width:100%; text-align:left; margin-top:26px;
-    background:var(--card); border:none; border-radius:12px; padding:14px;
+    background:var(--card); border:none; border-radius:var(--r-md); padding:14px;
     font-family:var(--font-ru); color:var(--ink); cursor:pointer;
   }
   .next-marker{width:5px; align-self:stretch; border-radius:3px; background:var(--tint-color,var(--negiz)); flex:0 0 5px;}
   .next-text{flex:1;}
   .next-label{display:block; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);}
   .next-title{display:block; font-weight:600; margin-top:2px;}
-  .next-arrow{color:#C3CBD4; font-size:1.1rem;}
+  .next-arrow{color:var(--line-strong); font-size:1.1rem;}
 
   .pane-next-btn{
     display:block; width:100%; margin-top:24px; padding:13px;
-    background:var(--card); border:1.5px solid #E0E4E9; border-radius:12px;
+    background:var(--card); border:1.5px solid var(--line-strong); border-radius:var(--r-md);
     font-family:var(--font-ru); font-size:0.9rem; font-weight:700;
-    color:var(--tint-color,var(--negiz)); cursor:pointer;
+    color:var(--tint-ink,var(--negiz-ink)); cursor:pointer;
   }
-  body.dark .pane-next-btn{border-color:#323A46;}
 
   /* ---------- СӨЗДІК ---------- */
   .vocab-stats{display:flex; gap:8px; margin:0 0 14px;}
   .vocab-stat{
-    flex:1; background:var(--card); border-radius:12px; padding:11px 10px; text-align:center;
+    flex:1; background:var(--card); border-radius:var(--r-md); padding:11px 10px; text-align:center;
   }
   .vocab-stat b{display:block; font-family:var(--font-lat); font-size:1.25rem; font-weight:800; line-height:1.2;}
   .vocab-stat span{font-size:0.68rem; color:var(--muted); line-height:1.25; display:block; margin-top:2px;}
   .vocab-stat.due b{color:var(--bad);}
   .vocab-stat.known b{color:var(--ok);}
 
-  .vocab-trainer{background:var(--card); border-radius:14px; padding:16px; margin:0 0 16px; text-align:center;}
+  .vocab-trainer{background:var(--card); border-radius:var(--r-md); padding:16px; margin:0 0 16px; text-align:center;}
   .vocab-card-word{font-family:var(--font-kk); font-size:1.85rem; font-weight:700; line-height:1.3; margin:6px 0;}
   .vocab-card-tr{font-size:1.05rem; color:var(--muted); min-height:1.6em; margin-bottom:4px;}
   .vocab-card-tr.hidden{color:transparent;}
@@ -704,13 +717,12 @@
   }
   .vocab-row{
     display:flex; align-items:baseline; gap:8px; background:var(--card);
-    border-radius:10px; padding:8px 12px; margin-bottom:5px;
+    border-radius:var(--r-sm); padding:8px 12px; margin-bottom:5px;
   }
   .vocab-row .vw{font-family:var(--font-kk); font-weight:600; flex:0 0 auto;}
   .vocab-row .vt{color:var(--muted); font-size:0.86rem; flex:1;}
   .vocab-box{display:flex; gap:2px; flex:0 0 auto;}
-  .vocab-box i{width:5px; height:5px; border-radius:50%; background:#D9DEE4; display:block;}
-  body.dark .vocab-box i{background:#333B47;}
+  .vocab-box i{width:5px; height:5px; border-radius:50%; background:var(--line-strong); display:block;}
   .vocab-box i.on{background:var(--ok);}
 
   .float-back{
@@ -735,37 +747,36 @@
   .hero-demo{margin:14px 0 4px;}
   .demo-tab{
     display:inline-block; font-family:var(--font-lat); font-size:0.68rem; font-weight:800;
-    letter-spacing:0.1em; text-transform:uppercase; color:var(--negiz);
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--negiz-ink);
     background:var(--card); border-radius:10px 10px 0 0; padding:6px 12px 4px;
   }
   .demo-card{background:var(--card); border-radius:0 var(--radius) var(--radius) var(--radius); padding:14px;}
   .demo-title{font-size:0.88rem; font-weight:700; margin-bottom:10px; line-height:1.35;}
   .demo-tr{font-size:0.8rem; color:var(--muted); min-height:1.3em; margin:10px 0 6px;}
   .demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
-  .demo-cell{background:var(--bg); border-radius:10px; padding:7px 10px; min-width:0;}
+  .demo-cell{background:var(--bg); border-radius:var(--r-sm); padding:7px 10px; min-width:0;}
   .demo-form{display:block; font-family:var(--font-kk); font-size:1.08rem; font-weight:700; overflow-wrap:anywhere;}
   .demo-case{display:block; font-size:0.7rem; color:var(--muted); line-height:1.3;}
   .demo-form em, .demo-legend em{font-style:normal; padding:0 2px; border-radius:4px;}
-  .demo-form em.zhuan, .demo-legend em.zhuan{background:var(--zhuan-tint); color:var(--zhuan);}
-  .demo-form em.zhinishke, .demo-legend em.zhinishke{background:var(--zhinishke-tint); color:var(--zhinishke);}
+  .demo-form em.zhuan, .demo-legend em.zhuan{background:var(--zhuan-tint); color:var(--zhuan-ink-fixed);}
+  .demo-form em.zhinishke, .demo-legend em.zhinishke{background:var(--zhinishke-tint); color:var(--zhinishke-ink-fixed);}
   .demo-legend{font-size:0.74rem; color:var(--muted); margin-top:10px; line-height:1.45;}
   .demo-more{
     display:block; width:100%; text-align:left; margin:10px 0 0; padding:0; background:none; border:none;
-    color:var(--negiz); font-family:var(--font-ru); font-size:0.84rem; font-weight:600; cursor:pointer;
+    color:var(--negiz-ink); font-family:var(--font-ru); font-size:0.84rem; font-weight:600; cursor:pointer;
   }
-  body.dark .demo-tab, body.dark .demo-more, body.dark .eyebrow{color:#5AA6CE;}
 
   .install-tip{
-    background:var(--card); border-radius:12px; padding:10px 14px; margin:10px 0 0;
+    background:var(--card); border-radius:var(--r-md); padding:10px 14px; margin:10px 0 0;
     font-size:0.82rem; color:var(--muted); line-height:1.45;
   }
   .install-tip b{color:var(--ink);}
-  .install-btn{color:var(--negiz);}
+  .install-btn{color:var(--negiz-ink);}
 
   /* Плашка для встроенного браузера Telegram/Instagram: светлый фон
      фиксированный, поэтому и текст приколочен к тёмной краске. */
   .inapp-tip{
-    background:#FFF4D6; color:var(--ink-fixed); border-radius:12px; padding:12px 14px;
+    background:#FFF4D6; color:var(--ink-fixed); border-radius:var(--r-md); padding:12px 14px;
     margin:0 0 14px; font-size:0.85rem; line-height:1.45;
   }
   .inapp-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
@@ -789,8 +800,8 @@
      Каждый раздел — панель на точечном фоне: точки видны только в полях
      и зазорах, под текстом фон ровный. */
   @media (min-width:1000px){
-    body{--dot:#D2D9E1; --panel-line:#E1E6EC;}
-    body.dark{--dot:#262D38; --panel-line:#232A34;}
+    body{--dot:#D9D4C8; --panel-line:var(--line);}
+    body.dark{--dot:#262D38; --panel-line:var(--line);}
     body:not(.topic-open){
       background-image:radial-gradient(var(--dot) 1.1px, transparent 1.3px);
       background-size:22px 22px;
@@ -849,20 +860,61 @@
   }
   .kk-keys.show{transform:translateY(0); visibility:visible; transition:transform .15s;}
   .kk-keys button{
-    min-width:36px; height:40px; padding:0 6px; border-radius:9px; border:1.5px solid #DDE2E8;
+    min-width:36px; height:40px; padding:0 6px; border-radius:var(--r-sm); border:1.5px solid var(--line-strong);
     background:var(--bg); color:var(--ink); font-family:var(--font-kk); font-size:1.1rem; font-weight:600;
     cursor:pointer; touch-action:manipulation;
   }
   .kk-keys button:active{background:var(--negiz-tint);}
   .kk-keys .kk-keys-hide{font-family:var(--font-ru); font-size:0.85rem; color:var(--muted); font-weight:500; border-style:dashed;}
-  body.dark .kk-keys button{border-color:#323A46;}
-  body.dark .kk-keys button:active{background:#22303D;}
   body.keys-open .float-back{bottom:70px;}
   body.keys-open main, body.keys-open .topic-screen{padding-bottom:120px;}
   @media (max-width:420px){ .kk-keys{gap:4px; padding-left:6px; padding-right:6px;} .kk-keys button{min-width:31px; padding:0 4px;} }
+
+  /* ---------- K1: иконки Lucide и табличные цифры ----------
+     Иконки: одна толщина линии, цвет — от текста вокруг. */
+  .ic{width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px;}
+  .settings-btn{display:inline-flex; align-items:center; gap:5px;}
+  .settings-btn .ic{width:15px; height:15px;}
+  .tool-icon{display:inline-flex; color:var(--muted);}
+  .tool-icon .ic{width:19px; height:19px;}
+  .tool-row:hover .tool-icon{color:var(--negiz-ink);}
+  .speak-row .tool-icon{color:var(--soilesu-ink);}
+  .ph-icon{display:inline-flex; color:var(--soilesu-ink); margin-right:4px;}
+  .ph-icon .ic{width:18px; height:18px;}
+  .tap-hint .ic{width:16px; height:16px;}
+  /* Цвет блока для текста на экране темы (кнопка «Дальше» и т. п.). */
+  [style*="--tint-color:var(--negiz)"]{--tint-ink:var(--negiz-ink);}
+  [style*="--tint-color:var(--septik)"]{--tint-ink:var(--septik-ink);}
+  [style*="--tint-color:var(--etistik)"]{--tint-ink:var(--etistik-ink);}
+  [style*="--tint-color:var(--keneyu)"]{--tint-ink:var(--keneyu-ink);}
+  [style*="--tint-color:var(--soilesu)"]{--tint-ink:var(--soilesu-ink);}
+  /* Счётчики и проценты не прыгают при смене числа. */
+  .progress-text, .level-meter-pct, .level-legend b, .topic-num, .row-pct, .row-time, .row-vocab-due,
+  .qnum, .quiz-result, .vocab-stat b, .vocab-progress{font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
+<!-- Иконки интерфейса — Lucide (lucide.dev), ISC License, © Lucide Contributors 2022
+     (часть — из Feather, MIT, © 2013–2022 Cole Bemis). Inline-символы: одна
+     линия 1.8, цвет currentColor, одинаково на всех системах. Тот же набор,
+     что в португальском курсе. Только интерфейс — эмодзи в текстах уроков
+     и сценах не трогаем. Вставка: <svg class="ic"><use href="#i-map"/></svg>. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-dialog" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-dict" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+</svg>
 
 <script>
 /* Переезд с stanislavsidorovich.github.io/Kazakh-grammar/. Прогресс в
@@ -903,7 +955,7 @@
 <div class="settings-bar">
   <button type="button" id="installBtn" class="settings-btn install-btn" hidden>⤓ Установить</button>
   <button type="button" id="fontToggle" class="settings-btn">A</button>
-  <button type="button" id="themeToggle" class="settings-btn">🌙 Тёмная</button>
+  <button type="button" id="themeToggle" class="settings-btn"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Тёмная</button>
 </div>
 
 <!-- Уровень CEFR тут намеренно не дублируется: он стоит в заголовке блока,
@@ -992,7 +1044,7 @@
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row speak-row" data-open="speak">
-        <span class="tool-icon">💬</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-dialog"/></svg></span>
         <span class="row-title">Сөйлесу · живые фразы<span class="row-title-ru">фразы, 5 диалогов и 3 текста со звуком, 4 сцены</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
@@ -1008,17 +1060,17 @@
   <div class="topic-group" id="quraldar">
     <div class="topic-list">
       <button type="button" class="tool-row" data-open="tool-suffix">
-        <span class="tool-icon">🎛</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
         <span class="row-title">Подборщик суффиксов<span class="row-title-ru">вводишь слово — показывает нужный вариант и объясняет почему</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="cheat-law">
-        <span class="tool-icon">📋</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
         <span class="row-title">Шпаргалка окончаний<span class="row-title-ru">схема выбора буквы и все окончания на одном экране</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="vocab">
-        <span class="tool-icon">🗂</span>
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-dict"/></svg></span>
         <span class="row-title">Сөздік · Словарь<span class="row-title-ru">все слова курса и тренажёр с повторениями</span></span>
         <span class="row-vocab-due" id="vocabDueBadge"></span>
         <span class="row-arrow" aria-hidden="true">›</span>
@@ -1542,7 +1594,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 1 · Отбасы — семья</div>
       <div class="mini-text">
@@ -1642,7 +1694,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Үндестік заңы II — согласные</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -1695,7 +1747,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 3 · Адамдар — люди и профессии</div>
       <div class="mini-text">
@@ -1781,7 +1833,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Сөйлем құрылымы — порядок слов</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -1828,7 +1880,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 4 · Күнделікті іс — каждый день</div>
       <div class="mini-text">
@@ -1923,7 +1975,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Жіктік жалғау — казахское «быть»</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -1982,7 +2034,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 5 · Кәсіп — профессии и какой ты</div>
       <div class="mini-text">
@@ -2085,7 +2137,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Есімдіктер — сен и сіз</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2141,7 +2193,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 6 · Қонақ — гость и уважение</div>
       <div class="mini-text">
@@ -2247,7 +2299,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Көптік жалғау — множественное число</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2305,7 +2357,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 7 · Базар — рынок и счёт</div>
       <div class="mini-text">
@@ -2422,7 +2474,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Тәуелдік жалғау — принадлежность</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2476,7 +2528,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 8 · Үй ішінде — дома</div>
       <div class="mini-text">
@@ -2584,7 +2636,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Бар / жоқ — «есть» и «нет»</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2631,7 +2683,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 9 · Күнделікті заттар — что бывает и чего не бывает</div>
       <div class="mini-text">
@@ -2738,7 +2790,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Бұл, осы, сол, ол — указательные</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2793,7 +2845,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 10 · Заттар мен түстер — вещи и цвета</div>
       <div class="mini-text">
@@ -2916,7 +2968,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Сұрау есімдіктері — вопросительные слова</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -2969,7 +3021,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 11 · Сапар — поездка</div>
       <div class="mini-text">
@@ -3076,7 +3128,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Сұраулық -ма / -ме — вопрос без слова</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3125,7 +3177,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 12 · Келісім — согласие и сомнение</div>
       <div class="mini-text">
@@ -3216,7 +3268,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Емес, жоқ и -ма — три отрицания</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3269,7 +3321,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 13 · Жоқ деген сөздер — отрицание</div>
       <div class="mini-text">
@@ -3381,7 +3433,7 @@
         <span class="next-label">Блок «Негіз» пройден · дальше падежи</span>
         <span class="next-title">Ілік септік — родительный</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3427,7 +3479,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 14 · Кім не жазады — кто что пишет</div>
       <div class="mini-text">
@@ -3524,7 +3576,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Барыс септік — куда и кому</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3570,7 +3622,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 15 · Бағыт — направление</div>
       <div class="mini-text">
@@ -3667,7 +3719,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Табыс септік — прямое дополнение</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3713,7 +3765,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 16 · Дастарханда — за столом</div>
       <div class="mini-text">
@@ -3809,7 +3861,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Жатыс септік — где и когда</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3854,7 +3906,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 17 · Қайда және қашан — где и когда</div>
       <div class="mini-text">
@@ -3944,7 +3996,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Шығыс септік — откуда и из чего</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -3990,7 +4042,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 18 · Неден жасалады — из чего сделано</div>
       <div class="mini-text">
@@ -4082,7 +4134,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Көмектес септік — с кем и чем</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4127,7 +4179,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 19 · Бүркітші — охота с беркутом</div>
       <div class="mini-text">
@@ -4218,7 +4270,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Все семь падежей вместе</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4270,7 +4322,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 20 · Саяхат — путешествие</div>
       <div class="mini-text">
@@ -4367,7 +4419,7 @@
         <span class="next-label">Келесі · Тема 1.8</span>
         <span class="next-title">Көмекші есімдер — «на столе», «перед домом»</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4458,7 +4510,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 21 · Қайда? — где что лежит</div>
       <div class="mini-text">
@@ -4572,7 +4624,7 @@
         <span class="next-label">Имя закрыто · дальше</span>
         <span class="next-title">Блок 2 · глагол начинается с основы</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4635,7 +4687,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 22 · Тілек — пожелания и напутствия</div>
       <div class="mini-text">
@@ -4740,7 +4792,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Настоящее и будущее одной формой</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4804,7 +4856,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 23 · Алма — яблоко и город</div>
       <div class="mini-text">
@@ -4909,7 +4961,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Действие прямо сейчас</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -4967,7 +5019,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 24 · Бәйтерек — башня в Астане</div>
       <div class="mini-text">
@@ -5075,7 +5127,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Прошедшее время: что было вчера</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -5135,7 +5187,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 25 · Есік қорғаны — раскопки</div>
       <div class="mini-text">
@@ -5239,7 +5291,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Второе прошедшее: давно и понаслышке</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -5297,7 +5349,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 26 · Қорқыт ата — легенда</div>
       <div class="mini-text">
@@ -5405,7 +5457,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Ещё два будущих: предположение и намерение</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -5489,7 +5541,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 27 · Болжам мен ниет</div>
       <div class="mini-text">
@@ -5607,7 +5659,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Отрицание глагола: одна частица на все времена</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -5671,7 +5723,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 28 · Тыйым сөздер</div>
       <div class="mini-text">
@@ -5788,7 +5840,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Составной глагол: два глагола вместо одного</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -5845,7 +5897,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 29 · Наурыз мерекесі</div>
       <div class="mini-text">
@@ -5962,7 +6014,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Нужно, могу, хочу, можно</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -6047,7 +6099,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 30 · Тіл үйрену</div>
       <div class="mini-text">
@@ -6164,7 +6216,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Есімше: причастие вместо слова «который»</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -6231,7 +6283,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 31 · Кітап пен мұра</div>
       <div class="mini-text">
@@ -6347,7 +6399,7 @@
         <span class="next-label">Келесі · дальше</span>
         <span class="next-title">Көсемше: цепочка действий вместо союза «и»</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -6414,7 +6466,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 32 · Киіз үй</div>
       <div class="mini-text">
@@ -6530,7 +6582,7 @@
         <span class="next-label">Блок «Етістік» пройден целиком — дальше «Кеңейту»</span>
         <span class="next-title">3.1 Шартты рай — «если» одним окончанием</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -6607,7 +6659,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 33 · Арал теңізі</div>
       <div class="mini-text">
@@ -6722,7 +6774,7 @@
         <span class="next-label">Следующая тема</span>
         <span class="next-title">3.2 Қалау рай — пойду-ка, давай, хоть бы</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -6806,7 +6858,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 34 · Домбыра</div>
       <div class="mini-text">
@@ -6921,7 +6973,7 @@
         <span class="next-label">Келесі · Тема 3.3</span>
         <span class="next-title">Шылаулар — послелоги и их падежи</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -7041,7 +7093,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 35 · Шылаулар — служебные слова</div>
       <div class="mini-text">
@@ -7158,7 +7210,7 @@
         <span class="next-label">Келесі · Тема 3.4</span>
         <span class="next-title">Сын есім — прилагательное и степени сравнения</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -7266,7 +7318,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 36 · Қандай? — какой</div>
       <div class="mini-text">
@@ -7381,7 +7433,7 @@
         <span class="next-label">Келесі · Тема 3.5</span>
         <span class="next-title">Үстеу — наречия и их место в предложении</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -7467,7 +7519,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 37 · Қалай? Қашан? — как и когда</div>
       <div class="mini-text">
@@ -7589,7 +7641,7 @@
         <span class="next-label">Келесі · Тема 3.6</span>
         <span class="next-title">Сан есім — числительные и пять их разрядов</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -7676,7 +7728,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 38 · Сандар — числа и счёт</div>
       <div class="mini-text">
@@ -7791,7 +7843,7 @@
         <span class="next-label">Келесі · Тема 3.7</span>
         <span class="next-title">Уақыт пен күнтізбе — часы, даты и деньги</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -7892,7 +7944,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 39 · Апта күндері мен айлар</div>
       <div class="mini-text">
@@ -8028,7 +8080,7 @@
         <span class="next-label">Келесі · Тема 3.8</span>
         <span class="next-title">Сөзжасам — как из слова делается новое слово</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -8136,7 +8188,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <p class="tap-hint">Нажми на любое казахское слово, чтобы увидеть перевод.</p>
+    <p class="tap-hint"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>Нажми на любое казахское слово, чтобы увидеть перевод.</p>
     <div class="reading-block">
       <div class="text-label">Слова 40 · Жасалған сөздер — сделанные слова</div>
       <div class="mini-text">
@@ -8247,7 +8299,7 @@
         <span class="next-label">Блок «Кеңейту» в работе — следующая тема будет про залоги</span>
         <span class="next-title">А пока закрепи слова в словаре</span>
       </span>
-      <span class="next-arrow">→</span>
+      <span class="next-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </div>
@@ -8403,7 +8455,7 @@
 
   <div class="pane pane-rule active">
     <div class="ph-group ph-shield">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">🛡</span> Қалқан · щит<span class="ph-head-ru">что сказать, когда не понял. Выучить первыми</span></div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span> Қалқан · щит<span class="ph-head-ru">что сказать, когда не понял. Выучить первыми</span></div>
       <div class="trap"><b>Главная ловушка Казахстана.</b> Услышав акцент, собеседник из вежливости сам переходит на русский — и разговор на казахском кончается, не начавшись. На это есть одна фраза, и она важнее всех остальных: <span class="kk">Қазақша сөйлесейікші</span> — «давайте по-казахски». Её почти всегда встречают с радостью.</div>
       <div class="phrase ph-key">
         <div class="ph-kk">Қазақша сөйлесейікші.</div>
@@ -8456,7 +8508,7 @@
     </div>
 
     <div class="ph-group">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">👋</span> Танысу · знакомство</div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></span> Танысу · знакомство</div>
       <div class="phrase">
         <div class="ph-kk">Сәлеметсіз бе!</div>
         <div class="ph-ru">Здравствуйте!</div>
@@ -8492,7 +8544,7 @@
     </div>
 
     <div class="ph-group">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">🙏</span> Сыпайы сөздер · вежливость</div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span> Сыпайы сөздер · вежливость</div>
       <div class="phrase">
         <div class="ph-kk">Рахмет! Көп рахмет!</div>
         <div class="ph-ru">Спасибо! Большое спасибо!</div>
@@ -8516,7 +8568,7 @@
     </div>
 
     <div class="ph-group">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">🛒</span> Базар мен дүкен · рынок и магазин</div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span> Базар мен дүкен · рынок и магазин</div>
       <div class="phrase">
         <div class="ph-kk">Бұл қанша тұрады?</div>
         <div class="ph-ru">Сколько это стоит?</div>
@@ -8550,7 +8602,7 @@
     </div>
 
     <div class="ph-group">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">🚕</span> Жолда · в дороге и в такси</div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span> Жолда · в дороге и в такси</div>
       <div class="phrase">
         <div class="ph-kk">Орталыққа апарыңызшы.</div>
         <div class="ph-ru">Отвезите, пожалуйста, в центр.</div>
@@ -8577,7 +8629,7 @@
     </div>
 
     <div class="ph-group">
-      <div class="ph-head"><span class="ph-icon" aria-hidden="true">🍵</span> Қонақта · в гостях</div>
+      <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span> Қонақта · в гостях</div>
       <div class="phrase">
         <div class="ph-kk">Ас болсын!</div>
         <div class="ph-ru">Приятного аппетита!</div>
@@ -8637,7 +8689,7 @@
   </div>
 
   <div class="pane pane-texts">
-    <div class="ph-head"><span class="ph-icon" aria-hidden="true">🎧</span> Тыңда · послушай<span class="ph-head-ru">цельные разговоры: нажми на слово — перевод, кнопка у строки читает её вслух</span></div>
+    <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg></span> Тыңда · послушай<span class="ph-head-ru">цельные разговоры: нажми на слово — перевод, кнопка у строки читает её вслух</span></div>
 
     <div class="reading-block">
       <div class="text-label">Диалог · Жұмыста — знакомство на работе</div>
@@ -8742,7 +8794,7 @@
       </div>
     </div>
 
-    <div class="ph-head"><span class="ph-icon" aria-hidden="true">💬</span> Жауап бер · ответь сам<span class="ph-head-ru">сцены, где ты выбираешь реплику</span></div>
+    <div class="ph-head"><span class="ph-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-dialog"/></svg></span> Жауап бер · ответь сам<span class="ph-head-ru">сцены, где ты выбираешь реплику</span></div>
     <p class="scene-intro">Собеседник говорит первым, ты выбираешь ответ. Разговор идёт дальше только с верного хода, а на неверном видно, почему он не подходит. Все фразы — со вкладки «Тіркестер».</p>
     <label class="scene-hints"><input type="checkbox" id="sceneHints"> Показывать перевод</label>
     <label class="scene-hints"><input type="checkbox" id="sceneVoice" checked> Озвучивать собеседника</label>
@@ -9066,7 +9118,7 @@
       // проценты давали в сумме ровно 100%, и три зазора gap:3px вылезали
       // за контейнер на 9px. С basis 0 флексбокс делит уже оставшееся место.
       segHtml += '<div class="level-seg" style="flex:'+b.planned+' 1 0"><span style="width:'+fillPct.toFixed(1)+'%;background:var('+b.color+')"></span></div>';
-      legHtml += '<span><b style="color:var('+b.color+')">'+b.label+'</b> '+done+'/'+b.planned+'</span>';
+      legHtml += '<span><b style="color:var('+b.color+'-ink)">'+b.label+'</b> '+done+'/'+b.planned+'</span>';
     });
 
     track.innerHTML = segHtml;
@@ -10883,9 +10935,26 @@
 
   if(floatBack) floatBack.addEventListener("click", goHome);
 
+  /* Переключатель показывает, КУДА переключит: в тёмной — «Светлая». */
+  function setThemeLabel(){
+    var dark = document.body.classList.contains("dark");
+    document.getElementById("themeToggle").innerHTML =
+      '<svg class="ic" aria-hidden="true"><use href="#i-' + (dark ? 'sun' : 'moon') + '"/></svg> ' + (dark ? "Светлая" : "Тёмная");
+  }
+  /* Пока человек сам не выбрал тему, она следует за системой и меняется
+     вместе с ней (вечером телефон сам уходит в тёмную). */
+  try{
+    var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSys = function(e){
+      if(localStorage.getItem(THEME_KEY) !== null) return;
+      document.body.classList.toggle("dark", e.matches); setThemeLabel();
+    };
+    if(sysDark.addEventListener) sysDark.addEventListener("change", onSys); else if(sysDark.addListener) sysDark.addListener(onSys);
+  }catch(e){}
+
   document.getElementById("themeToggle").addEventListener("click", function(){
     var dark = document.body.classList.toggle("dark");
-    this.textContent = dark ? "☀️ Светлая" : "🌙 Тёмная";
+    setThemeLabel();
     try{ localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); }catch(e){}
   });
 
@@ -10963,8 +11032,7 @@
   /* ================= СТАРТ ================= */
 
   (function init(){
-    document.getElementById("themeToggle").textContent =
-      document.body.classList.contains("dark") ? "☀️ Светлая" : "🌙 Тёмная";
+    setThemeLabel();
     var root = document.documentElement;
     document.getElementById("fontToggle").textContent =
       root.classList.contains("font-plus-plus") ? "A++" : (root.classList.contains("font-plus") ? "A+" : "A");
@@ -11002,7 +11070,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.className = "pane-next-btn";
-    b.innerHTML = label + ' <span class="next-arrow">→</span>';
+    b.innerHTML = label + ' <span class="next-arrow" aria-hidden="true">→</span>';
     b.addEventListener("click", function(){ goPane(screen, toPane); });
     from.appendChild(b);
   }
