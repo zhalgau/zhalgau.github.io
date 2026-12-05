@@ -265,6 +265,34 @@ function checkCheats() {
   if (!problems) ok(`${topics} тем с заданиями, у каждой шпаргалка · ${lines} строк ядра`);
 }
 
+/* ============ 6. диалоги для «Участвовать» (K4) ============ */
+
+// В «Участвовать» над полем стоит смысл реплики по-русски — он берётся из
+// .ru-translation, разрезанного по <br> (пустые строки между сценками
+// выпадают). Если строк перевода больше или меньше, чем реплик, задание
+// теряет подсказку смысла, а «Не помню» без лишних слов из наборов темы
+// превращает сборку в раскладывание реплики по порядку.
+function checkDialogues() {
+  head('6. Диалоги для «Участвовать»');
+  let problems = 0, dialogs = 0, lines = 0;
+  const re = /<div class="screen topic-screen" id="screen-([^"]+)" data-topic[^>]*>([\s\S]*?)(?=<div class="screen |<script)/g;
+  for (const m of html.matchAll(re)) {
+    const body = m[2];
+    const words = [...body.matchAll(/<span class="w[^"]*">([^<]+)<\/span>/g)].length;
+    for (const d of body.matchAll(/<div class="mini-text">\s*<div class="dialogue">([\s\S]*?)<\/div>([\s\S]*?)<\/div>\s*<\/div>/g)) {
+      const speakers = new Set([...d[1].matchAll(/<span class="speaker">([^<]+?):?<\/span>/g)].map(x => x[1]));
+      const n = (d[1].match(/class="dline"/g) || []).length;
+      if (speakers.size < 2 || n < 2) continue;
+      dialogs++; lines += n;
+      const tr = (d[2].match(/<p class="ru-translation">([\s\S]*?)<\/p>/) || [])[1];
+      const k = tr ? tr.split(/<br\s*\/?>/).filter(x => x.replace(/<[^>]+>/g, '').trim()).length : 0;
+      if (k !== n) { bad(`тема ${m[1]}: реплик ${n}, строк перевода ${k}`); problems++; }
+      if (words < 4) { bad(`тема ${m[1]}: в наборах слов меньше 4 слов — не из чего взять лишние в банк`); problems++; }
+    }
+  }
+  if (!problems) ok(`${dialogs} диалогов в темах, ${lines} реплик — у каждой строка перевода`);
+}
+
 /* ============ ============ */
 
 console.log('Проверка index.html');
@@ -273,6 +301,7 @@ checkStructure();
 checkVocabCoverage();
 checkQuizData();
 checkCheats();
+checkDialogues();
 
 console.log('');
 if (failed) {

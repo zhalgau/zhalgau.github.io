@@ -1167,6 +1167,56 @@
   .words-col .cheat.cheat-incol table{font-size:0.8rem; display:block; overflow-x:auto; scrollbar-width:thin;}
   .words-col .cheat.cheat-incol th{font-size:0.6rem; letter-spacing:0; padding-right:4px; hyphens:auto; -webkit-hyphens:auto;}
   .words-col .cheat.cheat-incol td{padding:5px 5px 5px 0;}
+  /* ---------- K4 · ступени темы и «Участвовать» ----------
+     Ступени (по образцу Z2 португальского курса): Узнаю — задания решены;
+     Собираю — плюс диалог сыгран в «Участвовать» без «Показать ответ» (банк
+     слов можно); Пишу — все свои реплики написаны самому. «Пройдено» = ступень
+     «Собираю». Диалог в «Участвовать» идёт пузырями сцен Сөйлесу (.chat,
+     .bubble), сборка — тем же .qbuild. Цвета — только токены K1. */
+  .row-stage{display:inline-flex; gap:3px; align-items:center; flex:none;}
+  .row-stage i{width:7px; height:7px; border-radius:50%; border:1.5px solid var(--muted); box-sizing:border-box; opacity:0.55;}
+  .row-stage i.on{background:var(--ok); border-color:var(--ok); opacity:1;}
+  .srow .row-stage{gap:2px;}
+  .srow .row-stage i{width:6px; height:6px;}
+  .stage-card{background:var(--card); border-radius:var(--r-md); padding:11px 13px; margin:0 0 14px;}
+  .stage-steps{display:flex; flex-wrap:wrap; gap:6px;}
+  .stage-step{font-family:var(--font-ru); font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:20px;
+    border:1.5px solid var(--line-strong); color:var(--muted);}
+  .stage-step.on{border-color:var(--ok); background:var(--ok-tint); color:var(--ink);}
+  .stage-hint{font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); margin:7px 0 0; line-height:1.45;}
+  .stage-card .btn{margin-top:9px; min-height:36px; padding:7px 14px;}
+  .stage-card.just-up{box-shadow:0 0 0 2px var(--ok);}
+
+  .part-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line);}
+  .part-bar .btn{min-height:38px; padding:8px 16px;}
+  .part-cap{flex:1 1 200px; margin:0; font-family:var(--font-ru); font-size:0.8rem; color:var(--muted); line-height:1.4;}
+  .part-bar.nudge .btn{box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--ok);}
+  .mini-text.part-on > .dialogue, .mini-text.part-on > .audio-bar, .mini-text.part-on > .btn-translate,
+  .mini-text.part-on > .ru-translation, .mini-text.part-on > .why-note, .mini-text.part-on > .part-bar{display:none !important;}
+  .part-stage[hidden]{display:none;}
+  .part-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 10px;
+    font-family:var(--font-ru); font-size:0.74rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted);}
+  .part-head .btn{min-height:32px; padding:4px 12px; font-size:0.8rem; letter-spacing:0; text-transform:none;}
+  .part-stage .chat{margin:0 0 10px;}
+  .part-stage .chat:empty{display:none;}
+  .part-stage .b-ru{display:block;}
+  .part-stage .stage-note{margin:4px 0 0;}
+  .bubble .b-tag{display:inline-block; margin-left:6px; font-family:var(--font-ru); font-size:0.68rem; font-weight:700; color:var(--muted);}
+  .bubble .hint-tag{margin-left:6px;}
+  .bubble .b-note{display:block; font-family:var(--font-ru); font-size:0.8rem; color:var(--ink); margin-top:3px;}
+  .part-card{border:1.5px dashed var(--line-strong); border-radius:var(--r-md); padding:11px 12px; margin:0 0 4px;}
+  .part-cue{font-family:var(--font-ru); font-size:0.9rem; margin:0 0 9px; line-height:1.45;}
+  .part-input{display:block; width:100%; box-sizing:border-box; font-family:var(--font-kk); font-size:1rem; padding:9px 11px;
+    border:1.5px solid var(--line-strong); border-radius:var(--r-sm); background:var(--card); color:var(--ink);}
+  .part-input:focus{outline:2px solid var(--tint-color,var(--negiz)); outline-offset:1px;}
+  .part-input.bad{border-color:var(--bad); background:var(--bad-tint);}
+  .part-msg{font-family:var(--font-ru); font-size:0.84rem; margin:7px 0 0; color:var(--ink); line-height:1.45;}
+  .part-msg:empty{display:none;}
+  .part-card .qbuild{margin:0;}
+  .part-acts{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+  .part-acts .btn{min-height:38px; padding:8px 16px;}
+  .part-sum{margin:0 0 8px; padding-left:18px; font-family:var(--font-ru); font-size:0.88rem; line-height:1.55;}
+  .part-rise{font-family:var(--font-ru); font-size:0.9rem; font-weight:700; margin:0 0 4px;}
 </style>
 </head>
 <body>
@@ -9350,6 +9400,85 @@
   }
   function isDone(v){ return !!(v === true || (v && typeof v === "object" && v.done)); }
 
+
+  /* ---------- Ступени темы (K4, по образцу Z2 португальского курса) ----------
+     1 Узнаю   — задания решены (прежний done, kkProgressV1 не меняется);
+     2 Собираю — плюс все диалоги темы сыграны в «Участвовать» без «Показать
+                 ответ»; банк слов допускается;
+     3 Пишу    — плюс все свои реплики написаны самому, без «Не помню».
+     «Пройдено» (галочка, бейдж, метр, счётчики) теперь значит ступень 2.
+     Прохождение диалога из старого прогресса не вывести, поэтому свой ключ
+     kkPartV1 = {тема: {номер диалога на экране: {lvl, runs, …}}}; lvl —
+     лучший проход за всё время. У кого темы пройдены раньше — «Узнаю». */
+  var PART_KEY = "kkPartV1";
+  var STAGE_NAMES = ["не начата", "Узнаю", "Собираю", "Пишу"];
+  function loadPart(){
+    try{ return JSON.parse(localStorage.getItem(PART_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function partRecLvl(r){ return r && r.lvl ? r.lvl : 0; }
+  // Сыграть можно диалог, где говорят двое и больше.
+  function dlgSpeakers(d){
+    var out = [];
+    d.querySelectorAll(".dline .speaker").forEach(function(s){
+      var n = s.textContent.replace(/:\s*$/, "").trim();
+      if(n && out.indexOf(n) === -1) out.push(n);
+    });
+    return out;
+  }
+  function dlgPartable(d){ return dlgSpeakers(d).length >= 2 && d.querySelectorAll(".dline").length >= 2; }
+  var partIdxCache = {};
+  function topicPartIdx(t){
+    if(!partIdxCache[t]){
+      var idx = [];
+      document.querySelectorAll("#screen-" + t + " .dialogue").forEach(function(d, i){ if(dlgPartable(d)) idx.push(i); });
+      partIdxCache[t] = idx;
+    }
+    return partIdxCache[t];
+  }
+  function topicStage(t, p, pp){
+    p = p || loadProgress();
+    if(!isDone(p[t])) return 0;
+    var idx = topicPartIdx(t);
+    if(!idx.length) return 2;
+    pp = pp || loadPart();
+    var rec = pp[t] || {}, m = 3;
+    idx.forEach(function(i){ m = Math.min(m, partRecLvl(rec[i])); });
+    return m >= 3 ? 3 : (m >= 2 ? 2 : 1);
+  }
+  function isPassed(t, p, pp){ return topicStage(t, p, pp) >= 2; }
+  function stageDots(n){
+    var name = "Ступень: " + STAGE_NAMES[n];
+    return '<span class="row-stage" role="img" aria-label="' + name + '" title="' + name + '">' +
+      [1, 2, 3].map(function(k){ return '<i' + (n >= k ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
+  }
+  function stageHint(n){
+    if(n === 0) return "Первая ступень — «Узнаю»: реши задания на вкладке «Тапсырма» без ошибок.";
+    if(n === 1) return "Следующая ступень — «Собираю»: сыграй диалог на вкладке «Мәтін», кнопка «Участвовать». Банк слов можно.";
+    if(n === 2) return "Тема пройдена. Следующая ступень — «Пишу»: все свои реплики напиши сам, без «Не помню».";
+    return "Все три ступени пройдены.";
+  }
+  // Карточка ступени под подзаголовком темы: где ученик и какой шаг дальше.
+  var stageRose = null;
+  function renderTopicStages(p, pp){
+    document.querySelectorAll(".topic-screen[data-topic]").forEach(function(s){
+      var id = s.dataset.topic, st = topicStage(id, p, pp);
+      var card = s.querySelector(":scope > .stage-card");
+      if(!card){
+        var sub = s.querySelector(":scope > .topic-subtitle");
+        if(!sub) return;
+        card = document.createElement("div");
+        card.className = "stage-card";
+        sub.insertAdjacentElement("afterend", card);
+      }
+      var html = '<div class="stage-steps">';
+      for(var k = 1; k <= 3; k++) html += '<span class="stage-step' + (st >= k ? ' on' : '') + '">' + (st >= k ? '✓ ' : '') + STAGE_NAMES[k] + '</span>';
+      html += '</div><p class="stage-hint">' + stageHint(st) + '</p>';
+      if((st === 1 || st === 2) && topicPartIdx(id).length) html += '<button type="button" class="btn btn-check" data-dlg="' + id + '">К диалогу →</button>';
+      card.innerHTML = html;
+      card.classList.toggle("just-up", stageRose === id);
+    });
+  }
+
   function topicTitleMap(){
     var map = {};
     document.querySelectorAll("#home [data-open]").forEach(function(el){
@@ -9364,8 +9493,8 @@
   }
 
   function renderProgress(){
-    var p = loadProgress();
-    var done = TOPICS.filter(function(t){ return isDone(p[t]); }).length;
+    var p = loadProgress(), pp = loadPart();
+    var done = TOPICS.filter(function(t){ return isPassed(t, p, pp); }).length;
     var plannedTotal = Object.keys(BLOCKS).reduce(function(s,k){ return s + BLOCKS[k].planned; }, 0);
 
     var fill = document.getElementById("progressFill");
@@ -9374,9 +9503,13 @@
     if(text) text.textContent = done + " / " + plannedTotal + " тем пройдено · " + TOPICS.length + " открыто";
 
     document.querySelectorAll("[data-check]").forEach(function(el){
-      var v = p[el.dataset.check];
-      el.classList.toggle("on", isDone(v));
+      var v = p[el.dataset.check], stg = topicStage(el.dataset.check, p, pp);
+      el.classList.toggle("on", stg >= 2);
       var row = el.parentElement;
+      // Ступень темы — три точки перед галочкой (K4).
+      var dots = row.querySelector(".row-stage");
+      if(dots) dots.remove();
+      el.insertAdjacentHTML("beforebegin", stageDots(stg));
       var badge = row.querySelector(".row-pct");
       var showPct = v && typeof v === "object" && !v.done && typeof v.pct === "number";
       if(showPct){
@@ -9390,9 +9523,10 @@
     });
 
     document.querySelectorAll("[data-badge]").forEach(function(el){
-      el.classList.toggle("on", isDone(p[el.dataset.badge]));
+      el.classList.toggle("on", isPassed(el.dataset.badge, p, pp));
     });
 
+    renderTopicStages(p, pp);
     renderMeter(p);
     renderReviewBlock(p);
     renderContinueBlock();
@@ -9409,7 +9543,7 @@
 
     Object.keys(BLOCKS).forEach(function(k){
       var b = BLOCKS[k];
-      var done = b.topics.filter(function(t){ return isDone(p[t]); }).length;
+      var done = b.topics.filter(function(t){ return isPassed(t, p); }).length;
       doneAll += done;
       var fillPct  = b.planned ? (done/b.planned*100) : 0;
       // flex-grow пропорционально числу тем, а не фиксированный процент:
@@ -10859,7 +10993,7 @@
   var keysBar = null, keysTarget = null;
 
   function wantsKeys(el){
-    return !!(el && el.tagName === "INPUT" && (el.classList.contains("blank") || el.classList.contains("suf-input")));
+    return !!(el && el.tagName === "INPUT" && (el.classList.contains("blank") || el.classList.contains("suf-input") || el.classList.contains("part-input")));
   }
 
   function initKkKeys(){
@@ -11091,6 +11225,7 @@
       el.querySelectorAll(".storytext, .dialogue, .wordset .w").forEach(wrapTapWords);
       el.querySelectorAll(".qbuild").forEach(initBuild);
       initAudio(el);
+      el.querySelectorAll(".dialogue").forEach(initPart);
       el.dataset.prepared = "1";
     }
   }
@@ -11313,7 +11448,9 @@
       localStorage.removeItem(VOCAB_KEY);
       localStorage.removeItem(KEYS_HIDDEN_KEY);
       localStorage.removeItem(SCENES_KEY);
+      localStorage.removeItem(PART_KEY);
     }catch(e){}
+    stageRose = null;
     renderSceneList();
     document.querySelectorAll("input.blank, select.mc").forEach(function(i){
       i.value = ""; i.classList.remove("ok","bad");
@@ -11414,14 +11551,14 @@
     var side = document.getElementById("side");
     if(!side || !isLaptop()) return;
     var keep = side.scrollTop;
-    var p = loadProgress(), act = activeTopicId();
+    var p = loadProgress(), pp = loadPart(), act = activeTopicId();
     var curBlock = act ? blockOfTopic(act) : (todayTopic(p) ? blockOfTopic(todayTopic(p)) : null);
     if(curBlock && curBlock !== sideLastBlock) sideOpen[curBlock] = true;
     sideLastBlock = curBlock;
     var planned = 0, doneAll = 0;
     BLOCK_KEYS.forEach(function(k){
       planned += BLOCKS[k].planned;
-      doneAll += BLOCKS[k].topics.filter(function(t){ return isDone(p[t]); }).length;
+      doneAll += BLOCKS[k].topics.filter(function(t){ return isPassed(t, p, pp); }).length;
     });
 
     var h = '<div class="side-head"><button type="button" class="side-brand" data-sideact="home" title="На главный экран"><b>Жалғау</b><span>как устроен казахский</span></button>' +
@@ -11436,7 +11573,7 @@
       var b = BLOCKS[k], grp = document.getElementById(k);
       if(!grp) return;
       var sub = grp.querySelector(".era-header h2");
-      var passed = b.topics.filter(function(t){ return isDone(p[t]); }).length;
+      var passed = b.topics.filter(function(t){ return isPassed(t, p, pp); }).length;
       var open = sideOpen[k] === true && !sideMin;
       h += '<div class="sblk' + (open ? ' open' : '') + (k === curBlock ? ' cur-blk' : '') + '" style="--blk:var(' + b.color + ')">' +
         '<button type="button" class="sblk-head" data-sideblk="' + k + '" aria-expanded="' + open + '" title="Блок ' + bi + ' · ' + b.label + '"><span class="sblk-chip" style="background:var(' + b.color + ')">' + bi + '</span>' +
@@ -11448,9 +11585,10 @@
           h += '<button type="button" class="srow" disabled title="скоро"><span class="snum">' + escapeHtml(r.num) + '</span><span class="sttl">' + escapeHtml(r.title) + '</span></button>';
           return;
         }
-        var cur = r.id === act, v = p[r.id], mark = "";
-        if(isDone(v)) mark = '<span class="sok" aria-label="пройдено">✓</span>';
-        else if(v && typeof v === "object" && typeof v.pct === "number") mark = '<span class="spct">' + v.pct + '%</span>';
+        var cur = r.id === act, v = p[r.id], stg = topicStage(r.id, p, pp), mark = "";
+        if(stg >= 2) mark = '<span class="sok" aria-label="пройдено">✓</span>';
+        else if(!isDone(v) && v && typeof v === "object" && typeof v.pct === "number") mark = '<span class="spct">' + v.pct + '%</span>';
+        mark = stageDots(stg) + mark;
         h += '<button type="button" class="srow' + (cur ? ' cur' : '') + '" data-open="' + r.id + '" title="' + escapeHtml(r.ru) + '"' + (cur ? ' aria-current="page"' : '') + '>' +
           '<span class="snum">' + escapeHtml(r.num) + '</span><span class="sttl">' + escapeHtml(r.title) + '</span>' + mark + '</button>';
       });
@@ -11502,10 +11640,11 @@
     var last = null;
     try{ last = localStorage.getItem(LAST_TOPIC_KEY); }catch(e){}
     if(TOPICS.indexOf(last) === -1) last = null;
-    if(last && !isDone(p[last])) return last;
+    var pp = loadPart();
+    if(last && !isPassed(last, p, pp)) return last;
     var from = last ? TOPICS.indexOf(last) + 1 : 0;
-    for(var i = from; i < TOPICS.length; i++) if(!isDone(p[TOPICS[i]])) return TOPICS[i];
-    for(var j = 0; j < TOPICS.length; j++) if(!isDone(p[TOPICS[j]])) return TOPICS[j];
+    for(var i = from; i < TOPICS.length; i++) if(!isPassed(TOPICS[i], p, pp)) return TOPICS[i];
+    for(var j = 0; j < TOPICS.length; j++) if(!isPassed(TOPICS[j], p, pp)) return TOPICS[j];
     return last;
   }
   function renderToday(){
@@ -11519,9 +11658,12 @@
     home.classList.toggle("home-today", !!t);
     if(!t){ wrap.innerHTML = ""; return; }
     var row = topicRow(t), r = row ? homeRowInfo(row) : { num:"", title:t, ru:"" };
-    var v = p[t], step;
-    if(isDone(v)){
-      step = '<b>Тема пройдена</b>Все задания решены. Можно перечитать тексты или идти дальше.';
+    var v = p[t], step, stg = topicStage(t, p), dlgBtn = "";
+    if(stg >= 2){
+      step = '<b>Тема пройдена · ступень «' + STAGE_NAMES[stg] + '»</b>' + (stg < 3 ? 'Следующая ступень — «Пишу»: сыграй диалог ещё раз и напиши все свои реплики сам.' : 'Все три ступени пройдены. Можно перечитать тексты или идти дальше.');
+    } else if(stg === 1){
+      step = '<b>Задания решены · ступень «Узнаю»</b>Чтобы тема засчиталась, сыграй диалог на вкладке «Мәтін» — кнопка «Участвовать». Банк слов можно.';
+      dlgBtn = '<button type="button" class="btn btn-line" data-dlg="' + t + '">К диалогу →</button>';
     } else if(v && typeof v === "object" && typeof v.pct === "number"){
       step = '<b>Задания решены на ' + v.pct + '%</b>Вернись на вкладку «Тапсырма» и исправь ошибки — тема засчитается, когда всё верно.';
     } else {
@@ -11559,10 +11701,10 @@
     var k = blockOfTopic(t), fin = "";
     if(k){
       var b = BLOCKS[k], bi = BLOCK_KEYS.indexOf(k);
-      var left = b.topics.filter(function(x){ return !isDone(p[x]); });
+      var left = b.topics.filter(function(x){ return !isPassed(x, p); });
       var steps = b.topics.map(function(x){
         var xr = topicRow(x);
-        return '<span class="fstep' + (isDone(p[x]) ? ' on' : '') + '">' + escapeHtml(xr ? homeRowInfo(xr).num : x) + '</span>';
+        return '<span class="fstep' + (isPassed(x, p) ? ' on' : '') + '">' + escapeHtml(xr ? homeRowInfo(xr).num : x) + '</span>';
       }).join("");
       var soon = b.planned - b.topics.length;
       fin = '<div class="finish"><span class="fi">' + svgIcon("flag") + '</span><div><b>Ближайший финиш — блок ' + bi + ' · ' + b.label + '</b><span class="ft">' +
@@ -11577,7 +11719,7 @@
       '<p class="today-sub">Занятие на 30–40 минут: повторение слов → одна тема → сцена в Сөйлесу.</p>' +
       '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2>' + (r.num ? '<span class="n">' + escapeHtml(r.num) + '</span>' : '') +
       escapeHtml(r.title) + '</h2>' + (r.ru ? '<p class="ru">' + escapeHtml(r.ru) + '</p>' : '') +
-      '<div class="step">' + step + '</div><div class="go"><button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>' +
+      '<div class="step">' + step + '</div><div class="go"><button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>' + dlgBtn +
       (mins ? '<span class="mins">' + mins + '</span>' : '') + '</div></div>' + rep + '</div>' + fin;
   }
 
@@ -12230,6 +12372,348 @@
     window.addEventListener("resize", function(){ if(cheatScreen){ placeCheat(); cheatSize(); } });
   }
 
+  /* ================= УЧАСТВОВАТЬ В ДИАЛОГЕ (K4) =================
+     По образцу Z1 португальского курса. Диалог темы превращается в
+     разговор: ученик выбирает роль, реплики собеседника звучат и
+     показываются пузырями сцен Сөйлесу (bubbleHtml), свои реплики скрыты.
+     Ход — сначала «напиши сам» (над полем смысл реплики по-русски), при
+     «Не помню» — банк слов реплики + 2 лишних из наборов слов темы, сборка
+     тем же движком .qbuild (initBuild / buildOk / revealBuild) с подсказкой
+     места из K3 (buildDiff); «Показать ответ» — после второй неверной сборки.
+     Нового казахского текста нет: ответ сверяется с самой репликой, перевод
+     берётся из .ru-translation (по <br>). Реплика из банка помечена «с
+     подсказкой», как ответы с опорой в K3. Итог — в kkPartV1 (см. ступени). */
+  var PART = new WeakMap();
+
+  function savePart(p){ try{ localStorage.setItem(PART_KEY, JSON.stringify(p)); }catch(e){} }
+
+  // Мягкая сверка: регистр, пунктуация, дефис и лишние пробелы не важны.
+  function partNorm(s){
+    return (s || "").normalize("NFC").toLowerCase().replace(/[-–—]/g, " ")
+      .replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+  }
+  // Та же строка, где казахские буквы заменены русскими двойниками (и
+  // латинская i — тоже і). Разница между partNorm и partFlat — «буквы»:
+  // слова верные, но набраны без казахской раскладки.
+  var KK_FLAT = { "ә":"а", "ғ":"г", "қ":"к", "ң":"н", "ө":"о", "ұ":"у", "ү":"у", "һ":"х", "і":"и", "i":"и", "ё":"е" };
+  function partFlat(s){
+    return partNorm(s).replace(/[әғқңөұүһіiё]/g, function(c){ return KK_FLAT[c]; });
+  }
+  function partWords(text){
+    return (text || "").normalize("NFC").split(/\s+/).map(function(w){
+      return w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    }).filter(Boolean);
+  }
+  function partShuffle(a){
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  // Два лишних слова — из наборов слов этой темы, которых нет в реплике
+  // (с точностью до казахских букв: «кала» не годится в лишние к «қала»).
+  function partExtras(screen, lineWords){
+    var have = {}, seen = {}, pool = [];
+    lineWords.forEach(function(w){ have[partFlat(w)] = 1; });
+    screen.querySelectorAll(".pane .wordset .w").forEach(function(w){
+      partWords(w.textContent).forEach(function(t){
+        var k = partFlat(t);
+        if(t.length < 3 || have[k] || seen[k]) return;
+        seen[k] = 1; pool.push(t);
+      });
+    });
+    return partShuffle(pool).slice(0, 2);
+  }
+  // Перевод реплик — из .ru-translation: режется по <br>, пустые строки
+  // (разрыв между сценками) выпадают, «<b>Имя:</b>» в начале отбрасывается.
+  function partTranslations(mini){
+    var el = mini.querySelector(":scope > .ru-translation");
+    if(!el) return [];
+    var tmp = document.createElement("div");
+    return el.innerHTML.split(/<br\s*\/?>/i).map(function(s){
+      tmp.innerHTML = s.replace(/^\s*<b>[^<]*<\/b>\s*/, "");
+      return tmp.textContent.replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+  }
+  function partLineText(p){
+    var c = p.cloneNode(true);
+    c.querySelectorAll(".speaker, .say").forEach(function(x){ x.remove(); });
+    return normAudio(c.textContent);
+  }
+
+  function initPart(dlg){
+    if(PART.has(dlg)) return;
+    var mini = dlg.closest(".mini-text"), screen = dlg.closest(".topic-screen[data-topic]");
+    if(!mini || !screen || !dlgPartable(dlg)) return;
+    var items = [], lines = [];
+    Array.prototype.forEach.call(dlg.children, function(p){
+      if(p.classList.contains("stage-note")){ items.push({ note: p.textContent.trim() }); return; }
+      if(!p.classList.contains("dline")) return;
+      var sp = p.querySelector(".speaker");
+      var ln = { who: sp ? sp.textContent.replace(/:\s*$/, "").trim() : "", text: partLineText(p), n: lines.length };
+      lines.push(ln); items.push(ln);
+    });
+    var tr = partTranslations(mini);
+    if(tr.length !== lines.length) tr = [];
+    lines.forEach(function(ln, i){ ln.tr = tr[i] || ""; });
+
+    var bar = document.createElement("div");
+    bar.className = "part-bar";
+    bar.innerHTML = '<button type="button" class="btn btn-check" data-part="start">Участвовать</button>' +
+      '<p class="part-cap">Когда диалог читается без перевода — сыграй одну из ролей сам: реплики собеседника скрыты.</p>';
+    var stage = document.createElement("div");
+    stage.className = "part-stage";
+    stage.hidden = true;
+    var after = mini.querySelector(":scope > .ru-translation") || dlg;
+    after.insertAdjacentElement("afterend", bar);
+    bar.insertAdjacentElement("afterend", stage);
+    var all = Array.prototype.slice.call(screen.querySelectorAll(".dialogue"));
+    PART.set(dlg, { dlg: dlg, mini: mini, screen: screen, topic: screen.dataset.topic, idx: all.indexOf(dlg),
+                    bar: bar, stage: stage, items: items, lines: lines, roles: dlgSpeakers(dlg),
+                    phase: "off", me: null, k: -1, hist: [], stats: null, sub: "write", words: null });
+  }
+  function partOf(el){
+    var mini = el.closest(".mini-text"), dlg = mini && mini.querySelector(":scope > .dialogue");
+    return dlg ? PART.get(dlg) : null;
+  }
+
+  function partStartRun(st, who){
+    st.me = who;
+    st.hist = [];
+    st.stats = { typed:0, letters:0, bank:0, shown:0 };
+    st.k = -1;
+    st.stageBefore = topicStage(st.topic);
+    st.stageAfter = st.stageBefore;
+    partAdvance(st);
+  }
+  // Реплики собеседника (и ремарки) — до следующего хода ученика или конца.
+  function partAdvance(st){
+    var said = [];
+    st.k++;
+    while(st.k < st.items.length){
+      var it = st.items[st.k];
+      if(it.note){ st.hist.push({ note: it.note }); st.k++; continue; }
+      if(it.who === st.me) break;
+      st.hist.push({ them: true, ln: it });
+      said.push(it.text);
+      st.k++;
+    }
+    if(st.k >= st.items.length){ st.phase = "end"; partSave(st); }
+    else { st.phase = "turn"; st.sub = "write"; st.words = null; }
+    partRender(st);
+    if(said.length) playQueue(said);
+  }
+
+  function partBubble(h){
+    if(h.note) return '<p class="stage-note">' + esc(h.note) + '</p>';
+    var ln = h.ln, html = bubbleHtml(h.them ? "them" : "you", ln.who, ln.text, ln.tr);
+    if(h.them) return html;
+    var tag = { typed: '<span class="b-tag">сам</span>', letters: '<span class="b-tag">сам · буквы</span>',
+                bank: '<span class="hint-tag">с подсказкой</span>', shown: '<span class="b-tag">ответ показан</span>' }[h.mode];
+    html = html.replace('</span>', tag + '</span>');   // первый </span> — у имени (.b-who)
+    if(h.note2) html = html.replace(/<\/div>$/, '<span class="b-note">' + esc(h.note2) + '</span></div>');
+    return html;
+  }
+
+  function partRender(st){
+    var stage = st.stage, on = st.phase !== "off";
+    st.mini.classList.toggle("part-on", on);
+    stage.hidden = !on;
+    if(!on){ stage.innerHTML = ""; return; }
+    var h = '<div class="part-head"><span>Участвовать' + (st.me ? ' · ты — ' + esc(st.me) : '') + '</span>' +
+      '<button type="button" class="btn btn-reveal" data-part="exit">Выйти</button></div>';
+    if(st.phase === "role"){
+      h += '<div class="part-card"><p class="part-cue">За кого играешь? Реплики этого собеседника будут скрыты — их нужно сказать самому.</p>' +
+        '<div class="part-acts">' + st.roles.map(function(r){
+          return '<button type="button" class="btn btn-check" data-part="role" data-val="' + esc(r) + '">' + esc(r) + '</button>';
+        }).join("") + '</div></div>';
+      stage.innerHTML = h;
+      partScroll(stage);
+      return;
+    }
+    h += '<div class="chat">' + st.hist.map(partBubble).join("") + '</div>';
+    if(st.phase === "turn"){
+      var ln = st.items[st.k];
+      h += '<div class="part-card"><p class="part-cue"><b>Твоя реплика' + (ln.tr ? ':</b> «' + esc(ln.tr) + '»' : '</b>') + '</p>';
+      if(st.sub === "write"){
+        h += '<input type="text" class="part-input" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" ' +
+          'placeholder="Напиши сам по-казахски" aria-label="Твоя реплика по-казахски">' +
+          '<p class="part-msg" aria-live="polite"></p>' +
+          '<div class="part-acts"><button type="button" class="btn btn-check" data-part="check">Проверить</button>' +
+          '<button type="button" class="btn btn-reveal" data-part="forgot">Не помню</button></div></div>';
+      } else {
+        var lw = partWords(ln.text);
+        if(!st.words) st.words = lw.concat(partExtras(st.screen, lw));
+        h += '<div class="qbuild" data-answer="' + esc(lw.join(" ")) + '" data-words="' + esc(st.words.join("|")) + '"></div>' +
+          '<p class="part-msg" aria-live="polite">Собери реплику из слов. Два слова в банке лишние.</p>' +
+          '<div class="part-acts"><button type="button" class="btn btn-check" data-part="check">Проверить</button>' +
+          '<button type="button" class="btn btn-reveal" data-part="reveal" hidden>Показать ответ</button></div></div>';
+      }
+    } else if(st.phase === "result"){
+      var more = st.k + 1 < st.items.length;
+      h += '<div class="part-acts"><button type="button" class="btn btn-check" data-part="next">' + (more ? "Дальше →" : "Итог") + '</button></div>';
+    } else if(st.phase === "end"){
+      var s = st.stats, rise = "";
+      if(st.stageAfter > st.stageBefore){
+        rise = '<p class="part-rise">↑ Ступень темы поднялась: ' + (st.stageBefore ? STAGE_NAMES[st.stageBefore] + ' → ' : '') + STAGE_NAMES[st.stageAfter] + '</p>' +
+          (st.stageAfter < 3 ? '<p class="part-cue">' + stageHint(st.stageAfter) + '</p>' : '');
+      } else if(st.stageAfter === 0){
+        rise = '<p class="part-cue">Диалог засчитан. Ступень «Узнаю» даст вкладка «Тапсырма» — когда все задания решены верно.</p>';
+      } else if(s.shown && st.stageAfter < 2){
+        rise = '<p class="part-cue">Диалог засчитывается в ступень, если пройти его без «Показать ответ». Банк слов — можно.</p>';
+      } else {
+        rise = '<p class="part-cue">Ступень темы — «' + STAGE_NAMES[st.stageAfter] + '». ' + stageHint(st.stageAfter) + '</p>';
+      }
+      h += '<div class="part-card"><p class="part-cue"><b>Диалог сыгран.</b> Твои реплики:</p><ul class="part-sum">' +
+        '<li><b>' + (s.typed + s.letters) + '</b> — написал сам' + (s.letters ? ' (' + s.letters + ' — русскими буквами вместо казахских)' : '') + '</li>' +
+        '<li><b>' + s.bank + '</b> — собрал из слов</li><li><b>' + s.shown + '</b> — показан ответ</li></ul>' + rise +
+        '<div class="part-acts"><button type="button" class="btn btn-check" data-part="again">Ещё раз</button>' +
+        (st.roles.length > 1 ? '<button type="button" class="btn btn-reveal" data-part="start">Другая роль</button>' : '') +
+        '<button type="button" class="btn btn-reveal" data-part="exit">Закрыть</button></div></div>';
+    }
+    stage.innerHTML = h;
+    var box = stage.querySelector(".qbuild");
+    if(box) initBuild(box);
+    var last = stage.querySelector(".part-card:last-child, .part-acts:last-child") || stage;
+    // Карточку хода — к середине экрана: внизу её закрывают строка казахских
+    // букв и плавающая «← Все темы».
+    partScroll(last, st.phase === "turn");
+    var f = stage.querySelector(".part-input");
+    if(f){ try{ f.focus({ preventScroll:true }); }catch(e){} }
+  }
+  function partScroll(node, mid){
+    try{ node.scrollIntoView({ block: mid ? "center" : "nearest", behavior:"smooth" }); }catch(e){}
+  }
+  function partMsg(st, text){
+    var m = st.stage.querySelector(".part-msg");
+    if(m) m.textContent = text;
+  }
+
+  // Ход закрыт: реплика уходит в чат с переводом, звуком и пометкой.
+  function partDone(st, mode, note){
+    var ln = st.items[st.k];
+    st.stats[mode]++;
+    st.hist.push({ ln: ln, mode: mode, note2: note || "" });
+    st.phase = "result";
+    partRender(st);
+    playQueue([ln.text]);
+  }
+
+  function partCheck(st){
+    if(st.phase !== "turn") return;
+    var ln = st.items[st.k];
+    if(st.sub === "bank"){
+      var box = st.stage.querySelector(".qbuild");
+      if(!box) return;
+      if(!buildValue(box)){ partMsg(st, "Нажимай на слова ниже."); return; }
+      if(buildOk(box)){ partDone(st, "bank"); return; }
+      var hs = hintSt(box), line = box.querySelector(".qbuild-line");
+      line.classList.add("bad");
+      // Лестница K3: место ошибки и вторая попытка, ответ — после второй.
+      if(hs.last !== buildValue(box)){ hs.tries++; hs.last = buildValue(box); }
+      hs.res = buildDiff(box);
+      applyBuildMarks(box, hs.res);
+      partMsg(st, "Не то. " + buildDiffText(hs.res) + " Два слова в банке лишние.");
+      var rv = st.stage.querySelector('[data-part="reveal"]');
+      if(rv && hs.tries >= 2) rv.hidden = false;
+      return;
+    }
+    var inp = st.stage.querySelector(".part-input");
+    if(!inp) return;
+    if(!partNorm(inp.value)){ partMsg(st, "Напиши реплику или нажми «Не помню»."); return; }
+    if(partNorm(inp.value) === partNorm(ln.text)){ partDone(st, "typed"); return; }
+    if(partFlat(inp.value) === partFlat(ln.text)){
+      var want = partWords(ln.text), got = partNorm(inp.value).split(" ");
+      var badW = want.filter(function(w, i){ return partNorm(w) !== got[i]; });
+      partDone(st, "letters", "Слова верные, проверь казахские буквы: " + badW.join(", "));
+      return;
+    }
+    inp.classList.add("bad");
+    var n = partWords(ln.text).length;
+    partMsg(st, "Пока не то. В реплике " + n + " " + plural(n, "слово", "слова", "слов") + ". Попробуй ещё или нажми «Не помню».");
+  }
+
+  function partSave(st){
+    var p = loadPart(), s = st.stats;
+    if(!p[st.topic]) p[st.topic] = {};
+    var prev = p[st.topic][st.idx];
+    // lvl: 3 — всё написано, 2 — банк слов был, 1 — были показанные ответы.
+    // Худший повторный проход ступень не отбирает.
+    var now = s.shown ? 1 : (s.bank ? 2 : 3);
+    p[st.topic][st.idx] = { ts: Date.now(), role: st.me, typed: s.typed, letters: s.letters, bank: s.bank, shown: s.shown,
+                            lvl: Math.max(now, partRecLvl(prev)), runs: (prev && prev.runs ? prev.runs : 0) + 1 };
+    savePart(p);
+    st.stageAfter = topicStage(st.topic);
+    stageRose = st.stageAfter > st.stageBefore ? st.topic : null;
+    renderProgress();
+  }
+
+  // Ведёт к диалогу темы, которому не хватает ступени, и подсвечивает кнопку.
+  function goDialog(id){
+    if(activeTopicId() !== id) goTopic(id);
+    var screen = document.getElementById("screen-" + id);
+    if(!screen) return;
+    goPane(screen, "texts");
+    var need = topicStage(id) >= 2 ? 3 : 2, rec = loadPart()[id] || {}, target = null;
+    screen.querySelectorAll(".dialogue").forEach(function(d, i){
+      var st = PART.get(d);
+      if(st && !target && partRecLvl(rec[i]) < need) target = st;
+    });
+    if(!target){ var d0 = screen.querySelector(".dialogue"); target = d0 && PART.get(d0); }
+    if(!target) return;
+    setTimeout(function(){
+      var el = target.phase === "off" ? target.bar : target.stage;
+      try{ el.scrollIntoView({ block:"center", behavior:"smooth" }); }catch(e){}
+      target.bar.classList.add("nudge");
+      setTimeout(function(){ target.bar.classList.remove("nudge"); }, 2600);
+    }, 60);
+  }
+
+  function handlePartAction(btn){
+    var st = partOf(btn);
+    if(!st) return;
+    var a = btn.dataset.part;
+    if(a === "start"){
+      stopAudio();
+      if(st.roles.length === 1){ partStartRun(st, st.roles[0]); return; }
+      st.phase = "role"; st.me = null; st.hist = []; partRender(st); return;
+    }
+    if(a === "role"){ partStartRun(st, btn.dataset.val); return; }
+    if(a === "again"){ partStartRun(st, st.me); return; }
+    if(a === "exit"){ stopAudio(); st.phase = "off"; st.me = null; st.hist = []; partRender(st); return; }
+    if(a === "check"){ partCheck(st); return; }
+    if(a === "forgot"){ st.sub = "bank"; partRender(st); return; }
+    if(a === "next"){ partAdvance(st); return; }
+    if(a === "reveal"){
+      var box = st.stage.querySelector(".qbuild");
+      if(box){ revealBuild(box); clearBuildMarks(box); }
+      partDone(st, "shown");
+    }
+  }
+
+  function initParts(){
+    // Капчер: кнопки диалога не должны дойти до общих .btn-check/.btn-reveal
+    // (те ищут .pane-quiz) и до тап-перевода.
+    document.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("[data-part]");
+      if(b){ e.preventDefault(); e.stopPropagation(); handlePartAction(b); return; }
+      var g = e.target.closest && e.target.closest("[data-dlg]");
+      if(g){ e.preventDefault(); e.stopPropagation(); goDialog(g.dataset.dlg); }
+    }, true);
+    document.addEventListener("keydown", function(e){
+      var t = e.target;
+      if(e.key !== "Enter" || !t.classList || !t.classList.contains("part-input")) return;
+      e.preventDefault();
+      var st = partOf(t);
+      if(st) partCheck(st);
+    });
+    document.addEventListener("input", function(e){
+      if(e.target.classList && e.target.classList.contains("part-input")){
+        e.target.classList.remove("bad");
+      }
+    });
+  }
+
   /* ================= СТАРТ ================= */
 
   (function init(){
@@ -12260,6 +12744,7 @@
     initInappTip();
     initLaptop();
     initHints();
+    initParts();
     renderTotalTime();
     renderVocabDueBadge();
     renderProgress();
