@@ -891,6 +891,210 @@
   /* Счётчики и проценты не прыгают при смене числа. */
   .progress-text, .level-meter-pct, .level-legend b, .topic-num, .row-pct, .row-time, .row-vocab-due,
   .qnum, .quiz-result, .vocab-stat b, .vocab-progress{font-variant-numeric:tabular-nums;}
+  /* =====================================================================
+     K2 · НОУТБУК (≥1024px), по образцу Z5 португальского курса.
+     Всё ниже живёт только в медиазапросах: на телефоне и планшете ни одно
+     правило не срабатывает, а элементы, которые создаёт код (панель,
+     крошка, «Сегодня», колонка слов, подсказка клавиш), скрыты строкой ниже.
+     Левая панель строится кодом (renderSide) из строк главной — здесь только
+     её вид. Цвета — только токены K1: панель на тон темнее канвы через
+     color-mix, текущая строка — тинт акцента.
+     ===================================================================== */
+  .side, .crumb, .today-wrap, .words-col, .laptop-only{display:none;}
+  @media (min-width:1024px){
+    :root{--side-w:272px; --side-rail:64px; --words-w:288px; --read-w:680px; --z5-gap:32px;}
+    body{--side-bg:color-mix(in srgb, var(--bg) 94%, var(--ink)); --side-current:var(--negiz-tint);
+      padding-left:var(--side-w);}
+    body.dark{--side-bg:color-mix(in srgb, var(--bg) 72%, #000);}
+    body.side-min{padding-left:var(--side-rail);}
+    .settings-bar, .blockbar, .float-back{display:none !important;}
+    .laptop-only{display:inline-flex;}
+    .kk-keys{left:var(--side-w);}
+    body.side-min .kk-keys{left:var(--side-rail);}
+
+    /* ---------- левая панель ---------- */
+    .side{position:fixed; left:0; top:0; bottom:0; width:var(--side-w); z-index:20; display:flex; flex-direction:column;
+      overflow-y:auto; overflow-x:hidden; background:var(--side-bg); border-right:1px solid var(--line); scrollbar-width:thin;}
+    body.side-min .side{width:var(--side-rail);}
+    .side-head{display:flex; align-items:center; gap:8px; padding:16px 14px 10px 18px; position:sticky; top:0; background:var(--side-bg); z-index:2;}
+    .side-brand{flex:1; min-width:0; background:none; border:none; padding:4px 6px; margin:-4px -6px; text-align:left; color:inherit; font:inherit; cursor:pointer; border-radius:var(--r-sm);}
+    .side-brand:hover{background:var(--card);}
+    .side-brand b{display:block; font-family:var(--font-kk); font-weight:700; font-size:1rem;}
+    .side-brand span{display:block; font-size:0.72rem; color:var(--muted);}
+    .side-ibtn{width:34px; height:34px; border-radius:var(--r-sm); border:1.5px solid var(--line); background:var(--card);
+      color:var(--muted); cursor:pointer; display:grid; place-items:center; flex:none; padding:0;}
+    .side-ibtn:hover{color:var(--ink);}
+    body.side-min .side-ibtn .ic{transform:scaleX(-1);}
+    .side-home{display:flex; align-items:center; gap:10px; margin:2px 10px 6px; padding:8px 10px; border-radius:var(--r-sm);
+      background:none; border:none; cursor:pointer; text-align:left; font-family:var(--font-ru); font-size:0.88rem; font-weight:600; color:var(--ink);}
+    .side-home:hover{background:var(--card);}
+    .side-home.cur{background:var(--side-current);}
+    .side .sic{width:22px; flex:none; display:inline-flex; justify-content:center; color:var(--muted); font-family:var(--font-kk); font-weight:700;}
+    .side .cur .sic{color:var(--negiz-ink);}
+    .side-sec{font-family:var(--font-lat); font-size:0.66rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--muted); padding:14px 18px 6px;}
+    .sblk{margin:0 10px 4px;}
+    .sblk-head{display:flex; align-items:center; gap:8px; width:100%; padding:7px 8px; border:none; background:none; border-radius:var(--r-sm);
+      cursor:pointer; text-align:left; color:var(--ink); font-family:var(--font-ru);}
+    .sblk-head:hover{background:var(--card);}
+    .sblk-chip{width:22px; height:22px; border-radius:7px; color:#fff; font-family:var(--font-lat); font-weight:800; font-size:0.72rem;
+      display:grid; place-items:center; flex:none;}
+    .sblk-name{flex:1; min-width:0; font-family:var(--font-kk); font-weight:700; font-size:0.84rem;}
+    .sblk-name small{display:block; font-family:var(--font-ru); font-weight:400; font-size:0.72rem; color:var(--muted);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .sblk-count{font-family:var(--font-lat); font-size:0.7rem; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .schev{color:var(--muted); font-size:0.8rem; transition:transform .15s;}
+    .sblk.open .schev{transform:rotate(90deg);}
+    .sblk-list{display:none; padding:2px 0 6px;}
+    .sblk.open .sblk-list{display:block;}
+    .srow{display:flex; align-items:center; gap:8px; width:100%; padding:6px 8px 6px 10px; margin:1px 0; border:none; background:none;
+      border-radius:var(--r-sm); cursor:pointer; text-align:left; position:relative; min-height:34px; color:var(--ink); font-family:var(--font-ru);}
+    .srow:hover{background:var(--card);}
+    .srow .snum{font-family:var(--font-lat); font-weight:800; font-size:0.72rem; color:var(--muted); width:30px; flex:none; font-variant-numeric:tabular-nums;}
+    .srow .sttl{flex:1; min-width:0; font-family:var(--font-kk); font-weight:600; font-size:0.86rem; line-height:1.3;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .srow .sok{color:var(--ok); font-weight:800; font-size:0.8rem;}
+    .srow .spct{font-family:var(--font-lat); font-size:0.66rem; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .srow.cur{background:var(--side-current);}
+    .srow.cur::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:3px; border-radius:2px; background:var(--blk, var(--negiz));}
+    .srow.cur .sttl{font-weight:700;}
+    .srow:disabled{opacity:0.5; cursor:default;}
+    .srow:disabled:hover{background:none;}
+    .stool{display:flex; align-items:center; gap:10px; width:calc(100% - 20px); margin:1px 10px; padding:7px 10px; border:none; background:none;
+      border-radius:var(--r-sm); cursor:pointer; text-align:left; font-family:var(--font-ru); font-size:0.86rem; font-weight:600; color:var(--ink);}
+    .stool:hover{background:var(--card);}
+    .stool.cur{background:var(--side-current);}
+    .stool .slbl{flex:1; min-width:0;}
+    .stool .slbl small{font-weight:400; color:var(--muted);}
+    .sdue{font-family:var(--font-lat); font-size:0.66rem; font-weight:800; background:var(--bad); color:var(--card); border-radius:20px; padding:1px 7px;}
+    .side-foot{margin-top:auto; position:sticky; bottom:0; background:var(--side-bg); display:flex; gap:6px; padding:12px 14px 14px;
+      border-top:1px solid var(--line); flex-wrap:wrap; align-items:center;}
+    .spill{font-family:var(--font-lat); font-weight:800; font-size:0.74rem; padding:6px 11px; border-radius:20px; display:inline-flex; align-items:center; gap:5px;
+      border:1.5px solid var(--line-strong); background:var(--card); color:var(--muted); cursor:pointer;}
+    .spill:hover{color:var(--ink);}
+    .side-reset{background:none; border:none; color:var(--muted); font-family:var(--font-ru); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:6px 4px;}
+    /* рейка (панель свёрнута) */
+    .rail-cur{display:none; margin:8px auto 4px; font-family:var(--font-lat); font-weight:800; font-size:0.72rem; background:var(--side-current);
+      border-radius:var(--r-sm); padding:4px 0; width:44px; text-align:center;}
+    .rail-sep{display:none;}
+    body.side-min .side-brand, body.side-min .side-sec, body.side-min .sblk-name, body.side-min .sblk-count,
+    body.side-min .schev, body.side-min .sblk-list, body.side-min .stool .slbl, body.side-min .stool .sdue,
+    body.side-min .side-home span:not(.sic), body.side-min .side-foot .spill:not(.keep), body.side-min .side-reset{display:none;}
+    body.side-min .side-head{padding:14px 0 8px; justify-content:center;}
+    body.side-min .sblk, body.side-min .side-home{margin:2px 8px;}
+    body.side-min .sblk-head{justify-content:center; padding:6px 0;}
+    body.side-min .sblk-chip{width:30px; height:30px; font-size:0.8rem;}
+    body.side-min .sblk.cur-blk .sblk-chip{box-shadow:0 0 0 2.5px var(--side-bg), 0 0 0 4.5px var(--blk, var(--negiz));}
+    body.side-min .stool{justify-content:center; width:auto; margin:1px 8px; padding:8px 0;}
+    body.side-min .side-home{justify-content:center; padding:8px 0;}
+    body.side-min .side-foot{justify-content:center; padding:10px 0;}
+    body.side-min .rail-cur{display:block;}
+    body.side-min .rail-sep{display:block; height:1px; background:var(--line); margin:10px 14px;}
+
+    /* ---------- экран темы ---------- */
+    .topic-screen{max-width:calc(var(--read-w) + 2*var(--z5-gap)); padding:0 var(--z5-gap) 80px;}
+    .topic-topbar{padding:26px 0 0; position:static; background:none;}
+    .topic-screen[data-topic] .back-btn{display:none;}
+    .crumb{display:block; font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+    .crumb b{color:var(--tint-ink, var(--negiz-ink));}
+    .topic-header{margin:6px 0 2px; gap:12px;}
+    .topic-header .marker{height:32px;}
+    .topic-header h2{font-size:2rem; line-height:1.2; font-weight:700;}
+    .topic-header h2 .topic-num{font-size:0.6em; margin-right:8px; vertical-align:0.15em;}
+    .topic-subtitle{font-size:0.98rem; max-width:62ch; margin:6px 0 14px;}
+    /* вкладки: строка с подчёркиванием, липкая */
+    .subnav{position:sticky; top:0; z-index:5; background:var(--bg); gap:4px; border-bottom:1.5px solid var(--line);
+      margin:14px 0 24px; padding-top:8px;}
+    html body .topic-screen .subnav .subnav-btn{flex:0 0 auto; flex-direction:row; align-items:baseline; gap:7px; padding:10px 12px 11px;
+      white-space:nowrap; border:none; border-bottom:3px solid transparent; margin-bottom:-1.5px; border-radius:8px 8px 0 0;
+      background:none; color:var(--muted);}
+    html body .topic-screen .subnav .subnav-btn:hover{color:var(--ink); background:var(--card);}
+    html body .topic-screen .subnav .subnav-btn b{font-size:1rem; font-weight:700;}
+    html body .topic-screen .subnav .subnav-btn i{font-size:0.78rem; opacity:1;}
+    html body .topic-screen .subnav .subnav-btn.active{background:none; color:var(--ink); border-bottom-color:var(--tint-color,var(--negiz));}
+    .tdot{display:block; width:7px; height:7px; border-radius:50%; background:var(--ok); align-self:center;}
+    .pane-next-btn{width:100%;}
+    kbd{font-family:var(--font-lat); font-weight:800; font-size:0.7rem; border:1.5px solid var(--line-strong); border-bottom-width:2.5px;
+      border-radius:5px; padding:0 5px; background:var(--card); color:var(--ink);}
+    .kbd-note{font-size:0.78rem; color:var(--muted); margin-left:auto; align-items:center; gap:4px;}
+
+    /* ---------- главная: «Сегодня» (у кого есть прогресс) ---------- */
+    .today-wrap{display:block; margin:0 0 8px;}
+    #home.home-today.active{display:block; max-width:calc(980px + 2*var(--z5-gap)); padding:30px var(--z5-gap) 0;}
+    #home.home-today .hero-main > :not(.today-wrap):not(.about-link),
+    #home.home-today .hero-demo,
+    #home.home-today .hero-rest > :not(.level-meter),
+    #home.home-today main > :not(.reset-row):not(.site-foot){display:none !important;}
+    #home.home-today main{padding:0 0 60px;}
+    #home.home-today .hero-main{padding:0;}
+    .today-eyebrow{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--negiz-ink);}
+    .today-wrap h1{font-size:1.9rem; line-height:1.25; margin:6px 0 4px; font-weight:700;}
+    .today-wrap h1 .kk{font-family:var(--font-kk);}
+    .today-sub{color:var(--muted); margin:0 0 22px !important;}
+    .today{display:grid; grid-template-columns:1.25fr 1fr; gap:16px;}
+    .tcard{background:var(--card); border-radius:var(--radius); padding:20px 22px; display:flex; flex-direction:column; min-width:0;}
+    .tcard .lab{font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+    .tcard h2{font-family:var(--font-kk); font-size:1.5rem; margin:6px 0 2px; line-height:1.25;}
+    .tcard h2 .n{font-family:var(--font-lat); color:var(--muted); font-size:0.7em; margin-right:6px;}
+    .tcard h2.plain{font-family:var(--font-ru); font-size:1.15rem;}
+    .tcard .ru{color:var(--muted); font-size:0.92rem; margin:0;}
+    .tcard p{margin:6px 0 0 !important; color:var(--muted); font-size:0.92rem;}
+    .tcard .step{margin:14px 0 0; padding:12px 14px; border-radius:var(--r-md); background:var(--bg); font-size:0.92rem;}
+    .tcard .step b{display:block;}
+    .tcard .go{margin-top:auto; padding-top:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    .tcard .mins{font-family:var(--font-lat); font-weight:800; font-size:0.8rem; color:var(--negiz-ink);}
+    .tcard.rep{border:1.5px dashed var(--line-strong); background:transparent;}
+    .tcard .wlist{margin:10px 0 0; display:flex; flex-direction:column; gap:6px;}
+    .tlink{background:none; border:none; padding:0; font:inherit; font-size:0.9rem; font-weight:600; color:var(--negiz-ink); cursor:pointer; text-align:left;}
+    .tlink small{color:var(--muted); font-weight:400;}
+    .btn-go{background:var(--negiz); color:#fff;}
+    .btn-line{background:transparent; border:1.5px solid var(--negiz); color:var(--ink);}
+    .finish{display:flex; align-items:center; gap:16px; background:var(--card); border-radius:var(--radius); padding:16px 20px; margin:16px 0 0;}
+    .finish .fi{color:var(--muted); display:inline-flex;}
+    .finish .fi .ic{width:22px; height:22px;}
+    .finish b{display:block;}
+    .finish span.ft{font-size:0.88rem; color:var(--muted);}
+    .fsteps{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; max-width:45%;}
+    .fstep{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:20px; border:1.5px solid var(--line-strong);
+      color:var(--muted); font-variant-numeric:tabular-nums;}
+    .fstep.on{background:var(--ok-tint); border-color:transparent; color:var(--ok);}
+    #home.home-today .level-meter{margin-top:16px;}
+    #home.home-today .about-link{margin:16px 0 0;}
+  }
+  /* 1024–1279: рядом с панелью шапке главной тесно для двух колонок —
+     демо уходит под текст. */
+  @media (min-width:1024px) and (max-width:1279px){
+    #home.active{grid-template-columns:minmax(0,1fr);}
+    .hero-demo{grid-column:1; grid-row:2; max-width:440px; margin:6px 0 0;}
+    .hero-rest{grid-row:3;}
+    #home main{grid-row:4;}
+  }
+
+  /* ---------- колонка справа (≥1280) ----------
+     Один контейнер на экран темы: сейчас в нём слова темы, в K3 на его
+     месте будет открываться шпаргалка (класс .cheat-on у колонки прячет
+     слова, сама шпаргалка кладётся в колонку последним ребёнком). */
+  @media (min-width:1280px){
+    body:has(.topic-screen.active.has-words){padding-right:calc(var(--words-w) + 2*var(--z5-gap));}
+    .topic-screen.has-words > .words-col{display:block; position:fixed; top:28px; right:var(--z5-gap); width:var(--words-w); margin:0;
+      max-height:calc(100vh - 56px); overflow:auto; scrollbar-width:thin; z-index:3;}
+    .words-col.cheat-on > .wc-words, .words-col.cheat-on > .words-hidden{display:none !important;}
+    .wbox{background:var(--card); border-radius:var(--r-lg); padding:14px 16px 6px; margin:0 0 14px;}
+    .wbox h3{font-size:0.72rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:0 0 6px;
+      display:flex; justify-content:space-between; gap:8px; font-family:var(--font-ru);}
+    .wrow{position:relative; padding:6px 0 6px 32px; border-top:1px solid var(--line);}
+    .wrow:first-of-type{border-top:none;}
+    .wrow .say{position:absolute; left:0; top:8px; width:24px; height:24px; margin:0;}
+    .wrow .wd{display:block; font-family:var(--font-kk); font-weight:700; font-size:1rem; line-height:1.3;}
+    .wrow .wt{display:block; font-size:0.84rem; color:var(--muted); line-height:1.3;}
+    .words-hidden{background:var(--card); border-radius:var(--r-lg); padding:16px; font-size:0.88rem; color:var(--muted);}
+    .words-hidden b{display:block; color:var(--ink); font-size:0.92rem; margin-bottom:4px;}
+    .words-hidden button{margin-top:10px; background:none; border:1.5px solid var(--line-strong); border-radius:var(--r-sm); padding:7px 12px; font-size:0.84rem;
+      font-weight:600; cursor:pointer; color:var(--ink); font-family:var(--font-ru);}
+    .topic-screen.words-off .words-col .wc-words{display:none;}
+    .topic-screen:not(.words-off) .words-col .words-hidden{display:none;}
+  }
+  @media (min-width:1440px){ :root{--z5-gap:48px;} }
 </style>
 </head>
 <body>
@@ -913,6 +1117,10 @@
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
   <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
   <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
 </svg>
 
@@ -9099,6 +9307,7 @@
     renderMeter(p);
     renderReviewBlock(p);
     renderContinueBlock();
+    renderLaptop();
   }
 
   function renderMeter(p){
@@ -10230,6 +10439,7 @@
     var n = vocabQueue().length;
     el.textContent = n ? n : "";
     el.style.display = n ? "inline-block" : "none";
+    renderSide();
   }
 
   function handleVocabAction(action){
@@ -10602,6 +10812,7 @@
   }
 
   // Enter в поле задания — к следующему полю; на последнем — проверка.
+  // На ноутбуке (K2) Enter проверяет сразу: к следующему полю ведёт Tab.
   document.addEventListener("keydown", function(e){
     if(e.key !== "Enter" || e.isComposing) return;
     var el = e.target;
@@ -10609,6 +10820,7 @@
     var pane = el.closest(".pane-quiz");
     if(!pane) return;
     e.preventDefault();
+    if(isLaptop()){ var cb = pane.querySelector(".btn-check"); if(cb) cb.click(); return; }
     var fields = Array.prototype.slice.call(pane.querySelectorAll("input.blank"));
     var next = fields[fields.indexOf(el) + 1];
     if(next){ next.focus(); }
@@ -10717,6 +10929,7 @@
     else window.scrollTo(0,0);
     updateFloatBack();
     renderContinueBlock();
+    renderLaptop();
   }
 
   function activeTopicId(){
@@ -10745,6 +10958,7 @@
     prepareScreen(el);
     window.scrollTo(0,0);
     updateFloatBack();
+    renderLaptop();
     return true;
   }
 
@@ -10764,6 +10978,8 @@
     screen.querySelectorAll(".pane").forEach(function(p){ p.classList.remove("active"); });
     var t = screen.querySelector(".pane-" + key);
     if(t) t.classList.add("active");
+    delete screen.dataset.wordsShown;
+    syncWords(screen);
     window.scrollTo(0,0);
   }
 
@@ -11029,6 +11245,373 @@
   }, {passive:true});
   window.addEventListener("pagehide", saveScroll);
 
+  /* ================= K2: НОУТБУК (≥1024px) =================
+     Левая панель, «Сегодня» на главной, хлебная крошка и колонка слов.
+     По образцу Z5 португальского курса. Своих данных здесь нет: панель
+     читает те же строки главной (#home .topic-row / .tool-row) и те же
+     BLOCKS, что и телефон, — отдельный список тем был бы вторым источником
+     правды. Всё, что рисуется кодом, на телефоне скрыто CSS (display:none в
+     базе, показ — только в @media ≥1024), а рисуется только на ноутбуке. */
+
+  var SIDE_KEY = "kkSideV1";
+  var mqLap = window.matchMedia("(min-width:1024px)");
+  function isLaptop(){ return mqLap.matches; }
+  var sideMin = false;
+  try{ sideMin = localStorage.getItem(SIDE_KEY) === "min"; }catch(e){}
+  var sideOpen = {};          // блок → раскрыт ли; пока не трогали — раскрыт блок текущей темы
+  var sideLastBlock = null;
+  var BLOCK_KEYS = Object.keys(BLOCKS);
+
+  function svgIcon(name){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+
+  function homeRowInfo(row){
+    var t = row.querySelector(".row-title"), clone = t.cloneNode(true);
+    var ruEl = clone.querySelector(".row-title-ru"), ru = ruEl ? ruEl.textContent.trim() : "";
+    if(ruEl) ruEl.remove();
+    var numEl = clone.querySelector(".topic-num"), num = numEl ? numEl.textContent.trim() : "";
+    if(numEl) numEl.remove();
+    var ic = row.querySelector(".tool-icon");
+    return { id: row.dataset.open || "", num: num, title: clone.textContent.replace(/\s+/g," ").trim(), ru: ru,
+             disabled: !!row.disabled, icon: ic ? ic.innerHTML.trim() : "" };
+  }
+  function blockOfTopic(id){
+    for(var i = 0; i < BLOCK_KEYS.length; i++) if(BLOCKS[BLOCK_KEYS[i]].topics.indexOf(id) !== -1) return BLOCK_KEYS[i];
+    return null;
+  }
+  function topicRow(id){ return document.querySelector('#home .topic-row[data-open="' + id + '"]'); }
+  function vocabDueNow(){
+    var st = loadVocab(), now = Date.now(), n = 0;
+    Object.keys(st).forEach(function(w){ if(st[w] && st[w].d <= now) n++; });
+    return n;
+  }
+
+  function renderSide(){
+    var side = document.getElementById("side");
+    if(!side || !isLaptop()) return;
+    var keep = side.scrollTop;
+    var p = loadProgress(), act = activeTopicId();
+    var curBlock = act ? blockOfTopic(act) : (todayTopic(p) ? blockOfTopic(todayTopic(p)) : null);
+    if(curBlock && curBlock !== sideLastBlock) sideOpen[curBlock] = true;
+    sideLastBlock = curBlock;
+    var planned = 0, doneAll = 0;
+    BLOCK_KEYS.forEach(function(k){
+      planned += BLOCKS[k].planned;
+      doneAll += BLOCKS[k].topics.filter(function(t){ return isDone(p[t]); }).length;
+    });
+
+    var h = '<div class="side-head"><button type="button" class="side-brand" data-sideact="home" title="На главный экран"><b>Жалғау</b><span>как устроен казахский</span></button>' +
+      '<button type="button" class="side-ibtn" data-sideact="toggle" title="' + (sideMin ? "Развернуть" : "Свернуть") + ' панель (Ctrl+\\)" aria-label="' + (sideMin ? "Развернуть" : "Свернуть") + ' панель">' + svgIcon("panel-left") + '</button></div>';
+    h += '<button type="button" class="side-home' + (act ? '' : ' cur') + '" data-sideact="home" title="Сегодня"><span class="sic">' + svgIcon("home") + '</span><span>Сегодня</span></button>';
+    var curNum = "";
+    if(act){ var cr = topicRow(act); if(cr) curNum = homeRowInfo(cr).num; }
+    h += '<div class="rail-cur" title="Текущая тема">' + escapeHtml(curNum) + '</div>';
+    h += '<div class="side-sec">Курс · ' + doneAll + ' / ' + planned + ' пройдено</div>';
+
+    BLOCK_KEYS.forEach(function(k, bi){
+      var b = BLOCKS[k], grp = document.getElementById(k);
+      if(!grp) return;
+      var sub = grp.querySelector(".era-header h2");
+      var passed = b.topics.filter(function(t){ return isDone(p[t]); }).length;
+      var open = sideOpen[k] === true && !sideMin;
+      h += '<div class="sblk' + (open ? ' open' : '') + (k === curBlock ? ' cur-blk' : '') + '" style="--blk:var(' + b.color + ')">' +
+        '<button type="button" class="sblk-head" data-sideblk="' + k + '" aria-expanded="' + open + '" title="Блок ' + bi + ' · ' + b.label + '"><span class="sblk-chip" style="background:var(' + b.color + ')">' + bi + '</span>' +
+        '<span class="sblk-name">' + b.label + '<small>' + escapeHtml(sub ? sub.textContent.trim() : "") + '</small></span>' +
+        '<span class="sblk-count">' + passed + '/' + b.planned + '</span><span class="schev" aria-hidden="true">›</span></button><div class="sblk-list">';
+      grp.querySelectorAll(".topic-list > .topic-row").forEach(function(row){
+        var r = homeRowInfo(row);
+        if(!r.id){
+          h += '<button type="button" class="srow" disabled title="скоро"><span class="snum">' + escapeHtml(r.num) + '</span><span class="sttl">' + escapeHtml(r.title) + '</span></button>';
+          return;
+        }
+        var cur = r.id === act, v = p[r.id], mark = "";
+        if(isDone(v)) mark = '<span class="sok" aria-label="пройдено">✓</span>';
+        else if(v && typeof v === "object" && typeof v.pct === "number") mark = '<span class="spct">' + v.pct + '%</span>';
+        h += '<button type="button" class="srow' + (cur ? ' cur' : '') + '" data-open="' + r.id + '" title="' + escapeHtml(r.ru) + '"' + (cur ? ' aria-current="page"' : '') + '>' +
+          '<span class="snum">' + escapeHtml(r.num) + '</span><span class="sttl">' + escapeHtml(r.title) + '</span>' + mark + '</button>';
+      });
+      h += '</div></div>';
+    });
+
+    function tools(sel){
+      var out = "";
+      document.querySelectorAll(sel).forEach(function(row){
+        var r = homeRowInfo(row), id = r.id, due = "";
+        if(id === "vocab"){ var n = vocabDueNow(); if(n) due = '<span class="sdue" title="ждут повторения">' + n + '</span>'; }
+        var parts = r.title.split(" · ");
+        out += '<button type="button" class="stool' + (id === act ? ' cur' : '') + '" data-open="' + id + '" title="' + escapeHtml(r.title) + '"><span class="sic">' + r.icon + '</span>' +
+          '<span class="slbl">' + escapeHtml(parts[0]) + (parts[1] ? ' <small>· ' + escapeHtml(parts[1]) + '</small>' : '') + '</span>' + due + '</button>';
+      });
+      return out;
+    }
+    h += '<div class="rail-sep"></div><div class="side-sec">Сөйлесу · говорить</div>' + tools("#soilesu .tool-row");
+    h += '<div class="side-sec">Құралдар · инструменты</div>' + tools("#quraldar .tool-row");
+    h += '<button type="button" class="stool' + (act === "about" ? ' cur' : '') + '" data-open="about" title="О приложении"><span class="sic">' + svgIcon("info") + '</span><span class="slbl">О приложении</span></button>';
+
+    var dark = document.body.classList.contains("dark");
+    var inst = document.getElementById("installBtn");
+    h += '<div class="side-foot">' +
+      '<button type="button" class="spill" data-sideact="font" title="Размер шрифта">' + escapeHtml(document.getElementById("fontToggle").textContent) + '</button>' +
+      '<button type="button" class="spill keep" data-sideact="theme" title="' + (dark ? "Светлая тема" : "Тёмная тема") + '" aria-label="' + (dark ? "Светлая тема" : "Тёмная тема") + '">' + svgIcon(dark ? "sun" : "moon") + '</button>' +
+      (inst && !inst.hidden ? '<button type="button" class="spill" data-sideact="install">⤓ Установить</button>' : '') +
+      '<button type="button" class="side-reset" data-sideact="reset">Сбросить прогресс</button></div>';
+    side.innerHTML = h;
+    side.scrollTop = keep;
+    document.body.classList.toggle("side-min", sideMin);
+    var curEl = side.querySelector(".srow.cur, .stool.cur");
+    if(curEl && curEl.dataset.open !== side.dataset.lastCur){
+      side.dataset.lastCur = curEl.dataset.open;
+      try{ curEl.scrollIntoView({block:"nearest"}); }catch(e){}
+    }
+  }
+
+  function toggleSide(){
+    sideMin = !sideMin;
+    try{ localStorage.setItem(SIDE_KEY, sideMin ? "min" : "full"); }catch(e){}
+    renderSide();
+  }
+
+  /* ---------- «Сегодня» ----------
+     Тема дня: последняя, если не пройдена; иначе первая непройденная после
+     неё по порядку курса; иначе первая непройденная вообще. */
+  function todayTopic(p){
+    var last = null;
+    try{ last = localStorage.getItem(LAST_TOPIC_KEY); }catch(e){}
+    if(TOPICS.indexOf(last) === -1) last = null;
+    if(last && !isDone(p[last])) return last;
+    var from = last ? TOPICS.indexOf(last) + 1 : 0;
+    for(var i = from; i < TOPICS.length; i++) if(!isDone(p[TOPICS[i]])) return TOPICS[i];
+    for(var j = 0; j < TOPICS.length; j++) if(!isDone(p[TOPICS[j]])) return TOPICS[j];
+    return last;
+  }
+  function renderToday(){
+    var wrap = document.getElementById("todayWrap"), home = document.getElementById("home");
+    if(!wrap || !home || !isLaptop()) return;
+    var p = loadProgress(), last = null;
+    try{ last = localStorage.getItem(LAST_TOPIC_KEY); }catch(e){}
+    // Новичку — прежний герой с живым демо: «Сегодня» без истории пусто.
+    var fresh = !last && !TOPICS.some(function(t){ return p[t]; });
+    var t = fresh ? null : todayTopic(p);
+    home.classList.toggle("home-today", !!t);
+    if(!t){ wrap.innerHTML = ""; return; }
+    var row = topicRow(t), r = row ? homeRowInfo(row) : { num:"", title:t, ru:"" };
+    var v = p[t], step;
+    if(isDone(v)){
+      step = '<b>Тема пройдена</b>Все задания решены. Можно перечитать тексты или идти дальше.';
+    } else if(v && typeof v === "object" && typeof v.pct === "number"){
+      step = '<b>Задания решены на ' + v.pct + '%</b>Вернись на вкладку «Тапсырма» и исправь ошибки — тема засчитается, когда всё верно.';
+    } else {
+      step = '<b>Следующий шаг — правило, тексты, задания</b>Прочитай «Ереже» и «Мәтін», потом «Тапсырма»: тема засчитается, когда всё верно.';
+    }
+    var mins = TOPIC_MINUTES[t] ? "~" + TOPIC_MINUTES[t] + " мин" : "";
+    var day = new Date().toLocaleDateString("ru-RU", {weekday:"long"});
+
+    // Повторить: слова Сөздік, у которых подошёл срок, и темы с ошибками.
+    var due = vocabDueNow(), weak = [];
+    TOPICS.forEach(function(id){
+      var x = p[id];
+      if(x && typeof x === "object" && typeof x.pct === "number" && !(x.pct >= 100 && x.done) && id !== t) weak.push({ id:id, pct:x.pct });
+    });
+    weak.sort(function(a, b){ return a.pct - b.pct; });
+    var rep = '<div class="tcard rep"><span class="lab">Повторить сегодня</span>';
+    if(due){
+      rep += '<h2 class="plain">' + due + ' ' + plural(due, "слово ждёт", "слова ждут", "слов ждут") + ' повторения</h2>' +
+        '<p>Слова из Сөздік вперемешку по темам. Лучше в начале занятия, пока голова свежая.</p>';
+    } else if(!weak.length){
+      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Слова вернутся, когда подойдёт срок. Начать тренажёр можно в любой момент.</p>';
+    } else {
+      rep += '<h2 class="plain">Стоит повторить ' + weak.length + ' ' + plural(weak.length, "тему", "темы", "тем") + '</h2><p>Там, где в заданиях были ошибки.</p>';
+    }
+    if(weak.length && due) rep += '<p>Ещё стоит повторить темы с ошибками:</p>';
+    if(weak.length){
+      rep += '<div class="wlist">' + weak.slice(0, 3).map(function(w){
+        var wr = topicRow(w.id), wi = wr ? homeRowInfo(wr) : { num:"", title:w.id };
+        return '<button type="button" class="tlink" data-open="' + w.id + '">' + escapeHtml((wi.num ? wi.num + " " : "") + wi.title) + ' <small>· ' + w.pct + '% верных</small></button>';
+      }).join("") + '</div>';
+    }
+    rep += '<div class="go"><button type="button" class="btn btn-line" data-open="vocab">' + (due ? "Начать повторение" : "Открыть Сөздік") + '</button>' + (due ? '<span class="mins">~5 мин</span>' : '') + '</div></div>';
+
+    // Ближайший финиш — конец блока, в котором стоит тема дня.
+    var k = blockOfTopic(t), fin = "";
+    if(k){
+      var b = BLOCKS[k], bi = BLOCK_KEYS.indexOf(k);
+      var left = b.topics.filter(function(x){ return !isDone(p[x]); });
+      var steps = b.topics.map(function(x){
+        var xr = topicRow(x);
+        return '<span class="fstep' + (isDone(p[x]) ? ' on' : '') + '">' + escapeHtml(xr ? homeRowInfo(xr).num : x) + '</span>';
+      }).join("");
+      var soon = b.planned - b.topics.length;
+      fin = '<div class="finish"><span class="fi">' + svgIcon("flag") + '</span><div><b>Ближайший финиш — блок ' + bi + ' · ' + b.label + '</b><span class="ft">' +
+        (left.length ? "Осталось " + left.length + " " + plural(left.length, "тема", "темы", "тем") + " из " + b.topics.length + " открытых"
+                     : "Все открытые темы блока пройдены") +
+        (soon > 0 ? ", ещё " + soon + " " + plural(soon, "готовится", "готовятся", "готовятся") : "") + '.</span></div>' +
+        '<div class="fsteps">' + steps + '</div></div>';
+    }
+
+    wrap.innerHTML = '<div class="today-eyebrow">Сегодня · ' + escapeHtml(day) + '</div>' +
+      '<h1>Сәлем! Продолжим с <span class="kk">' + escapeHtml((r.num ? r.num + " " : "") + r.title) + '</span></h1>' +
+      '<p class="today-sub">Занятие на 30–40 минут: повторение слов → одна тема → сцена в Сөйлесу.</p>' +
+      '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2>' + (r.num ? '<span class="n">' + escapeHtml(r.num) + '</span>' : '') +
+      escapeHtml(r.title) + '</h2>' + (r.ru ? '<p class="ru">' + escapeHtml(r.ru) + '</p>' : '') +
+      '<div class="step">' + step + '</div><div class="go"><button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>' +
+      (mins ? '<span class="mins">' + mins + '</span>' : '') + '</div></div>' + rep + '</div>' + fin;
+  }
+
+  /* ---------- хлебная крошка и точка «пройдено» на вкладке ---------- */
+  function renderCrumbs(){
+    document.querySelectorAll(".topic-screen[data-topic]").forEach(function(s){
+      var bar = s.querySelector(":scope > .topic-topbar");
+      var id = s.dataset.topic, k = blockOfTopic(id);
+      if(!bar || !k) return;
+      var c = bar.querySelector(".crumb");
+      if(!c){ c = document.createElement("div"); c.className = "crumb"; bar.appendChild(c); }
+      var b = BLOCKS[k];
+      c.innerHTML = '<b>Блок ' + BLOCK_KEYS.indexOf(k) + ' · ' + b.label + '</b> · тема ' + (b.topics.indexOf(id) + 1) + ' из ' + b.planned;
+    });
+  }
+  function renderTabDots(p){
+    document.querySelectorAll(".topic-screen[data-topic]").forEach(function(s){
+      var btn = s.querySelector('.subnav-btn[data-pane="quiz"]');
+      if(!btn) return;
+      var ok = isDone(p[s.dataset.topic]), dot = btn.querySelector(".tdot");
+      if(ok && !dot){ dot = document.createElement("span"); dot.className = "tdot laptop-only"; dot.title = "пройдено"; btn.appendChild(dot); }
+      else if(!ok && dot) dot.remove();
+    });
+  }
+
+  /* ---------- колонка справа (≥1280) ----------
+     КОПИЯ наборов слов темы: оригиналы остаются на месте, из них собираются
+     Сөздік и тап-перевод (seedVocabFromWordsets). Колонка — общий контейнер
+     экрана: в K3 в неё же ляжет шпаргалка (класс .cheat-on прячет слова),
+     поэтому при перестройке меняется только .wc-words, а не вся колонка. */
+  function buildWordsCol(screen){
+    if(!screen || !screen.dataset.topic || !isLaptop()) return;
+    var html = "", total = 0;
+    screen.querySelectorAll(".wordset").forEach(function(ws){
+      var blk = ws.closest(".reading-block"), lab = blk && blk.querySelector(".text-label");
+      var rows = "", cnt = 0;
+      ws.querySelectorAll(":scope > div").forEach(function(row){
+        var w = row.querySelector(".w"), t = row.querySelector(".t");
+        if(!w) return;
+        var word = w.textContent.replace(/\s+/g, " ").trim(), cls = w.classList.contains("zh") ? " zh" : (w.classList.contains("zi") ? " zi" : "");
+        cnt++;
+        rows += '<div class="wrow">' + sayBtn(word) + '<span class="wd' + cls + '">' + escapeHtml(word) + '</span>' +
+          '<span class="wt">' + (t ? escapeHtml(t.textContent.replace(/^\s*[—-]\s*/, "").trim()) : "") + '</span></div>';
+      });
+      if(!cnt) return;
+      total += cnt;
+      html += '<div class="wbox"><h3><span>' + escapeHtml(lab ? lab.textContent.replace(/\s+/g, " ").trim() : "Слова") + '</span><span>' + cnt + '</span></h3>' + rows + '</div>';
+    });
+    var col = screen.querySelector(":scope > .words-col");
+    if(!html){
+      if(col){ var w0 = col.querySelector(".wc-words"); if(w0) w0.innerHTML = ""; }
+      if(!col || !col.querySelector(".cheat-panel")) screen.classList.remove("has-words");
+      return;
+    }
+    if(!col){
+      col = document.createElement("aside");
+      col.className = "words-col";
+      col.setAttribute("aria-label", "Слова темы");
+      col.innerHTML = '<div class="wc-words"></div><div class="words-hidden"></div>';
+      screen.insertBefore(col, screen.firstChild);
+    }
+    col.querySelector(".wc-words").innerHTML = html;
+    col.querySelector(".words-hidden").innerHTML = '<b>Слова · ' + total + ' ' + plural(total, "слово скрыто", "слова скрыты", "слов скрыто") + '</b>' +
+      'Пока идут задания, слова не подсматриваются — так вспоминаешь, а не узнаёшь.' +
+      '<br><button type="button" data-wc="show">Показать слова</button>';
+    screen.classList.add("has-words");
+    syncWords(screen);
+  }
+  // На вкладке заданий слова свёрнуты: словарь рядом с заданием превращает
+  // вспоминание в узнавание. «Показать слова» открывает до смены вкладки.
+  function syncWords(screen){
+    if(!screen || !screen.dataset.topic) return;
+    var hide = !!screen.querySelector(".pane-quiz.active");
+    screen.classList.toggle("words-off", hide && screen.dataset.wordsShown !== "1");
+  }
+
+  function renderLaptop(){
+    if(!isLaptop()) return;
+    renderSide();
+    renderToday();
+    renderTabDots(loadProgress());
+    var a = document.querySelector(".topic-screen.active");
+    if(a) buildWordsCol(a);
+  }
+
+  function initLaptop(){
+    var side = document.createElement("aside");
+    side.className = "side"; side.id = "side";
+    side.setAttribute("aria-label", "Разделы курса");
+    document.body.insertBefore(side, document.body.firstChild);
+    side.addEventListener("click", function(e){
+      var act = e.target.closest("[data-sideact]");
+      if(act){
+        var a = act.dataset.sideact;
+        if(a === "toggle") toggleSide();
+        else if(a === "home") goHome();
+        else if(a === "font"){ document.getElementById("fontToggle").click(); renderSide(); }
+        else if(a === "theme"){ document.getElementById("themeToggle").click(); renderSide(); }
+        else if(a === "install") document.getElementById("installBtn").click();
+        else if(a === "reset") document.getElementById("resetBtn").click();
+        return;
+      }
+      var hd = e.target.closest("[data-sideblk]");
+      if(hd){
+        var k = hd.dataset.sideblk;
+        if(sideMin){
+          sideMin = false;
+          try{ localStorage.setItem(SIDE_KEY, "full"); }catch(er){}
+          sideOpen[k] = true;
+        } else sideOpen[k] = !(sideOpen[k] === true);
+        renderSide();
+      }
+    });
+    document.body.classList.toggle("side-min", sideMin);
+
+    // «Сегодня» — первым в шапке главной (на телефоне скрыто).
+    var hm = document.querySelector("#home .hero-main");
+    var tw = document.createElement("section");
+    tw.className = "today-wrap"; tw.id = "todayWrap"; tw.setAttribute("aria-label", "Сегодня");
+    hm.insertBefore(tw, hm.firstChild);
+
+    // Подсказка клавиш у «Проверить».
+    document.querySelectorAll(".pane-quiz .quiz-actions").forEach(function(q){
+      var n = document.createElement("span");
+      n.className = "kbd-note laptop-only";
+      n.innerHTML = "<kbd>Tab</kbd> следующее поле · <kbd>Enter</kbd> проверить";
+      q.appendChild(n);
+    });
+    renderCrumbs();
+
+    document.addEventListener("click", function(e){
+      var sh = e.target.closest('[data-wc="show"]');
+      if(!sh) return;
+      var s = sh.closest(".topic-screen");
+      s.dataset.wordsShown = "1";
+      syncWords(s);
+    });
+
+    document.addEventListener("keydown", function(e){
+      if(!isLaptop()) return;
+      if(e.ctrlKey && (e.code === "Backslash" || e.key === "\\")){ e.preventDefault(); toggleSide(); return; }
+      if((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey){
+        var tg = e.target;
+        if(tg && tg.closest && tg.closest("input, textarea, select, [contenteditable]")) return;
+        var scr = document.querySelector(".topic-screen.active");
+        if(!scr) return;
+        var tabs = Array.prototype.slice.call(scr.querySelectorAll(".subnav-btn"));
+        if(tabs.length < 2) return;
+        var i = tabs.findIndex(function(b){ return b.classList.contains("active"); });
+        var nx = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        e.preventDefault();
+        goPane(scr, nx.dataset.pane);
+        if(tg && tg.classList && tg.classList.contains("subnav-btn")) nx.focus();
+      }
+    });
+    var onMq = function(){ renderLaptop(); };
+    if(mqLap.addEventListener) mqLap.addEventListener("change", onMq); else if(mqLap.addListener) mqLap.addListener(onMq);
+  }
+
   /* ================= СТАРТ ================= */
 
   (function init(){
@@ -11057,6 +11640,7 @@
     initKkKeys();
     initInstall();
     initInappTip();
+    initLaptop();
     renderTotalTime();
     renderVocabDueBadge();
     renderProgress();
