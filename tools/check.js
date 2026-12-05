@@ -312,6 +312,20 @@ function checkPhrases() {
   if (!problems) ok(`${builds} сборок, у каждой смысл по-русски${skipped ? ` · ${skipped} не по длине` : ''}`);
 }
 
+/* ============ 8. версия (K2b) ============ */
+
+// Плашка «Обновить» срабатывает, когда version.json на сервере не равен
+// APP_VERSION запущенной страницы. Забытый штамп — и ученик либо не узнает о
+// новой версии, либо будет видеть плашку вечно. Штамп ставит хук pre-commit
+// (git config core.hooksPath tools/hooks) или руками: node tools/stamp-version.js
+function checkVersion() {
+  head('8. Версия');
+  const sv = require('./stamp-version.js');
+  const p = sv.problems(sv.read());
+  if (p.length) { p.forEach(bad); console.log('       поправить: node tools/stamp-version.js'); }
+  else ok('version.json, APP_VERSION и VERSION в sw.js сходятся');
+}
+
 /* ============ ============ */
 
 console.log('Проверка index.html');
@@ -322,6 +336,7 @@ checkQuizData();
 checkCheats();
 checkDialogues();
 checkPhrases();
+checkVersion();
 
 console.log('');
 if (failed) {

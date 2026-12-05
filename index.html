@@ -900,7 +900,23 @@
      её вид. Цвета — только токены K1: панель на тон темнее канвы через
      color-mix, текущая строка — тинт акцента.
      ===================================================================== */
-  .side, .crumb, .today-wrap, .words-col, .laptop-only{display:none;}
+  .side, .crumb, .today-wrap, .words-col, .laptop-only, .side-resize, .words-resize, .color-pop{display:none;}
+  /* K2b · версия и плашка «Обновить» — на телефоне тоже. Плашка тёмная в обеих
+     темах (--ink-fixed не переворачивается), узкая, у нижнего края; пока она
+     видна, у body запас снизу. */
+  .app-meta{font-size:0.85rem; color:var(--muted); margin:18px 0 6px;}
+  .app-meta button{background:none; border:none; padding:0; margin-left:4px; color:var(--negiz-ink); font:inherit; font-weight:600;
+    text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .upd-bar{position:fixed; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:420px; z-index:60;
+    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:var(--r-lg);
+    background:var(--ink-fixed); color:#fff; border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 16px rgba(0,0,0,.28);
+    font-family:var(--font-ru); font-size:0.84rem;}
+  .upd-bar[hidden]{display:none;}
+  .upd-bar span{flex:1; min-width:0;}
+  .upd-bar button{font-family:var(--font-ru); cursor:pointer;}
+  .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:var(--r-sm); padding:7px 14px; font-size:0.84rem; font-weight:700;}
+  .upd-bar .upd-x{background:none; border:none; color:#fff; opacity:.75; font-size:1.2rem; line-height:1; padding:4px 8px;}
+  body.has-update{padding-bottom:72px;}
   @media (min-width:1024px){
     :root{--side-w:272px; --side-rail:64px; --words-w:288px; --read-w:680px; --z5-gap:32px;}
     body{--side-bg:color-mix(in srgb, var(--bg) 94%, var(--ink)); --side-current:var(--negiz-tint);
@@ -973,6 +989,34 @@
       border:1.5px solid var(--line-strong); background:var(--card); color:var(--muted); cursor:pointer;}
     .spill:hover{color:var(--ink);}
     .side-reset{background:none; border:none; color:var(--muted); font-family:var(--font-ru); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:6px 4px;}
+    .spill .ic{width:15px; height:15px;}
+    .spill.icon{padding:6px 9px;}
+    .side-meta{display:block; flex-basis:100%; margin-top:4px; font-size:0.68rem; line-height:1.5; color:var(--muted);}
+    .side-meta a{color:inherit; text-decoration:underline; text-underline-offset:2px;}
+    body.side-min .side-meta{display:none;}
+    /* K2b · ручки ширины: тянуть мышью, ←/→ с клавиатуры по 16px, двойной щелчок — сброс */
+    .side-resize{display:block; position:fixed; top:0; bottom:0; left:calc(var(--side-w) - 4px); width:8px; z-index:21; cursor:col-resize; touch-action:none;}
+    .side-resize::after, .words-resize::after{content:""; position:absolute; top:0; bottom:0; left:3px; width:2px; background:transparent; transition:background .15s;}
+    .side-resize:hover::after, .side-resize:focus-visible::after, .words-resize:hover::after, .words-resize:focus-visible::after,
+    body.side-dragging .side-resize::after, body.side-dragging .words-resize::after{background:var(--negiz);}
+    .side-resize:focus-visible, .words-resize:focus-visible{outline:none;}
+    body.side-min .side-resize{display:none;}
+    .words-resize{position:fixed; width:8px; z-index:21; cursor:col-resize; touch-action:none;}
+    .words-resize.show{display:block;}
+    body.side-dragging{cursor:col-resize; user-select:none;}
+    /* K2b · свои цвета панели и фона */
+    .color-pop{display:block; position:fixed; bottom:16px; z-index:40; width:240px; background:var(--card); color:var(--ink); border:1px solid var(--line);
+      border-radius:var(--r-md); padding:12px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.2); font-family:var(--font-ru); font-size:0.82rem;}
+    .color-pop b{display:block; margin-bottom:2px;}
+    .color-pop small{display:block; color:var(--muted); margin-bottom:10px;}
+    .color-pop label{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0;}
+    .color-pop input[type=color]{width:46px; height:28px; padding:0; border:1.5px solid var(--line-strong); border-radius:6px; background:none; cursor:pointer;}
+    .color-pop button{margin-top:6px; background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; padding:2px 0;}
+    /* Список тем на главной живёт в левой панели — второй раз в центре он только шумит. */
+    #home .sec-block, #home .reset-row{display:none !important;}
+    /* Без блоков Құралдар остаётся один: во всю ширину, строки в две колонки. */
+    #home .home-grid .sec-quraldar{float:none; width:auto;}
+    #home .sec-quraldar .topic-list{display:grid; grid-template-columns:1fr 1fr; column-gap:16px;}
     /* рейка (панель свёрнута) */
     .rail-cur{display:none; margin:8px auto 4px; font-family:var(--font-lat); font-weight:800; font-size:0.72rem; background:var(--side-current);
       border-radius:var(--r-sm); padding:4px 0; width:44px; text-align:center;}
@@ -1022,9 +1066,15 @@
     .today-wrap{display:block; margin:0 0 8px;}
     #home.home-today.active{display:block; max-width:calc(980px + 2*var(--z5-gap)); padding:30px var(--z5-gap) 0;}
     #home.home-today .hero-main > :not(.today-wrap):not(.about-link),
-    #home.home-today .hero-demo,
     #home.home-today .hero-rest > :not(.level-meter),
-    #home.home-today main > :not(.reset-row):not(.site-foot){display:none !important;}
+    #home.home-today main > :not(.site-foot){display:none !important;}
+    /* Порядок как в португальском: «Сегодня» → финиш → «О приложении» →
+       прогресс по блокам. Живое демо — ниже, чтобы не пропало. */
+    #home.home-today.active{display:flex; flex-direction:column; align-items:stretch;}
+    .tcard .stage-steps{margin-top:8px;}
+    #home.home-today .hero-rest{order:1;}
+    #home.home-today .hero-demo{order:2; position:static; max-width:520px; margin:28px 0 0;}
+    #home.home-today main{order:3;}
     #home.home-today main{padding:0 0 60px;}
     #home.home-today .hero-main{padding:0;}
     .today-eyebrow{font-family:var(--font-lat); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--negiz-ink);}
@@ -1267,7 +1317,15 @@
   <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
 </svg>
+
+<script>
+/* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
+   Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
+var APP_VERSION = "2026-12-05.2";
+</script>
 
 <script>
 /* Переезд с stanislavsidorovich.github.io/Kazakh-grammar/. Прогресс в
@@ -1789,6 +1847,7 @@
     <div class="tip">Курс растёт по одной теме за раз. Блоки «Негіз», «Септік» и «Етістік» открыты целиком, блок «Кеңейту» идёт: условие, желание, послелоги, прилагательные, наречия, числительные, время и даты уже есть, дальше будут словообразование, залоги и сложное предложение. Оставшиеся темы видны на главной серым — так понятно, куда курс идёт.</div>
     <p><b>Про звук.</b> Слова, диалоги, тексты и фразы озвучены синтезатором речи, а не живым диктором: ударение и интонация в целом верные, но конец короткого слова иногда звучит смазанно. Кнопка «Медленнее» замедляет звук без искажения голоса. Озвучка сделана движком <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener" class="ext-link">Piper</a> на модели, обученной на корпусе KazakhTTS/KazakhTTS2 — <a href="https://issai.nu.edu.kz/" target="_blank" rel="noopener" class="ext-link">ISSAI, Назарбаев Университет</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="ext-link">CC BY 4.0</a>.</p>
     <p><b>Нашли ошибку?</b> Формы сверены по справочникам, но в живом употреблении неточности возможны. Если заметили неверную форму, странный перевод или неестественную фразу, напишите в <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBRBKa81acWmem4iMoIeGW-CkZ5JJYND2fP3l8BmG3RnTFpA/viewform" target="_blank" rel="noopener" class="ext-link">форму отзыва</a> (пара минут, без регистрации), в <a href="https://github.com/zhalgau/zhalgau.github.io/issues" target="_blank" rel="noopener" class="ext-link">GitHub Issues</a> или автору в <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener" class="ext-link">LinkedIn</a>. Исходный код открыт.</p>
+    <p class="app-meta">Версия <span class="app-ver"></span> · <button type="button" id="updCheck">Проверить обновления</button><span class="upd-status" id="updStatus" role="status"></span></p>
     <p style="font-size:0.82rem; color:var(--muted); margin-top:20px;">Сделано <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener" class="ext-link">Stanislav Sidorovich</a> · Алматы · <span style="font-family:var(--font-lat)">2026</span></p>
   </div>
 </div>
@@ -11667,11 +11726,16 @@
 
     var dark = document.body.classList.contains("dark");
     var inst = document.getElementById("installBtn");
+    var slow = audioSlow();
     h += '<div class="side-foot">' +
       '<button type="button" class="spill" data-sideact="font" title="Размер шрифта">' + escapeHtml(document.getElementById("fontToggle").textContent) + '</button>' +
-      '<button type="button" class="spill keep" data-sideact="theme" title="' + (dark ? "Светлая тема" : "Тёмная тема") + '" aria-label="' + (dark ? "Светлая тема" : "Тёмная тема") + '">' + svgIcon(dark ? "sun" : "moon") + '</button>' +
+      '<button type="button" class="spill" data-sideact="speed" aria-pressed="' + slow + '" title="Скорость звука: ' + (slow ? "медленнее (0.75×) — нажми для обычной" : "обычная — нажми, чтобы медленнее") + '">' + svgIcon("volume") + (slow ? "75%" : "100%") + '</button>' +
+      '<button type="button" class="spill keep icon" data-sideact="colors" title="Цвета панели и фона" aria-label="Цвета панели и фона">' + svgIcon("palette") + '</button>' +
+      '<button type="button" class="spill keep icon" data-sideact="theme" title="' + (dark ? "Светлая тема" : "Тёмная тема") + '" aria-label="' + (dark ? "Светлая тема" : "Тёмная тема") + '">' + svgIcon(dark ? "sun" : "moon") + '</button>' +
       (inst && !inst.hidden ? '<button type="button" class="spill" data-sideact="install">⤓ Установить</button>' : '') +
-      '<button type="button" class="side-reset" data-sideact="reset">Сбросить прогресс</button></div>';
+      '<button type="button" class="side-reset" data-sideact="reset">Сбросить прогресс</button>' +
+      '<div class="side-meta">Версия ' + escapeHtml(APP_VERSION) + '<br>Создано: ' +
+      '<a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></div></div>';
     side.innerHTML = h;
     side.scrollTop = keep;
     document.body.classList.toggle("side-min", sideMin);
@@ -11713,18 +11777,29 @@
     home.classList.toggle("home-today", !!t);
     if(!t){ wrap.innerHTML = ""; return; }
     var row = topicRow(t), r = row ? homeRowInfo(row) : { num:"", title:t, ru:"" };
-    var v = p[t], step, stg = topicStage(t, p), dlgBtn = "";
+    var v = p[t], step, stg = topicStage(t, p), dlgBtn = "", mainBtn = "";
+    // Главная кнопка — следующий шаг ступени, как в португальском: на «Узнаю»
+    // это диалог, а не «Открыть тему» (тему можно открыть второй кнопкой).
+    var openBtn = '<button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>';
     if(stg >= 2){
       step = '<b>Тема пройдена · ступень «' + STAGE_NAMES[stg] + '»</b>' + (stg < 3 ? 'Следующая ступень — «Пишу»: сыграй диалог ещё раз и напиши все свои реплики сам.' : 'Все три ступени пройдены. Можно перечитать тексты или идти дальше.');
+      if(stg < 3){
+        mainBtn = '<button type="button" class="btn btn-go" data-dlg="' + t + '">Написать самому →</button>';
+        dlgBtn = '<button type="button" class="btn btn-line" data-open="' + t + '">Открыть тему</button>';
+      }
     } else if(stg === 1){
-      step = '<b>Задания решены · ступень «Узнаю»</b>Чтобы тема засчиталась, сыграй диалог на вкладке «Мәтін» — кнопка «Участвовать». Банк слов можно.';
-      dlgBtn = '<button type="button" class="btn btn-line" data-dlg="' + t + '">К диалогу →</button>';
+      step = '<b>Следующий шаг — диалог</b>Задания решены. Чтобы тема засчиталась, сыграй диалог: свои реплики пишешь сам, «Не помню» даёт банк слов.';
+      mainBtn = '<button type="button" class="btn btn-go" data-dlg="' + t + '">Участвовать в диалоге →</button>';
+      dlgBtn = '<button type="button" class="btn btn-line" data-open="' + t + '">Открыть тему</button>';
     } else if(v && typeof v === "object" && typeof v.pct === "number"){
       step = '<b>Задания решены на ' + v.pct + '%</b>Вернись на вкладку «Тапсырма» и исправь ошибки — тема засчитается, когда всё верно.';
     } else {
       step = '<b>Следующий шаг — правило, тексты, задания</b>Прочитай «Ереже» и «Мәтін», потом «Тапсырма»: тема засчитается, когда всё верно.';
     }
-    var mins = TOPIC_MINUTES[t] ? "~" + TOPIC_MINUTES[t] + " мин" : "";
+    var mins = mainBtn ? "~8 мин" : (TOPIC_MINUTES[t] ? "~" + TOPIC_MINUTES[t] + " мин" : "");
+    var pills = '<div class="stage-steps">';
+    for(var sk = 1; sk <= 3; sk++) pills += '<span class="stage-step' + (stg >= sk ? ' on' : '') + '">' + (stg >= sk ? '✓ ' : '') + STAGE_NAMES[sk] + '</span>';
+    pills += '</div>';
     var day = new Date().toLocaleDateString("ru-RU", {weekday:"long"});
 
     // Повторить: слова Сөздік, у которых подошёл срок, и темы с ошибками.
@@ -11763,14 +11838,15 @@
     if(k){
       var b = BLOCKS[k], bi = BLOCK_KEYS.indexOf(k);
       var left = b.topics.filter(function(x){ return !isPassed(x, p); });
+      var leftNums = left.map(function(x){ var xr = topicRow(x); return xr ? homeRowInfo(xr).num : x; });
       var steps = b.topics.map(function(x){
         var xr = topicRow(x);
         return '<span class="fstep' + (isPassed(x, p) ? ' on' : '') + '">' + escapeHtml(xr ? homeRowInfo(xr).num : x) + '</span>';
       }).join("");
       var soon = b.planned - b.topics.length;
       fin = '<div class="finish"><span class="fi">' + svgIcon("flag") + '</span><div><b>Ближайший финиш — блок ' + bi + ' · ' + b.label + '</b><span class="ft">' +
-        (left.length ? "Осталось " + left.length + " " + plural(left.length, "тема", "темы", "тем") + " из " + b.topics.length + " открытых"
-                     : "Все открытые темы блока пройдены") +
+        (left.length ? "Осталось довести до «Собираю»: " + (left.length <= 5 ? leftNums.join(", ") : left.length + " " + plural(left.length, "тему", "темы", "тем") + " из " + b.topics.length + " открытых")
+                     : "Все открытые темы блока на «Собираю»") +
         (soon > 0 ? ", ещё " + soon + " " + plural(soon, "готовится", "готовятся", "готовятся") : "") + '.</span></div>' +
         '<div class="fsteps">' + steps + '</div></div>';
     }
@@ -11779,8 +11855,8 @@
       '<h1>Сәлем! Продолжим с <span class="kk">' + escapeHtml((r.num ? r.num + " " : "") + r.title) + '</span></h1>' +
       '<p class="today-sub">Занятие на 30–40 минут: повторение фраз → одна тема → сцена в Сөйлесу.</p>' +
       '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2>' + (r.num ? '<span class="n">' + escapeHtml(r.num) + '</span>' : '') +
-      escapeHtml(r.title) + '</h2>' + (r.ru ? '<p class="ru">' + escapeHtml(r.ru) + '</p>' : '') +
-      '<div class="step">' + step + '</div><div class="go"><button type="button" class="btn btn-go" data-open="' + t + '">Открыть тему →</button>' + dlgBtn +
+      escapeHtml(r.title) + '</h2>' + (r.ru ? '<p class="ru">' + escapeHtml(r.ru) + '</p>' : '') + pills +
+      '<div class="step">' + step + '</div><div class="go">' + (mainBtn || openBtn) + dlgBtn +
       (mins ? '<span class="mins">' + mins + '</span>' : '') + '</div></div>' + rep + '</div>' + fin;
   }
 
@@ -11866,6 +11942,185 @@
     if(a) buildWordsCol(a);
   }
 
+  /* ---------- K2b: свои цвета панели и фона ----------
+     --side-bg и --bg, отдельно для светлой и тёмной темы — светлый фон в
+     тёмной теме съел бы текст. Ставятся на body инлайном: правило
+     body.dark{--bg:…} иначе перебило бы. Только на ноутбуке. */
+  var COLORS_KEY = "kkColorsV1";
+  function loadColors(){
+    try{ return JSON.parse(localStorage.getItem(COLORS_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function themeKey(){ return document.body.classList.contains("dark") ? "dark" : "light"; }
+  function applyColors(){
+    var c = isLaptop() ? (loadColors()[themeKey()] || {}) : {};
+    var st = document.body.style;
+    if(c.bg) st.setProperty("--bg", c.bg); else st.removeProperty("--bg");
+    if(c.side) st.setProperty("--side-bg", c.side); else st.removeProperty("--side-bg");
+  }
+  // --side-bg у «Жалғау» — color-mix от канвы, поэтому значение для поля
+  // берём из готового цвета элемента (rgb или color(srgb …)), а не из переменной.
+  function colorHex(c){
+    var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(c), f = 1;
+    if(!m){ m = /color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/.exec(c); f = 255; }
+    if(!m) return null;
+    return "#" + [1, 2, 3].map(function(i){ return ("0" + Math.max(0, Math.min(255, Math.round(parseFloat(m[i]) * f))).toString(16)).slice(-2); }).join("");
+  }
+  function toggleColorPop(){
+    var ex = document.getElementById("colorPop");
+    if(ex){ ex.remove(); return; }
+    var pop = document.createElement("div");
+    pop.id = "colorPop"; pop.className = "color-pop";
+    pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Цвета панели и фона");
+    var dark = themeKey() === "dark";
+    pop.innerHTML = '<b>Цвета</b><small>' + (dark ? "для тёмной темы" : "для светлой темы") + ' · у каждой темы свои</small>' +
+      '<label>Левая панель<input type="color" data-ck="side"></label>' +
+      '<label>Фон страницы<input type="color" data-ck="bg"></label>' +
+      '<button type="button" data-ck="reset">Сбросить</button>';
+    function fill(){
+      pop.querySelector('[data-ck="side"]').value = colorHex(getComputedStyle(document.getElementById("side")).backgroundColor) || (dark ? "#0d1015" : "#e9e8e4");
+      pop.querySelector('[data-ck="bg"]').value = colorHex(getComputedStyle(document.body).backgroundColor) || (dark ? "#11161c" : "#f6f5f1");
+    }
+    fill();
+    pop.addEventListener("input", function(e){
+      var k = e.target.dataset.ck;
+      if(k !== "side" && k !== "bg") return;
+      var all = loadColors(), t = themeKey();
+      all[t] = all[t] || {};
+      all[t][k] = e.target.value;
+      try{ localStorage.setItem(COLORS_KEY, JSON.stringify(all)); }catch(er){}
+      applyColors();
+    });
+    pop.addEventListener("click", function(e){
+      if(e.target.dataset.ck !== "reset") return;
+      var all = loadColors(); delete all[themeKey()];
+      try{ localStorage.setItem(COLORS_KEY, JSON.stringify(all)); }catch(er){}
+      applyColors(); fill();
+    });
+    pop.style.left = (document.getElementById("side").offsetWidth + 10) + "px";
+    document.body.appendChild(pop);
+  }
+
+  // Скорость звука пилюлей в подвале — тот же ключ kkAudioSlowV1, что и у
+  // кнопки «Медленнее» в плеере.
+  function toggleAudioSpeed(){
+    var on = !audioSlow();
+    try{ localStorage.setItem(AUDIO_SLOW_KEY, on ? "1" : "0"); }catch(err){}
+    document.querySelectorAll(".audio-slow").forEach(function(x){ x.setAttribute("aria-pressed", on); });
+    if(audioEl) audioEl.playbackRate = on ? 0.75 : 1;
+    renderSide();
+  }
+
+  /* ---------- K2b: ширина колонки слов (≥1280) ----------
+     Колонка приколота к правому краю окна (fixed), двигается только её левая
+     граница; ручка одна, fixed, ставится по getBoundingClientRect колонки. */
+  function initWordsResize(){
+    var KEY = "kkWordsWV1", DEF = 288;
+    var h = document.createElement("div");
+    h.className = "words-resize"; h.tabIndex = 0;
+    h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
+    h.setAttribute("aria-label", "Ширина колонки слов");
+    h.title = "Ширина колонки: тянуть мышью, ←/→, двойной щелчок — как было";
+    document.body.appendChild(h);
+    function colEl(){ return document.querySelector(".topic-screen.active.has-words > .words-col"); }
+    function curW(){ return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--words-w"), 10) || DEF; }
+    function maxW(){
+      var sideW = document.getElementById("side").offsetWidth;
+      return Math.max(DEF, Math.min(520, window.innerWidth - sideW - 680 - 100));
+    }
+    function place(){
+      var col = colEl();
+      if(!col || !isLaptop() || window.innerWidth < 1280 || !col.getClientRects().length){ h.classList.remove("show"); return; }
+      var r = col.getBoundingClientRect(), top = Math.max(r.top, 0);
+      h.style.left = (r.left - 6) + "px";
+      h.style.top = top + "px";
+      h.style.height = Math.max(0, Math.min(r.bottom, window.innerHeight) - top) + "px";
+      h.classList.add("show");
+    }
+    function setW(w, save){
+      w = Math.max(220, Math.min(maxW(), Math.round(w)));
+      document.documentElement.style.setProperty("--words-w", w + "px");
+      h.setAttribute("aria-valuenow", String(w));
+      if(save){ try{ localStorage.setItem(KEY, String(w)); }catch(e){} }
+      place();
+    }
+    try{ var sv = parseInt(localStorage.getItem(KEY), 10); if(sv) document.documentElement.style.setProperty("--words-w", sv + "px"); }catch(e){}
+    var drag = false;
+    h.addEventListener("pointerdown", function(e){
+      e.preventDefault(); h.setPointerCapture(e.pointerId);
+      drag = true; document.body.classList.add("side-dragging");
+    });
+    h.addEventListener("pointermove", function(e){
+      if(!drag) return;
+      var col = colEl(); if(!col) return;
+      setW(col.getBoundingClientRect().right - e.clientX, false);
+    });
+    function end(){
+      if(!drag) return;
+      drag = false; document.body.classList.remove("side-dragging");
+      setW(curW(), true);
+    }
+    h.addEventListener("pointerup", end);
+    h.addEventListener("pointercancel", end);
+    h.addEventListener("dblclick", function(){ setW(DEF, true); });
+    h.addEventListener("keydown", function(e){
+      if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); e.stopPropagation();
+      setW(curW() + (e.key === "ArrowLeft" ? 16 : -16), true);
+    });
+    window.addEventListener("scroll", place, {passive:true});
+    window.addEventListener("resize", place);
+    document.addEventListener("click", function(){ setTimeout(place, 0); setTimeout(place, 350); });
+    setInterval(place, 500);
+  }
+
+  /* ---------- K2b: ширина левой панели ----------
+     От 200px до половины окна (не больше 520), запоминается в kkSideWV1. */
+  function initSideResize(side){
+    var KEY = "kkSideWV1", DEF = 272;
+    var handle = document.createElement("div");
+    handle.className = "side-resize"; handle.tabIndex = 0;
+    handle.setAttribute("role", "separator"); handle.setAttribute("aria-orientation", "vertical");
+    handle.setAttribute("aria-label", "Ширина панели");
+    handle.setAttribute("aria-valuemin", "200");
+    handle.title = "Ширина панели: тянуть мышью, ←/→, двойной щелчок — как было";
+    function wMax(){ return Math.max(240, Math.min(520, Math.floor(window.innerWidth / 2))); }
+    function curW(){ return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--side-w"), 10) || DEF; }
+    function setSideW(w, save){
+      w = Math.max(200, Math.min(wMax(), Math.round(w)));
+      document.documentElement.style.setProperty("--side-w", w + "px");
+      handle.setAttribute("aria-valuenow", String(w));
+      if(save){ try{ localStorage.setItem(KEY, String(w)); }catch(er){} }
+      return w;
+    }
+    document.body.insertBefore(handle, side.nextSibling);
+    var saved = 0;
+    try{ saved = parseInt(localStorage.getItem(KEY), 10) || 0; }catch(er){}
+    if(saved) setSideW(saved, false); else handle.setAttribute("aria-valuenow", String(DEF));
+    window.addEventListener("resize", function(){ if(saved || document.documentElement.style.getPropertyValue("--side-w")) setSideW(curW(), false); });
+    handle.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+      document.body.classList.add("side-dragging");
+    });
+    handle.addEventListener("pointermove", function(e){
+      if(!document.body.classList.contains("side-dragging")) return;
+      setSideW(e.clientX, false);
+    });
+    function endDrag(e){
+      if(!document.body.classList.contains("side-dragging")) return;
+      document.body.classList.remove("side-dragging");
+      saved = setSideW(e.clientX, true);
+    }
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("dblclick", function(){ saved = setSideW(DEF, true); });
+    handle.addEventListener("keydown", function(e){
+      if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); e.stopPropagation();
+      saved = setSideW(curW() + (e.key === "ArrowRight" ? 16 : -16), true);
+    });
+  }
+
   function initLaptop(){
     var side = document.createElement("aside");
     side.className = "side"; side.id = "side";
@@ -11880,6 +12135,8 @@
         else if(a === "font"){ document.getElementById("fontToggle").click(); renderSide(); }
         else if(a === "theme"){ document.getElementById("themeToggle").click(); renderSide(); }
         else if(a === "install") document.getElementById("installBtn").click();
+        else if(a === "speed") toggleAudioSpeed();
+        else if(a === "colors") toggleColorPop();
         else if(a === "reset") document.getElementById("resetBtn").click();
         return;
       }
@@ -11895,6 +12152,21 @@
       }
     });
     document.body.classList.toggle("side-min", sideMin);
+
+    // K2b: ручки ширины, свои цвета (на телефоне ручки скрыты CSS, цвета не ставятся).
+    initSideResize(side);
+    initWordsResize();
+    applyColors();
+    if(mqLap.addEventListener) mqLap.addEventListener("change", applyColors); else if(mqLap.addListener) mqLap.addListener(applyColors);
+    new MutationObserver(applyColors).observe(document.body, {attributes:true, attributeFilter:["class"]});
+    document.addEventListener("click", function(e){
+      var pop = document.getElementById("colorPop");
+      if(pop && !pop.contains(e.target) && !e.target.closest('[data-sideact="colors"]')) pop.remove();
+    });
+    document.addEventListener("keydown", function(e){
+      var pop = document.getElementById("colorPop");
+      if(pop && e.key === "Escape") pop.remove();
+    });
 
     // «Сегодня» — первым в шапке главной (на телефоне скрыто).
     var hm = document.querySelector("#home .hero-main");
@@ -13231,12 +13503,106 @@
 })();
 </script>
 
+<div class="upd-bar" id="updBar" role="status" hidden><span>Доступно обновление курса</span><button type="button" class="upd-go" id="updGo">Обновить</button><button type="button" class="upd-x" id="updX" aria-label="Закрыть">×</button></div>
+
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   });
 }
+
+/* ---------- версия и обновление (K2b, по образцу португальского курса) ----------
+   При запуске и при возврате на вкладку приложение спрашивает version.json
+   (no-store; sw.js его не кэширует). Версия на сервере другая — плашка.
+   «Обновить»: registration.update() → новый воркер ждёт → ему шлют
+   SKIP_WAITING → controllerchange → один reload. Сам воркер без нажатия не
+   активируется (в sw.js нет skipWaiting на install), поэтому посреди занятия
+   ничего не перезагружается. Версию пишет tools/stamp-version.js. */
+(function(){
+  var updating = false, updLast = 0;
+  document.querySelectorAll(".app-ver").forEach(function(e){ e.textContent = APP_VERSION; });
+  function showUpdBar(on){
+    var bar = document.getElementById("updBar");
+    if(!bar) return;
+    bar.hidden = !on;
+    document.body.classList.toggle("has-update", on);
+  }
+  function setUpdStatus(t){
+    var st = document.getElementById("updStatus");
+    if(st) st.textContent = t ? " · " + t : "";
+  }
+  // → "new" | "same" | "fail"
+  function checkUpdate(manual){
+    updLast = Date.now();
+    return fetch("version.json?_=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw 0;
+      return r.json();
+    }).then(function(j){
+      var sv = j && j.v;
+      if(!sv) return "fail";
+      if(sv === APP_VERSION){ showUpdBar(false); return "same"; }
+      var skipped = false;
+      try{ skipped = sessionStorage.getItem("kkUpdSkipV1") === sv; }catch(e){}
+      showUpdBar(manual || !skipped);
+      return "new";
+    }).catch(function(){ return "fail"; });
+  }
+  function hardReload(){
+    // reload() сам по себе может отдать документ из кэша — сначала просим
+    // сервер заново, чтобы в кэше браузера лежала свежая копия.
+    fetch(location.pathname, {cache:"reload"}).catch(function(){}).then(function(){ location.reload(); });
+  }
+  function doUpdate(){
+    if(updating) return;
+    updating = true;
+    var go = document.getElementById("updGo");
+    if(go) go.disabled = true;
+    var swc = navigator.serviceWorker, reloaded = false;
+    function reloadOnce(){ if(reloaded) return; reloaded = true; location.reload(); }
+    if(!swc || !swc.getRegistration){ hardReload(); return; }
+    swc.getRegistration().then(function(reg){
+      if(!reg){ hardReload(); return; }
+      // Страница меняется только по нашему controllerchange и только раз.
+      swc.addEventListener("controllerchange", reloadOnce);
+      setTimeout(function(){ if(!reloaded){ reloaded = true; hardReload(); } }, 8000);
+      function activate(w){ try{ w.postMessage("SKIP_WAITING"); }catch(e){ hardReload(); } }
+      function watch(w){
+        if(w.state === "installed"){ activate(w); return; }
+        w.addEventListener("statechange", function(){
+          if(w.state === "installed") activate(reg.waiting || w);
+          else if(w.state === "redundant" && !reloaded){ reloaded = true; hardReload(); }
+        });
+      }
+      reg.update().catch(function(){}).then(function(){
+        if(reg.waiting) activate(reg.waiting);
+        else if(reg.installing) watch(reg.installing);
+        else { reloaded = true; hardReload(); }   // воркер не менялся — хватит свежего документа
+      });
+    }).catch(hardReload);
+  }
+  document.getElementById("updGo").addEventListener("click", doUpdate);
+  document.getElementById("updX").addEventListener("click", function(){
+    showUpdBar(false);
+    fetch("version.json?_=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+      try{ sessionStorage.setItem("kkUpdSkipV1", j.v); }catch(e){}
+    }).catch(function(){});
+  });
+  var chk = document.getElementById("updCheck");
+  if(chk) chk.addEventListener("click", function(){
+    setUpdStatus("проверяю…");
+    checkUpdate(true).then(function(r){
+      if(r === "new") setUpdStatus("");
+      else if(r === "same") setUpdStatus("у вас последняя версия");
+      else setUpdStatus("не удалось проверить — нет сети?");
+    });
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && !updating && Date.now() - updLast > 30000) checkUpdate(false);
+  });
+  // Под file:// спрашивать нечего — там нет сервера.
+  if(location.protocol !== "file:") setTimeout(function(){ checkUpdate(false); }, 1200);
+})();
 </script>
 
 </body>
