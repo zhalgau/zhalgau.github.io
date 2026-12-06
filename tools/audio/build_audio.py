@@ -35,7 +35,10 @@ REVIEW = os.path.join(ROOT, "audio-sample", "review")
 # Айгүл или Данияром не звучали два одинаковых голоса.
 FEMALE, MALE, ROLE_F, ROLE_M = 2, 1, 3, 0
 SPEAKER = {
-    "Айгүл": FEMALE, "Данияр": MALE, "Мейрам": MALE,
+    "Айгүл": FEMALE, "Данияр": MALE, "Тимур": MALE, "Әсел": FEMALE,
+    # Тимур — MALE, а мужских голосов в модели два: его собеседники-мужчины
+    # (Мейрам, Нұрлан аға, попутчик) звучат ROLE_M.
+    "Мейрам": ROLE_M, "Нұрлан аға": ROLE_M, "Гүлнар апай": ROLE_F,
     "Сатушы": ROLE_F, "Көрші": ROLE_F, "Кеңсе": ROLE_F, "Даяшы": ROLE_F,
     "Жолаушы": ROLE_M, "Жүргізуші": ROLE_M,
     "Ана": ROLE_F,
