@@ -303,6 +303,151 @@ No text, no letters, no numbers, no signs, no logos.
 
 ---
 
+# Пятая и шестая пачки (с 06.12)
+
+Решено: пачки 5 и 6 делаются подряд, потом встраиваются все вместе с
+четвёртой (15 картинок за один заход). Правила те же, что выше: новый
+чат на карточку, в сценах с Тимуром — «TIMUR (27, adult, far left on
+the first sheet)». Сцены выбраны так, чтобы не зависеть от правок блока 3
+и «Сөйлесу» (партия 4) и не противоречить канону. Файлы листов героев
+теперь `cast-1.png`, `cast-2.png`, `cast-3.jpg`.
+
+## Пачка 5
+
+### 16. BUSSTOP — Тимур спрашивает дорогу (1.2)
+
+- **Файл:** `busstop.png`, 4:3.
+- **Приложить:** `cast-1.png`, `almaty-walk.jpg` (улица и стиль).
+
+```
+Use only TIMUR (27, adult, far left on the attached character sheet: short dark-brown hair, navy quilted jacket, backpack) exactly as on the sheet; the passer-by is a stranger. The street style is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red; mid-century storybook feel. Aspect ratio 4:3, landscape.
+
+An autumn afternoon on a wide tree-lined avenue in Almaty: a bus stop with a glass shelter and a city bus (plain turquoise-and-cream colours, blank destination panel) pulling in, golden poplars, the snowy mountains far behind the roofs, a glass-and-stone office building down the avenue. TIMUR stands at the stop holding his phone and looks a little lost. A friendly Kazakh passer-by (a man of about 35, light jacket, shoulder bag) points with his arm down the avenue and explains something, smiling.
+
+Only these two in the foreground. No text, no letters, no numbers, no route numbers, no signs, no logos.
+```
+
+### 17. HOME-MEIRAM — Мейрам показывает дом (0.7)
+
+- **Файл:** `home-meiram.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `qonaqta.png` (тот же дом).
+
+```
+Use the characters exactly as on the attached character sheets; the house is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+An autumn afternoon inside the neighbours' private house, in the hallway and living room seen from the doorway: a felt rug with ornament, a sofa with a woven blanket, a bookshelf, family photos in frames (only blurred soft shapes, no faces), a big window onto the garden with apple trees and red apples, a door standing open to the next room. MEIRAM (ochre hoodie) stands in the doorway of his room and waves TIMUR (27, adult, far left on the first sheet, navy jacket, taking off his shoes at the door) in with a welcoming gesture. AKTOS the grey striped cat sits on the sofa and watches the guest.
+
+Only Meiram, Timur and the cat. No text, no letters, no numbers.
+```
+
+### 18. DESK — стол Тимура (0.9)
+
+- **Файл:** `desk.png`, 4:3.
+- **Приложить:** `cast-1.png`.
+
+```
+Use only TIMUR (27, adult, far left on the attached sheet) exactly as on the sheet. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A small, tidy rented room in a Soviet five-storey apartment block, early evening. A wooden desk by the window; through the window the snowy mountains and golden poplars in the dusk. On the desk: a closed laptop, a paper textbook of Kazakh open with a pencil on it (the pages show only grey lines, no letters), a notebook with scribbles of simple shapes, a mug of tea, a small flowerpot with a green plant, a framed photo (blurred shapes, no faces). TIMUR (grey sweater) sits at the desk, chin on his hand, smiling at the plant. A felt rug on the floor, a single bed in the corner.
+
+No text, no letters, no numbers on the book pages or anywhere.
+```
+
+### 19. STATION — Айгүл едет поездом (1.6)
+
+- **Файл:** `station.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`.
+
+```
+Use AIGUL and DANIYAR (glasses) exactly as on the attached character sheets; the friend is a stranger. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A sunny winter morning on a railway platform in Almaty: a long blue-and-cream passenger train at the platform (no numbers, no logos), snowy mountains behind the station building, steam from the carriages. AIGUL (warm coat, scarf, small suitcase) and her friend from Turkestan (a smiling young woman, about 28, long dark braid, bright mustard coat, a backpack) stand by the open carriage door laughing together. DANIYAR stands a step back with his hands in his pockets and a smile, as if he came to see them off.
+
+Only these three in the foreground; a few tiny passengers far away. No text, no letters, no numbers, no signs.
+```
+
+### 20. RESTAURANT — приглашение в ресторан (0.11)
+
+- **Файл:** `restaurant.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `dlg-cafe.png` (стиль интерьера).
+
+```
+Use AIGUL and DANIYAR (glasses) exactly as on the attached character sheets; the interior style is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A quiet restaurant in Almaty on an autumn evening: warm lamps, wooden tables, felt ornaments on the wall, a big window with the city lights and mountains in the dusk. AIGUL and DANIYAR sit opposite each other at a table by the window. Between them a teapot, two tea bowls and a small plate of baursak. Daniyar holds a blank menu card, leans forward and says something a bit shyly; Aigul smiles, resting her chin on her hand.
+
+Only these two in the foreground; a waiter small in the background. No text, no letters, no numbers, no menus with writing (blank cards only).
+```
+
+## Пачка 6
+
+### 21. YURT — как ставят юрту (2.11)
+
+- **Файл:** `yurt.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `cast-3.jpg`, `aul.jpg` (стиль и холмы).
+
+```
+Use the characters exactly as on the attached character sheets; the landscape style is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A bright summer morning on a high mountain pasture (zhailau): green meadow with wildflowers, snowy peaks, a stream, a few horses far away. A yurt is being put up: the wooden lattice walls already stand in a circle, the domed roof frame is half raised, white felt covers lie folded on the grass beside a roll of colourful woven bands. ATA (about 70, from the third sheet) directs the work, pointing at the roof ring. MEIRAM (ochre hoodie) and TIMUR (27, adult, far left on the first sheet, sleeves rolled up) lift a roof pole together, Timur straining. AZHE (from the third sheet) pours tea from a samovar on a small table in the grass.
+
+No text, no letters, no numbers.
+```
+
+### 22. ASEL-TIMUR — наставница (2.9)
+
+- **Файл:** `asel-timur.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `dlg-meet.jpg` (тот же офис).
+
+```
+Use the characters exactly as on the attached character sheets; the office is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+Late afternoon in the modern office, a quiet corner by the window with the mountains behind. ASEL (mustard-ochre dress, as on the sheet) and TIMUR (27, adult, far left on the first sheet, grey sweater) sit side by side at a small table. Between them a paper textbook (pages with grey lines only, no letters) and two cups of tea. Timur reads from the book, uncertain and a bit embarrassed; Asel listens with a warm encouraging smile and gives him a thumbs up.
+
+Only Asel and Timur. No text, no letters, no numbers, no signs.
+```
+
+### 23. BAIKONUR — запуск (3.3)
+
+- **Файл:** `baikonur.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`.
+
+```
+Use AIGUL and DANIYAR (glasses) exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A clear summer dawn on the flat golden steppe near Baikonur: huge pale sky in apricot and turquoise, far on the horizon a slim white rocket on its launch pad, a column of smoke and light just rising from its base, a long thin trail behind it. In the foreground, seen from slightly behind, AIGUL and DANIYAR stand side by side on a small hill, shading their eyes with their hands and looking up; a few other tiny spectators far away; an old car with a picnic rug on the ground.
+
+No text, no letters, no numbers, no flags with symbols, no logos.
+```
+
+### 24. CLASS — Асқар на уроке (3.6)
+
+- **Файл:** `class.png`, 4:3.
+- **Приложить:** `cast-2.png`.
+
+```
+Use only ASKAR (14, the boy in the turquoise sweater on the attached sheet) exactly as on the sheet; the other pupils and the teacher are strangers. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A bright school classroom in Almaty on a spring morning: wooden desks in rows, big windows with the mountains behind, a green blackboard with only simple drawings (a sun, a tree, a house; no letters or numbers), a world map with plain coloured shapes. ASKAR sits at a double desk and whispers something with a cheeky grin to his neighbour ARMAN (a stranger: a boy of 14 with curly dark hair and a red sweater), who tries not to laugh. A young female teacher at the board, seen from the side, turns her head with a raised eyebrow. A few other pupils are working in the background.
+
+No text, no letters, no numbers on the board, the books or anywhere.
+```
+
+### 25. MUSEUM — Золотой человек (2.4)
+
+- **Файл:** `museum.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`.
+
+```
+Use AIGUL and DANIYAR (glasses) exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A calm hall of a history museum in Almaty, soft light from tall windows. In the centre a large glass case with the Golden Man: a reconstruction of an ancient Saka warrior in a golden-scaled costume, a tall pointed golden headdress decorated with arrow shapes and animal figures, a sword and a belt, all in glowing gold and ochre. Smaller glass cases with ancient pots and golden animal figurines along the walls. AIGUL (warm coat, holding a small notebook) and DANIYAR stand in front of the case; Aigul points at the headdress and explains with a lively face, Daniyar listens, leaning in.
+
+Only these two visitors in the foreground. No text, no letters, no numbers, no labels, no plaques with writing (blank plates only).
+```
+
+---
+
 ## Поправки (в том же чате)
 
 - **Лицо не похоже:** `Make [TIMUR] look exactly like on the attached
