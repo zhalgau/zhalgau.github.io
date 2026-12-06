@@ -425,6 +425,8 @@ No text, no letters, no numbers, no flags with symbols, no logos.
 - **Файл:** `class.png`, 4:3.
 - **Приложить:** `cast-2.png`.
 
+- **Поправка (06.12, первая попытка не удалась):** Gemini посадил школьников спиной к доске. В промпт добавить: *All pupils sit at their desks FACING the blackboard and the teacher; seen from the back or three-quarter back, so we see the backs of their heads and the board in front of them; only ASKAR and ARMAN turn their heads to each other.* И кадр сделать от задних парт к доске.
+
 ```
 Use only ASKAR (14, the boy in the turquoise sweater on the attached sheet) exactly as on the sheet; the other pupils and the teacher are strangers. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
 
