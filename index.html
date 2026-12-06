@@ -456,6 +456,32 @@
   .scene-img figcaption{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.4;}
   body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
   @media (min-width:700px){ .scene-img{max-width:640px;} }
+  /* ---------- Тимурдың ауданы: «Кто есть кто» и карта квартала ---------- */
+  .cast-list{list-style:none; margin:10px 0 18px; padding:0;}
+  .cast-list li{padding:9px 0; border-top:1px solid var(--line); font-size:0.92rem; line-height:1.45;}
+  .cast-list li:first-child{border-top:none;}
+  .cast-list .kk{font-weight:700;}
+  .map-hint{color:var(--muted); font-size:0.88rem; margin:0 0 10px;}
+  .dist-wrap{max-width:560px; margin:0 auto;}
+  .dist-map{position:relative;}
+  .dist-map img{display:block; width:100%; height:auto; border-radius:var(--r-lg);}
+  body.dark .dist-map img{filter:brightness(.88); border:1px solid var(--line);}
+  .dist-pins{position:absolute; inset:0;}
+  .place-pin{position:absolute; transform:translate(-50%,-50%); width:36px; height:36px; padding:0; border-radius:50%;
+    border:2px solid #1F3D33; background:rgba(255,255,255,.95); color:#1F3D33; font-size:1.05rem; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.35);}
+  .place-pin.on{background:#FFD66B; transform:translate(-50%,-50%) scale(1.15); z-index:2;}
+  .place-pin:focus-visible{outline:3px solid #1B66D1; outline-offset:2px;}
+  .place-panel{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 14px; color:var(--ink);}
+  .place-panel .place-hint{margin:0; color:var(--muted); font-size:0.9rem;}
+  .place-name{font-weight:800; font-size:1.05rem;}
+  .place-name small{font-weight:600; color:var(--muted); font-size:0.85rem;}
+  .place-note{margin:4px 0 0; font-size:0.88rem; color:var(--muted);}
+  .place-grp{margin:12px 0 2px; font-size:0.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted);}
+  .place-link{display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; width:100%; min-height:40px; text-align:left; margin-top:6px; padding:9px 12px;
+    background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm); font-family:var(--font-ru); font-size:0.92rem; cursor:pointer;}
+  .place-link b{font-family:var(--font-lat); color:var(--negiz-ink);}
+  .place-link small{flex-basis:100%; color:var(--muted); font-size:0.8rem; padding-left:0;}
   .chat{display:flex; flex-direction:column; gap:8px;}
   .bubble{max-width:88%; border-radius:var(--r-md); padding:8px 12px; line-height:1.4;}
   .bubble.them{align-self:flex-start; background:var(--bg); border-bottom-left-radius:4px;}
@@ -1348,7 +1374,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-06.2";
+var APP_VERSION = "2026-12-06.3";
 </script>
 
 <script>
@@ -1510,6 +1536,11 @@ var APP_VERSION = "2026-12-06.2";
       <button type="button" class="tool-row" data-open="cheat-law">
         <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
         <span class="row-title">Шпаргалка окончаний<span class="row-title-ru">схема выбора буквы и все окончания на одном экране</span></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tool-row" data-open="district">
+        <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>
+        <span class="row-title">Тимурдың ауданы · квартал Тимура<span class="row-title-ru">кто есть кто и карта: нажми на место — увидишь, в каких темах оно встречается</span></span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-row" data-open="vocab">
@@ -1860,6 +1891,11 @@ var APP_VERSION = "2026-12-06.2";
       <li>Темы идут строго по порядку: следующая опирается на предыдущую сильнее, чем в европейских языках. Поэтому порядок задан <b>зависимостями, а не уровнем</b> — числительные и часы простые, но стоят после глагола, потому что их тексты опираются на всё, что было раньше</li>
       <li><b>Подборщик суффиксов</b> — отдельный тренажёр: вводишь любое слово и видишь, какой вариант окончания к нему подходит и почему</li>
     </ul>
+    <button type="button" class="tool-row" data-open="district" style="margin-bottom:14px;">
+      <span class="tool-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>
+      <span class="row-title">Тимурдың ауданы · кто есть кто и карта квартала, где происходят тексты</span>
+      <span class="row-arrow" aria-hidden="true">›</span>
+    </button>
     <p><b>Про словарный запас.</b> Каждая тема добавляет 12–18 новых слов, и в её текстах встречаются только слова из этой темы и всех предыдущих. Это значит, что текст всегда можно прочитать целиком, а не выдирать смысл через одно слово. Слова подобраны по частотности — сначала то, что реально звучит каждый день.</p>
     <p><b>Как заниматься:</b></p>
     <ul class="rule-list">
@@ -1873,6 +1909,49 @@ var APP_VERSION = "2026-12-06.2";
     <p><b>Нашли ошибку?</b> Формы сверены по справочникам, но в живом употреблении неточности возможны. Если заметили неверную форму, странный перевод или неестественную фразу, напишите в <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBRBKa81acWmem4iMoIeGW-CkZ5JJYND2fP3l8BmG3RnTFpA/viewform" target="_blank" rel="noopener" class="ext-link">форму отзыва</a> (пара минут, без регистрации), в <a href="https://github.com/zhalgau/zhalgau.github.io/issues" target="_blank" rel="noopener" class="ext-link">GitHub Issues</a> или автору в <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener" class="ext-link">LinkedIn</a>. Исходный код открыт.</p>
     <p class="app-meta">Версия <span class="app-ver"></span> · <button type="button" id="updCheck">Проверить обновления</button><span class="upd-status" id="updStatus" role="status"></span></p>
     <p style="font-size:0.82rem; color:var(--muted); margin-top:20px;">Сделано <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener" class="ext-link">Stanislav Sidorovich</a> · Алматы · <span style="font-family:var(--font-lat)">2026</span></p>
+  </div>
+</div>
+
+<!-- ============ ТИМУРДЫҢ АУДАНЫ ============ -->
+<div class="screen topic-screen" id="screen-district" style="--tint-color:var(--negiz)">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--negiz)"></span>
+    <h2>Тимурдың ауданы · квартал Тимура</h2>
+  </div>
+  <div class="pane active">
+    <p>Одни и те же люди и один и тот же квартал в Алматы проходят через весь курс. Здесь они собраны в одном месте: сначала кто есть кто, потом карта, где каждый значок показывает, в каких темах это место встречается.</p>
+
+    <div class="reading-block">
+      <div class="text-label">Кім кім · кто есть кто</div>
+      <figure class="scene-img"><img src="assets/img/cast-1.webp" srcset="assets/img/cast-1-640.webp 640w, assets/img/cast-1.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="644" alt="Четверо героев: Тимур с рюкзаком и книгой, Әсел в горчичном жакете, Данияр в зелёном свитере с портфелем, Айгүл в бежевом пальто"></figure>
+      <ul class="cast-list">
+        <li><span class="kk">Тимур</span> — 27 лет. Вырос в Германии: отец — казах из Алматы, мать — немка. Инженер, с сентября работает в алматинском офисе, снимает однушку на третьем этаже пятиэтажки и ездит автобусом. Казахский — язык отца, которого он не знает. Это «ты» в сценах «Сөйлесу».</li>
+        <li><span class="kk">Әсел</span> — 26 лет, бухгалтер, коллега Тимура, алматинка. Подходит к нему в первый рабочий день; хочет подтянуть казахский для работы и ходит с ним к Данияру.</li>
+        <li><span class="kk">Данияр</span> — 29 лет, учитель казахского в школе квартала, по вечерам репетитор и наставник Тимура. У него есть машина. С Айгүл — с первых тем.</li>
+        <li><span class="kk">Айгүл</span> — 28 лет, врач в городской больнице. Живёт в том же подъезде, что Тимур. Мама, бабушка и дедушка — в Талгаре.</li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-2.webp" srcset="assets/img/cast-2-640.webp 640w, assets/img/cast-2.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="644" alt="Нұрлан аға с домброй, Гүлнар апай с блюдом баурсаков и кошкой Ақтөс, Мейрам в джинсовой куртке с ключами от машины, школьник Асқар с рюкзаком"></figure>
+      <ul class="cast-list">
+        <li><span class="kk">Нұрлан аға</span> — около 52, врач в той же больнице, что Айгүл. По вечерам играет на домбре, на Наурыз и на тое даёт бата. С ним Тимур на «сіз».</li>
+        <li><span class="kk">Гүлнар апай</span> — около 50, учительница в школе Данияра. Угощает бешбармаком, принимает Тимура за дастарханом. С ней на «сіз».</li>
+        <li><span class="kk">Мейрам</span> — 20 лет, студент, после пар подрабатывает, водит отцовскую машину. Чай пьёт без сахара. С Тимуром на «сен».</li>
+        <li><span class="kk">Асқар</span> — 14 лет, школьник: его комната, его класс, его тетрадь. Брат Мейрама.</li>
+        <li><span class="kk">Ақтөс</span> — серая полосатая кошка семьи Мейрама.</li>
+      </ul>
+    </div>
+
+    <div class="reading-block">
+      <div class="text-label">Аудан · квартал</div>
+      <p class="map-hint">Нажми на значок: увидишь название места и темы, где оно встречается.</p>
+      <div class="dist-wrap">
+        <div class="dist-map">
+          <img src="assets/img/map.webp" srcset="assets/img/map-640.webp 640w, assets/img/map.webp 1080w" sizes="(min-width:700px) 560px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1080" height="1341" alt="Квартал Тимура сверху: пятиэтажка со двором и дом Мейрама с садом в центре, школа выше, больница справа, парк и мечеть слева, остановка и автобус, стеклянный офис, кофейня, мейрамхана, магазин и базар внизу, вдали горы">
+          <div class="dist-pins" id="distPins"></div>
+        </div>
+        <div class="place-panel" id="distPanel" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2216,6 +2295,7 @@ var APP_VERSION = "2026-12-06.2";
 
     <div class="reading-block">
       <div class="text-label">Текст · Алматы — Тимур о городе яблок</div>
+      <figure class="scene-img"><img src="assets/img/almaty-walk.webp" srcset="assets/img/almaty-walk-640.webp 640w, assets/img/almaty-walk.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="Тимур идёт по улице своего квартала с Айгүл и Данияром: слева пятиэтажка с балконами, вдоль дороги арык и жёлтые тополя, вдали горы со снежными вершинами"><figcaption>Тимур с Айгүл и Данияром идёт по кварталу: арык, тополя, над крышами горы.</figcaption></figure>
       <div class="mini-text">
         <p class="stage-note">Это Тимур. Ему 27, он вырос в Германии: отец — казах из Алматы, мать — немка. С сентября Тимур работает инженером в Алматы и учит казахский — язык отца, которого он в детстве не знал.</p>
         <p class="storytext">Алматы — үлкен қала. Алматыда таулар бар. Тауларда алма ағаштары өседі. «Алматы» деген сөз «алма» деген сөзден шыққан. Мұнда мектептер, дүкендер, көшелер көп. Алматыда адамдар көп: мұғалімдер, дәрігерлер, студенттер, оқушылар. Мен Алматыны жақсы көремін.</p>
@@ -6391,6 +6471,7 @@ var APP_VERSION = "2026-12-06.2";
 
     <div class="reading-block">
       <div class="text-label">Текст · Наурыз — көктем мерекесі</div>
+      <figure class="scene-img"><img src="assets/img/nauryz.webp" srcset="assets/img/nauryz-640.webp 640w, assets/img/nauryz.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="Наурыз в саду у Мейрама: Нұрлан аға в тюбетейке стоит и даёт бата, Гүлнар апай мешает наурыз-көже в котле на огне, вокруг накрытого стола с баурсаками все сидят с раскрытыми ладонями; на стене сидит кошка, за цветущими яблонями горы"><figcaption>Нұрлан аға даёт бата, все держат ладони раскрытыми, а Гүлнар апай мешает наурыз-көже.</figcaption></figure>
       <div class="mini-text">
         <p class="storytext">Наурыз — көктем мерекесі. Наурызда күн мен түн тең болады: қыс аяқталады, көктем басталады.<br><br>Мереке алдында адамдар үйді жинап қояды, жаңа киім сатып алады. Ескі қатені кешіріп жібереді: жаңа жылға таза кіру керек.<br><br>Ең маңызды тамақ — наурыз көже. Оны үлкен қазанда пісіреді. Ішінде жеті зат бар: су, ет, тұз, май, ұн, дән және сүт. Жеті — қасиетті сан.<br><br>Қонақтар келеді. Үй иесі дастархан дайындап қояды, шай құйып береді. Ақсақал бата беріп, ескі әңгімені айтып береді. Балалар тыңдап отырады.<br><br>Далада ойын басталады. Әнші ән айтып береді, домбырашы күй ойнап береді. Кешке бәрі көже жеп болады да, үйге қайтады.<br><br>Наурыз — жаңа жылдың басы. Оны мың жыл тойлап келеді.</p>
         <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -9790,6 +9871,7 @@ var APP_VERSION = "2026-12-06.2";
   var SCENES_KEY = "kkScenesV1";
   var SCENES = [
     { id:"meet", title:"Танысу", ru:"знакомство", setting:"Новая коллега подходит к тебе на работе.",
+      img:"dlg-meet", imgAlt:"Тимур с рюкзаком стоит у рабочего стола в светлом офисе; Әсел в горчичном жакете протягивает ему руку, в другой руке у неё чашка; за большими окнами горы", imgCap:"Первый рабочий день: Әсел подходит познакомиться.",
       steps:[
         { who:"Айгүл", kk:"Сәлеметсіз бе!", ru:"Здравствуйте!" },
         { opts:[
@@ -9881,6 +9963,7 @@ var APP_VERSION = "2026-12-06.2";
         ]}
       ]},
     { id:"taxi", title:"Таксиде", ru:"в такси: говорят слишком быстро", setting:"Ты садишься в такси. Водитель говорит быстро.",
+      img:"dlg-taxi", imgAlt:"Салон такси зимним вечером: водитель в кепке быстро говорит и показывает на телефон с маршрутом, Тимур на заднем сиденье слушает; рядом чемодан, за лобовым стеклом заснеженная улица с фонарями", imgCap:"Таксист говорит быстро, а чемодан уже в машине.",
       steps:[
         { who:"Жүргізуші", kk:"Сәлеметсіз бе! Қайда барасыз?", ru:"Здравствуйте! Куда едете?" },
         { opts:[
@@ -9934,6 +10017,101 @@ var APP_VERSION = "2026-12-06.2";
     return '<div class="bubble '+cls+'"><span class="b-who">'+esc(who)+'</span>' +
       '<div class="b-kk">'+esc(kk)+(cls.indexOf("ru-line") < 0 ? sayBtn(kk) : "")+'</div><div class="b-ru">'+esc(ru)+'</div></div>';
   }
+
+  /* ================= ТИМУРДЫҢ АУДАНЫ: карта квартала =================
+     Экран не тема (не в BLOCKS, не в метре): картинка + кнопки-места поверх, в %.
+     Темы в g — [id, «что там происходит»]; номер и название берутся из строк
+     главной, темы «скоро» (строка disabled) не показываются. Привязка — по
+     design/world/plan.md, раздел 1.1 и 2 (вариант А). */
+  var PLACES = [
+    {id:"home", ico:"🏢", x:50, y:46, kk:"бесқабатты үй мен аула", ru:"пятиэтажка и двор",
+     note:"Третий этаж — квартира Тимура, в том же подъезде живёт Айгүл. Во дворе яблоня, скамейка, арык и детская площадка.",
+     g:[["pronouns","двор, «сен» с другом и «сіз» с соседкой-апай"],["demonstratives","комната, стол, учебник казахского"],["helper-nouns","диалог «Кілт қайда?»: ищут ключ в квартире"]]},
+    {id:"meiram", ico:"🏡", x:74, y:49, kk:"Мейрамның үйі", ru:"дом Мейрама",
+     note:"Частный дом с садом за стеной пятиэтажки. Здесь живёт семья Мейрама: Нұрлан аға, Гүлнар апай, Мейрам, Асқар и кошка Ақтөс.",
+     g:[["possessive","дом с садом, семья"],["tabys","дастархан, бешбармак"],["helper-nouns","комната Асқара, сад за окном"],["compound-verb","Наурыз у соседей"],["optative","сосед-домбрист"]]},
+    {id:"bus", ico:"🚌", x:72, y:70, kk:"аялдама", ru:"остановка",
+     note:"Автобус № 12 до центра: Тимур ездит им на работу, здесь же спрашивают дорогу.",
+     g:[["bar-zhoq","машины нет, ездит автобусом"],["barys","как доехать до центра"],["verb-stem","прохожий и сосед: дорога до музея"],["present-future","завтра вместе на базар"],["present-cont","кто что сейчас делает"],["adverbs","дорога на работу"]]},
+    {id:"school", ico:"🏫", x:54, y:22, kk:"мектеп", ru:"школа",
+     note:"Здесь работают Данияр и Гүлнар апай, здесь учится Асқар.",
+     g:[["word-order","где кто работает"],["zhiktik","о себе: учитель и друг"],["ilik","тетрадь Асқара"],["numerals","класс, где сидит школьник"]]},
+    {id:"hospital", ico:"🏥", x:88, y:23, kk:"аурухана", ru:"больница",
+     note:"Здесь работают Айгүл и Нұрлан аға.",
+     g:[["word-order","где работает Айгүл"],["zhiktik","Айгүл о себе"]]},
+    {id:"office", ico:"💼", x:41, y:79, kk:"кеңсе мен асхана", ru:"офис Тимура и асхана",
+     note:"Стеклянный офис, где Тимур работает с сентября; на первом этаже асхана (столовая).",
+     g:[["bar-zhoq","рабочий день"],["adverbs","дорога на работу"],["word-formation","диалог «Асханада»"]]},
+    {id:"cafe", ico:"☕", x:57, y:87, kk:"кафе", ru:"кофейня на углу",
+     note:"Сюда Тимур заходит за кофе: официант отвечает ему по-русски, а он просит говорить по-казахски. Это сцена «Кафеде» в разделе «Сөйлесу», тем с ней нет.",
+     g:[]},
+    {id:"restaurant", ico:"🍽", x:77, y:86, kk:"мейрамхана", ru:"ресторан на проспекте",
+     note:"Первое свидание Айгүл и Данияра.",
+     g:[["question-particle","Данияр зовёт Айгүл в ресторан"]]},
+    {id:"shop", ico:"🛒", x:92, y:61, kk:"дүкен", ru:"магазин у дома",
+     note:"Хлеб, яблоки, сумка.",
+     g:[["harmony-consonants","диалог «Дүкенде»: хлеб и яблоки"],["demonstratives","диалог «Дүкенде»: сумка"]]},
+    {id:"bazaar", ico:"🍎", x:12, y:88, kk:"базар", ru:"районный базар",
+     note:"Небольшой базар рядом. Зелёный базар — в центре, туда едут на метро (сцена «Базарда»).",
+     g:[["plural","текст про базар"],["present-future","завтра вместе на базар"],["numerals","сколько стоят яблоки"]]},
+    {id:"garden", ico:"🌳", x:15, y:27, kk:"Ботаникалық бақ", ru:"Ботанический сад",
+     note:"Он же «парк в нашем районе»: сюда ходят гулять и назначают встречи.",
+     g:[["zhatys","где встретиться"],["adverbs","когда встретиться"]]},
+    {id:"mosque", ico:"🕌", x:12, y:55, kk:"мешіт", ru:"мечеть",
+     note:"Пятничный азан слышно со двора. На той сюда не идут, но бата звучит.",
+     g:[["verb-stem","текст про бата"]]},
+    {id:"con", ico:"📄", x:90, y:88, kk:"ХҚКО", ru:"ЦОН",
+     note:"Здесь Тимур оформляет документы: вид на жительство, ИИН. Это будет тема 3.12 «Ресми тіл», она пока не написана.",
+     g:[]}
+  ];
+  var distSel = null;
+
+  function distLink(g){
+    var id = g[0], row = document.querySelector('#home .topic-row[data-open="' + id + '"]');
+    if(!row || row.disabled || !document.getElementById("screen-" + id)) return "";
+    var r = homeRowInfo(row);
+    return '<button type="button" class="place-link" data-open="' + id + '"><b>' + escapeHtml(r.num) + '</b> ' + escapeHtml(r.title) +
+      '<small>' + escapeHtml(g[1]) + '</small></button>';
+  }
+
+  function renderDistrict(){
+    var pins = document.getElementById("distPins");
+    if(!pins) return;
+    if(!pins.children.length){
+      PLACES.forEach(function(p){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "place-pin"; b.dataset.place = p.id;
+        b.style.left = p.x + "%"; b.style.top = p.y + "%";
+        b.textContent = p.ico;
+        pins.appendChild(b);
+      });
+    }
+    var cur = null;
+    PLACES.forEach(function(p){
+      var b = pins.querySelector('[data-place="' + p.id + '"]'), name = p.kk + " — " + p.ru;
+      b.setAttribute("aria-label", name); b.title = name;
+      b.setAttribute("aria-pressed", distSel === p.id ? "true" : "false");
+      b.classList.toggle("on", distSel === p.id);
+      if(distSel === p.id) cur = p;
+    });
+    var box = document.getElementById("distPanel");
+    if(!cur){
+      box.innerHTML = '<p class="place-hint">Место не выбрано.</p>';
+      return;
+    }
+    var links = cur.g.map(distLink).join("");
+    box.innerHTML = '<div class="place-name">' + cur.ico + ' <span class="kk">' + escapeHtml(cur.kk) + '</span> <small>· ' + escapeHtml(cur.ru) + '</small></div>' +
+      '<p class="place-note">' + escapeHtml(cur.note) + '</p>' +
+      (links ? '<div class="place-grp">Где встречается</div>' + links : '');
+  }
+
+  document.addEventListener("click", function(e){
+    var pin = e.target.closest(".place-pin");
+    if(!pin) return;
+    distSel = (distSel === pin.dataset.place) ? null : pin.dataset.place;
+    renderDistrict();
+    if(distSel) document.getElementById("distPanel").scrollIntoView({block:"nearest", behavior:"smooth"});
+  });
 
   function sceneImgHtml(s){
     if(!s.img) return "";
@@ -11368,6 +11546,7 @@ var APP_VERSION = "2026-12-06.2";
     if(el.dataset.topic){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
     if(id === "vocab"){ session = null; renderVocabScreen(); }
     if(id === "phrases"){ fila = null; renderFila(); }
+    if(id === "district"){ renderDistrict(); }
     prepareScreen(el);
     window.scrollTo(0,0);
     updateFloatBack();
