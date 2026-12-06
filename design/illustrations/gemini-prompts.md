@@ -21,7 +21,12 @@
    в `.webp` и встраивание сделает сессия Sonnet.
 
 **Первая пачка (6):** CAST-1, CAST-2, DLG-BAZAR, DLG-CAFE, QONAQTA,
-ALMATY-WALK. Потом TAXI, MEET, AUL и карта района.
+ALMATY-WALK — нарисована 06.12. Принято: DLG-BAZAR, DLG-CAFE, ALMATY-WALK.
+Перед второй пачкой — правки листов (раздел «Правки листов» ниже), потом
+заново QONAQTA.
+
+**Вторая пачка (4):** MAP, DLG-MEET, DLG-TAXI, NAURYZ. Первой рисуется
+карта: она нужна во вложении к уличным сценам.
 
 Промпты на английском: так Gemini точнее.
 
@@ -145,17 +150,130 @@ A sunny September afternoon on a quiet street above Abay Avenue in Almaty: tall 
 
 ---
 
-## Дальше (наброски, допишем после первой пачки)
+## Правки листов (06.12, после первой пачки)
 
-- **DLG-TAXI**: Тимур на заднем сиденье, водитель говорит быстро, вечерний
-  проспект Абая, горы. Водитель — чужой.
-- **DLG-MEET**: первый день в офисе, Әсел протягивает руку («Танысу»).
-- **NAURYZ**: Наурыз у семьи Мейрама, наурыз-көже, Нұрлан аға даёт бата.
+В первой пачке Данияр получился не похожим на казаха, Гүлнар апай и
+Нұрлан аға — старше канона, домбра — круглая, с четырьмя колками, как
+мандолина. Правим листы, иначе ошибки уйдут во все сцены.
+
+### FIX-CAST-1: Данияр
+
+Прикрепи `cast-1.png`. Сохрани поверх `cast-1.png`.
+
+```
+Redraw only DANIYAR: a Kazakh man with typical Central-Asian features, light-brown skin, short black hair, clean-shaven or light stubble, same thin dark rectangular glasses, same apple-green sweater over a white shirt, grey trousers and leather briefcase. Keep the other three characters, the layout and the style exactly the same.
+```
+
+### FIX-CAST-2: Гүлнар, Нұрлан, домбра
+
+Прикрепи `cast-2.png`. Сохрани поверх `cast-2.png`.
+
+```
+Make GULNAR APAI look about 50: fewer wrinkles, mostly black hair with only a little grey. Make NURLAN AGA look about 52. Fix the dombra: a Kazakh dombra has a pear-shaped (teardrop) wooden body without a large round sound hole, a long thin neck with frets, only two strings and only two tuning pegs. Keep everything else exactly the same.
+```
+
+Потом заново **QONAQTA** с обоими новыми листами. **ALMATY-WALK** — только
+если Данияр на новом листе заметно изменился.
+
+---
+
+## Вторая пачка
+
+### MAP: карта квартала Тимура
+
+Файл: `map.png`, 4:5, портрет. Ничего не прикрепляй, кроме `cast-1.png`
+как образца стиля. Расклад важен: поверх карты вёрстка поставит кнопки
+мест. Если место уехало из своей зоны: `Move the [place] to the [zone].
+Keep everything else.` Места — канон, `design/world/plan.md`, раздел 2,
+вариант А.
+
+```
+Illustrated picture map of a quiet residential neighbourhood in Almaty, Kazakhstan, aspect ratio 4:5 portrait, in the STYLE above. The attached sheet is only a style reference: no recognisable characters, only a few tiny people. Bird's-eye view from a high angle (about 45 degrees), like a cosy storybook map. Buildings are small 3D houses so each place is recognisable by its shape. No text, no labels, no numbers, no street names, no compass letters, no logos.
+
+Orientation: the mountains are at the TOP (south), the city centre is at the BOTTOM (north). Streets are straight and run in a grid, lined with tall poplars and narrow aryks (small stone irrigation ditches with water). Autumn: poplars golden, apple trees with red apples.
+
+TOP EDGE: the snowy peaks of the Trans-Ili Alatau fill the whole top edge, with green foothills below them. On a hill at the top-left, a slim white TV tower on a green hill (like Kok-Tobe), small and far away.
+
+Layout, divide the image mentally into a 3 x 3 grid:
+
+TOP ROW
+- Top-left: a big green botanical garden with tall trees, paths, a pond and benches.
+- Top-centre: a SCHOOL — a long three-storey building in light ochre with big windows, a schoolyard with a small football pitch and a flagpole with a plain turquoise flag (no symbols).
+- Top-right: a HOSPITAL — a larger white building with a red-cross shape on the roof (no letters), a few ambulances in front.
+
+MIDDLE ROW (the heart of the map)
+- Centre: TIMUR'S BUILDING — a five-storey Soviet apartment block in warm cream with balconies; one balcony on the third floor, facing the mountains, has a small plant and a bicycle. In front of it a COURTYARD: an old apple tree, a wooden bench, an aryk, a small children's playground.
+- Centre-right, directly behind the courtyard wall: MEIRAM'S FAMILY HOUSE — a one-storey private house with a pitched roof, a green metal gate in a wall, a garden with fruit trees and flower beds, a grey striped cat on the wall, an old silver car by the gate.
+- Middle-left: a small neighbourhood MOSQUE with one slender minaret and a turquoise dome, modest, behind a low fence.
+- Middle-right edge: a small GROCERY SHOP on the corner (a one-storey shop with a blank coloured awning).
+
+BOTTOM ROW, along a wide avenue lined with rows of trees that crosses the bottom third from left to right (this is Abay Avenue):
+- Bottom-left: a small open-air DISTRICT BAZAAR — rows of stalls with colourful awnings, crates of apples and melons.
+- Bottom-centre: TIMUR'S OFFICE — a modern four-storey glass-and-stone office building; on its ground floor a canteen with a few outdoor tables.
+- Next to the office on the corner: a small CORNER COFFEE SHOP with a big window and two little tables outside.
+- Bottom-right: a RESTAURANT with a terrace and warm lights, and next to it a public service centre — a neat modern one-storey building with a turquoise wall stripe and a glass entrance (blank, no letters).
+- On the avenue: a BUS STOP with a shelter and a city bus.
+
+Draw each place only once. These are the only cafés: the coffee shop by the office and the canteen inside the office. Warm late-afternoon autumn light. Calm, readable, uncluttered. Absolutely no text anywhere.
+```
+
+### DLG-MEET: первый день в офисе (сцена «Танысу», диалог «Жұмыста»)
+
+Файл: `dlg-meet.png`. Прикрепи `cast-1.png`.
+
+```
+Use the characters exactly as on the attached sheet. Scene in the STYLE above, aspect ratio 4:3.
+
+A bright modern open-plan office in Almaty on a sunny September morning. Big windows with a view of golden poplars and snowy mountain peaks. Desks with laptops and plants, a few colleagues far in the background.
+
+- TIMUR, first day at work, stands by his new empty desk with his backpack still on one shoulder, a little unsure.
+- ASEL comes up to him with a friendly confident smile and holds out her hand to shake; in her other hand a mug of tea.
+- On Timur's desk: a laptop, a small paper Kazakh textbook, an empty name plate (blank, no letters).
+
+Only Timur and Asel from the sheet; Daniyar and Aigul are NOT in this picture. No text, no letters, no numbers, no logos, no screens with writing.
+```
+
+### DLG-TAXI: в такси (сцена «Таксиде»)
+
+Файл: `dlg-taxi.png`. Прикрепи `cast-1.png`. Водитель — чужой.
+
+```
+Use TIMUR exactly as on the attached sheet; the driver is a stranger, not a character from the sheet. Scene in the STYLE above, aspect ratio 4:3.
+
+Winter evening in Almaty, view from the back seat of a taxi. TIMUR, in his navy quilted jacket, with a small suitcase next to him, leans forward a little, trying hard to follow. The DRIVER, a cheerful Kazakh man about 45 in a flat cap, half-turns his head and talks fast with a big gesture of one hand. Through the windshield: a wide avenue with lights, snow on the poplars along the road, dark-blue sky, snowy mountains faintly lit at the edge of the city. A phone on the dashboard shows only a blank map shape with a coloured line.
+
+No text, no letters, no numbers, no licence plates, no logos.
+```
+
+### NAURYZ: Наурыз у семьи Мейрама (2.8)
+
+Файл: `nauryz.png`. Прикрепи оба листа (после правок).
+
+```
+Use the characters exactly as on the attached sheets. Scene in the STYLE above, aspect ratio 4:3.
+
+The spring holiday Nauryz (22 March) in the garden of the neighbours' private house. Apricot trees in pink-white blossom, the first green grass, a little old snow only on the far mountain peaks. A long low table outdoors with a cloth: bowls of nauryz-kozhe (a white soup with grains and meat), baursaks, dried fruit, tea bowls. A big black cast-iron cauldron (kazan) on a small fire stand to one side.
+
+- NURLAN AGA stands at the head of the table, both palms raised and open in front of his chest, giving a blessing (bata); he wears a dark velvet waistcoat with a golden ornament over his shirt and a white felt hat with a black brim (kalpak).
+- GULNAR APAI, in a long dress with a light patterned headscarf, ladles kozhe from the cauldron into a bowl.
+- TIMUR sits at the table holding his bowl, listening with respect, palms open like the others.
+- AIGUL and DANIYAR sit next to each other, palms open too.
+- MEIRAM and ASKAR, with their palms open, try not to laugh.
+- ASEL is not in this picture.
+- AKTOS the cat watches from the garden wall.
+
+No text, no letters, no numbers.
+```
+
+---
+
+## Дальше (наброски)
+
 - **AUL**: лето, Мейрам и Тимур у ата и әже, озеро, юрта на джайляу.
-- **TOI**: той Айгүл и Данияра в конце лета.
-- **MAP**: карта квартала, 14 мест из раздела 2 `design/world/plan.md`,
-  расклад по сетке 3×3, как `bairro` в португальском. Рисовать, когда
-  партии правки закрепят места.
+  Перед ней — отдельные листы для ата, әже, Ерлана и Ақерке.
+- **TOI**: той Айгүл и Данияра в конце лета, Нұрлан аға даёт бата,
+  Тимур и Әсел рядом.
+- **ASTANA**: Тимур у Бәйтерека с Сәуле (лист Сәуле перед этим).
 
 ## Если что-то не так
 
