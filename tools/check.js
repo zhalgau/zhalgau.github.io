@@ -328,6 +328,50 @@ function checkVersion() {
 
 /* ============ ============ */
 
+/* ============ Иллюстрации: assets/img ↔ <img>, alt, размеры ============ */
+
+function checkImages() {
+  head('Иллюстрации: файлы, alt, размеры');
+  const root = path.resolve(__dirname, '..');
+  const dir = path.join(root, 'assets', 'img');
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.webp$/i.test(f)) : [];
+  const used = new Set();
+  let problems = 0, n = 0;
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    const tag = m[0];
+    const attr = (a) => (tag.match(new RegExp('\\s' + a + '="([^"]*)"')) || [])[1];
+    const refs = [attr('src'), ...(attr('srcset') || '').split(',').map((x) => x.trim().split(/\s+/)[0])]
+      .filter((u) => u && u.startsWith('assets/img/') && !u.includes("'+")); // шаблон в JS (sceneImgHtml) проверяется по полям img ниже
+    if (!refs.length) continue;
+    n++;
+    const what = 'img ' + refs[0];
+    for (const u of refs) {
+      used.add(u.replace('assets/img/', ''));
+      if (!fs.existsSync(path.join(root, u))) { bad(what + ': нет файла ' + u); problems++; }
+    }
+    if (!attr('alt') || !attr('alt').trim()) { bad(what + ': нет alt'); problems++; }
+    if (!/^\d+$/.test(attr('width') || '') || !/^\d+$/.test(attr('height') || '')) { bad(what + ': нет width/height'); problems++; }
+    if (attr('loading') !== 'lazy' || attr('decoding') !== 'async') { bad(what + ': нужны loading="lazy" decoding="async"'); problems++; }
+  }
+  // Поля img в SCENES (картинки рисуются из JS): файл, оба размера, imgAlt.
+  for (const m of html.matchAll(/^\s+img:\s*"([a-z0-9-]+)",\s*imgAlt:\s*"([^"]*)"/gm)) {
+    n++;
+    const what = 'поле img ' + m[1];
+    for (const u of [m[1] + '.webp', m[1] + '-640.webp']) {
+      used.add(u);
+      if (!fs.existsSync(path.join(dir, u))) { bad(what + ': нет файла assets/img/' + u); problems++; }
+    }
+    if (!m[2].trim()) { bad(what + ': пустой imgAlt'); problems++; }
+  }
+  const imgFields = (html.match(/^\s+img:\s*"[a-z0-9-]+",/gm) || []).length;
+  const imgFull = (html.match(/^\s+img:\s*"[a-z0-9-]+",\s*imgAlt:\s*"/gm) || []).length;
+  if (imgFields !== imgFull) { bad('у ' + (imgFields - imgFull) + ' полей img нет imgAlt'); problems++; }
+  for (const f of files) {
+    if (!used.has(f)) { bad('файл assets/img/' + f + ' нигде не используется'); problems++; }
+  }
+  if (!problems) ok(n + ' картинок, ' + files.length + ' файлов — все на месте, alt и размеры заданы');
+}
+
 console.log('Проверка index.html');
 checkBalance();
 checkStructure();
@@ -337,6 +381,7 @@ checkCheats();
 checkDialogues();
 checkPhrases();
 checkVersion();
+checkImages();
 
 console.log('');
 if (failed) {

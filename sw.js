@@ -18,7 +18,12 @@ const CACHE_NAME = 'kazakh-grammar-v2';
 //    Нужен затем, чтобы sw.js менялся байт-в-байт при каждом релизе: браузер
 //    видит новый воркер и ставит его. Кэши он не трогает — их имя выше.
 //    Руками не править.
-const VERSION = '2026-12-05.3';
+const VERSION = '2026-12-06.1';
+
+//  - Иллюстрации (assets/img/*.webp) — не в precache: cache-first при первом
+//    просмотре, отдельный кэш, который activate не стирает. Заменил картинку
+//    под тем же именем — бампни IMG_CACHE (или дай новое имя).
+const IMG_CACHE = 'kazakh-grammar-img-v1';
 
 const HTML_URLS = ['./', './index.html'];
 
@@ -58,7 +63,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME && key !== IMG_CACHE).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -70,12 +75,31 @@ function isHtmlRequest(request) {
   return path.endsWith('/') || path.endsWith('/index.html');
 }
 
+function isImgRequest(request) {
+  const url = new URL(request.url);
+  return url.origin === self.location.origin && /\/assets\/img\/[^/]+\.webp$/.test(url.pathname);
+}
+
+async function imgResponse(request) {
+  const cache = await caches.open(IMG_CACHE);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const res = await fetch(request.url);
+  if (res.ok) await cache.put(request.url, res.clone());
+  return res;
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const request = event.request;
 
   // version.json — это вопрос «что сейчас на сервере»: ответ из кэша его убил бы.
   if (new URL(request.url).pathname.endsWith('/version.json')) return;
+
+  if (isImgRequest(request)) {
+    event.respondWith(imgResponse(request));
+    return;
+  }
 
   if (isHtmlRequest(request)) {
     event.respondWith(
