@@ -450,6 +450,12 @@
   .scene-stage{background:var(--card); border-radius:var(--r-md); padding:14px; margin:0 0 16px;}
   .scene-title{font-weight:800; font-size:0.95rem; margin:0 0 2px;}
   .scene-setting{font-size:0.8rem; color:var(--muted); margin:0 0 12px;}
+  /* ---------- Иллюстрации: .scene-img (сцены «Сөйлесу», тексты тем) ---------- */
+  .scene-img{margin:0 0 14px;}
+  .scene-img img{display:block; width:100%; height:auto; border-radius:var(--r-lg);}
+  .scene-img figcaption{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.4;}
+  body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
+  @media (min-width:700px){ .scene-img{max-width:640px;} }
   .chat{display:flex; flex-direction:column; gap:8px;}
   .bubble{max-width:88%; border-radius:var(--r-md); padding:8px 12px; line-height:1.4;}
   .bubble.them{align-self:flex-start; background:var(--bg); border-bottom-left-radius:4px;}
@@ -1342,7 +1348,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-06.1";
+var APP_VERSION = "2026-12-06.2";
 </script>
 
 <script>
@@ -4242,6 +4248,7 @@ var APP_VERSION = "2026-12-06.1";
     <div class="reading-block">
       <div class="text-label">Текст · Бешбармақ — пять пальцев</div>
       <div class="mini-text">
+        <figure class="scene-img"><img src="assets/img/qonaqta.webp" srcset="assets/img/qonaqta-640.webp 640w, assets/img/qonaqta.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="Гости за низким столом в казахском доме: хозяин что-то рассказывает, хозяйка разливает чай, на большом блюде бешбармақ, на стене текемет, в углу домбра, на полу спит кошка"><figcaption>Бешбармақ едят все вместе, а чай наливает хозяйка.</figcaption></figure>
         <p class="storytext">Бешбармақ — дәстүрлі қазақ тамағы. Оны үлкен табаққа салады. Ет және қамырды бірге пісіреді. Сорпаны кесеге құяды. Қонақтар бешбармақты қолмен жейді. Сондықтан оның аты — «бес саусақ». Бұл тамақты тойда дайындайды.</p>
         <button class="btn btn-translate" type="button">Показать перевод</button>
         <p class="ru-translation">Бешбармак — традиционная казахская еда. Его кладут на большое блюдо. Мясо и тесто варят вместе. Бульон наливают в пиалы. Гости едят бешбармак руками. Поэтому его название — «пять пальцев». Эту еду готовят на праздник.</p>
@@ -9811,6 +9818,7 @@ var APP_VERSION = "2026-12-06.1";
         ]}
       ]},
     { id:"bazar", title:"Базарда", ru:"на рынке", setting:"Ты покупаешь яблоки на Зелёном базаре.",
+      img:"dlg-bazar", imgAlt:"Продавщица в крытом базаре протягивает ломтик дыни; на прилавке яблоки, курага, изюм, орехи; перед тобой — твои руки с холщовой сумкой", imgCap:"Зелёный базар: дыню дают попробовать.",
       steps:[
         { who:"Сатушы", kk:"Сәлеметсіз бе! Не аласыз?", ru:"Здравствуйте! Что берёте?" },
         { opts:[
@@ -9844,6 +9852,7 @@ var APP_VERSION = "2026-12-06.1";
         ]}
       ]},
     { id:"cafe", title:"Кафеде", ru:"в кафе: тебе отвечают по-русски", setting:"Ты заказываешь чай. Официант слышит акцент.",
+      img:"dlg-cafe", imgAlt:"Девушка в зелёном фартуке за стойкой кафе; слева витрина с выпечкой, справа кофемашина, за окном горы; перед тобой — твои руки с красной книжкой", imgCap:"Кафе у окна: за стойкой тебя уже ждут.",
       steps:[
         { who:"Даяшы", kk:"Сәлеметсіз бе! Не ішесіз?", ru:"Здравствуйте! Что будете пить?" },
         { opts:[
@@ -9926,13 +9935,19 @@ var APP_VERSION = "2026-12-06.1";
       '<div class="b-kk">'+esc(kk)+(cls.indexOf("ru-line") < 0 ? sayBtn(kk) : "")+'</div><div class="b-ru">'+esc(ru)+'</div></div>';
   }
 
+  function sceneImgHtml(s){
+    if(!s.img) return "";
+    return '<figure class="scene-img"><img src="assets/img/'+s.img+'.webp" srcset="assets/img/'+s.img+'-640.webp 640w, assets/img/'+s.img+'.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="716" alt="'+esc(s.imgAlt)+'">' +
+      (s.imgCap ? '<figcaption>'+esc(s.imgCap)+'</figcaption>' : '') + '</figure>';
+  }
+
   function startScene(id){
     var scene = SCENES.filter(function(s){ return s.id === id; })[0];
     if(!scene) return;
     scenePlay = { scene:scene, i:0 };
     var stage = document.getElementById("sceneStage");
     stage.innerHTML = '<div class="scene-title">'+esc(scene.title)+' · '+esc(scene.ru)+'</div>' +
-      '<div class="scene-setting">'+esc(scene.setting)+'</div><div class="chat"></div>' +
+      '<div class="scene-setting">'+esc(scene.setting)+'</div>' + sceneImgHtml(scene) + '<div class="chat"></div>' +
       '<div class="scene-opts"></div><div class="scene-why"></div>';
     renderSceneList();
     advanceScene();
