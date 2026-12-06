@@ -18,3 +18,46 @@ sh tools/compress-img.sh dlg-bazar
 2. **Картинка в сцене «Сөйлесу».** В объект сцены в массиве `SCENES` добавь поля `img:"<id>", imgAlt:"…", imgCap:"…"` (подпись необязательна). Разметку собирает `sceneImgHtml` при показе сцены.
 3. `node tools/check.js`: проверка «Иллюстрации» следит, что файлы (оба размера) есть, каждый используется, у картинки есть непустой `alt`, `width`, `height`, `loading="lazy"`.
 4. `alt` пишем по-русски: что на картинке, а не что она «иллюстрирует». Английского интерфейса в курсе нет, `data-en-alt` не нужен.
+
+## Встраивание пачкой: `tools/embed-images.js`
+
+Вместо ручной правки index.html. Сначала `sh tools/compress-img.sh <id> …`, потом манифест, потом:
+
+```powershell
+node tools/embed-images.js design/illustrations/embed-example.json --dry-run
+node tools/embed-images.js мой-манифест.json
+```
+
+Манифест — JSON с массивом `images` (пример: `embed-example.json`):
+
+```json
+{ "images": [
+  { "id": "dlg-meet", "kind": "scene", "anchor": "meet",
+    "alt": "Что на картинке (по-русски)", "caption": "Короткая подпись." },
+  { "id": "medeu", "kind": "text", "position": "after",
+    "anchor": "Білесің бе? · Медеу — каток в горах",
+    "alt": "…", "caption": "необязательно" }
+] }
+```
+
+- `id` — имя файла в `assets/img/` (должны быть `<id>.webp` и `<id>-640.webp`); `width`/`height` скрипт читает из webp сам.
+- `kind: "scene"`: `anchor` — `id` сцены в `SCENES`. В сцену добавляется строка `img:"…", imgAlt:"…", imgCap:"…",` сразу после строки с `id` сцены, с отступом следующей строки.
+- `kind: "text"`: `anchor` — фрагмент ОДНОЙ строки index.html (обычно заголовок `text-label` или соседняя строка); `position` — `"after"` (по умолчанию) или `"before"`. Вставляется `<figure class="scene-img">…</figure>` отдельной строкой с тем же отступом, что у якоря, ровно как в коммитах «пачка 2–3». `caption` добавляет `<figcaption>`.
+- Якорь не найден или найден несколько раз → ошибка с номерами строк, файл не меняется (записывается всё или ничего). Повторный запуск: «уже есть», дублей нет; если у уже вставленной картинки другой alt/подпись, скрипт предупредит и ничего не тронет.
+- Переводы строк (CRLF/LF) сохраняются по файлу. `--dry-run` только печатает; `--index <файл>` правит копию (так проверяли на откате образцовых коммитов: вставленные строки совпадают построчно и по соседям).
+- `sw.js` скрипт не трогает: образцовые коммиты тоже не бампали `IMG_CACHE` для новых файлов. Для перегенерированной картинки под тем же id добавь `--bump-img-cache`.
+- Версию не ставит: после встраивания `node tools/stamp-version.js`, затем `node tools/check.js`.
+
+## Проверка в браузере: `tools/check-screens.js`
+
+Нужен Playwright для Node (на этой машине `playwright` лежит в кэше npx, скрипт находит его сам; иначе `npm i -g playwright && npx playwright install chromium`). Сам поднимает http-сервер на корне репозитория (не file://), открывает экраны на 375 и 1280, в светлой и тёмной теме, и печатает одну таблицу.
+
+```powershell
+node tools/check-screens.js --manifest design/illustrations/embed-example.json
+node tools/check-screens.js speak:meet district --widths 375 --themes dark --shots design/illustrations/shots
+```
+
+- Экран: `district` — экран темы (id из `data-open`, картинки ищутся по всем вкладкам Ереже/Мәтін/…); `speak:meet` — сцена «Сөйлесу». `--manifest` берёт экраны из манифеста, `--all` — все экраны и сцены с картинками.
+- В строке: файл (`currentSrc`), `naturalWidth` (в CSS-пикселях с учётом srcset: для 640-й версии это 343 или 640), отрисованная ширина, статус. Проблема: не загрузилась, нет `alt`, ширина 0, ответ ≥400, ошибка консоли, экран не открылся. Тогда код выхода 1.
+- Скриншоты только с `--shots <папка>`; `--root <папка>` раздаёт копию сайта.
+
