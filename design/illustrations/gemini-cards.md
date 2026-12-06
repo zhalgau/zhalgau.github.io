@@ -225,6 +225,84 @@ No text, no letters, no numbers, no banners with writing.
 
 ---
 
+# Четвёртая пачка (с 06.12)
+
+Третья принята: cast-3, medeu, astana, aul, toi. В aul вместо Мейрама
+вышел Асқар, в toi Тимур похож на Асқара — для этих сцен не страшно.
+**Совет:** в сценах, где есть Тимур, пиши в промпте «TIMUR (27, adult,
+far left on the first sheet)», чтобы Gemini не путал его с подростком.
+
+## 11. DOMBRA — Нұрлан аға учит Тимура (3.2)
+
+- **Файл:** `dombra.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `qonaqta.png` (тот же дом).
+
+```
+Use the characters exactly as on the attached character sheets; the room is the same as in the attached finished scene. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red; mid-century storybook feel. Aspect ratio 4:3, landscape.
+
+A summer evening in the neighbours' house, the window open onto the garden with green apple trees and golden light. NURLAN AGA (grey hair, grey moustache, grey cardigan) sits on a floor cushion and shows how to hold a dombra: a pear-shaped wooden body, long fretted neck, only two strings and two pegs. Opposite him TIMUR (27, adult, far left on the first sheet: short dark-brown hair, grey sweater, beige trousers) holds a second dombra awkwardly and concentrates hard, tongue slightly out. AKTOS the grey striped cat watches from the windowsill. A low table with tea bowls and a teapot.
+
+Only Nurlan aga and Timur. No text, no letters, no numbers.
+```
+
+## 12. CHARYN — поездка на Чарын (1.7, лето)
+
+- **Файл:** `charyn.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`.
+
+```
+Use the characters exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+Early summer morning at the Charyn Canyon in Kazakhstan: a deep canyon of red-orange and ochre rock towers and walls ("Valley of Castles"), a narrow path along the bottom, a thin green strip of trees and a turquoise river at the far end, clear blue sky.
+
+- An old silver car is parked at the edge at the top; MEIRAM (ochre hoodie) leans on it, spinning the car keys and grinning.
+- TIMUR (27, adult, far left on the first sheet, navy jacket open, backpack) stands at the edge, looking down into the canyon in amazement.
+- AIGUL and DANIYAR (glasses) take a selfie together with the canyon behind them.
+
+No text, no letters, no numbers, no signs, no licence plates.
+```
+
+## 13. ASKAR-ROOM — комната Асқара (1.8)
+
+- **Файл:** `askar-room.png`, 4:3.
+- **Приложить:** `cast-2.png`.
+
+```
+Use ASKAR (14, the boy in the turquoise sweater on the attached sheet) and AKTOS (the grey striped cat) exactly as on the sheet. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A small, cosy, slightly messy teenage boy's room in a private house: a desk with schoolbooks and exercise books, a school backpack thrown on the floor, a felt rug with red-ochre-turquoise ornament on the floor, a narrow bed, a football in the corner. A window looks out onto a garden with apple trees and a bench between them. ASKAR is on his knees, looking under the bed for something (a lost key), holding a phone torch. AKTOS sits on the desk, looking down at him; a small key lies right next to the cat's paw on the desk.
+
+No text, no letters, no numbers, no posters with writing.
+```
+
+## 14. AIRPORT — Тимур и попутчик (0.10)
+
+- **Файл:** `airport.png`, 4:3.
+- **Приложить:** `cast-1.png`.
+
+```
+Use only TIMUR (27, adult, far left on the attached sheet: short dark-brown hair, navy quilted jacket, backpack) exactly as on the sheet; the other passenger is a stranger. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+An autumn evening in the departure hall of Almaty airport: big windows, a plane at the gate outside, the mountains faint in the dusk. TIMUR sits on a row of seats with his backpack and a small paper textbook on his knees. Next to him a friendly older Kazakh man (about 55, grey hair, a warm coat, a small carry-on suitcase) turns to him and points to a small coffee kiosk not far away. Departure boards are blank coloured panels.
+
+No text, no letters, no numbers, no logos, no flight numbers.
+```
+
+## 15. CLINIC — запись к врачу (3.7)
+
+- **Файл:** `clinic.png`, 4:3.
+- **Приложить:** `cast-1.png`.
+
+```
+Use only TIMUR (27, adult, far left on the attached sheet) exactly as on the sheet; the receptionist is a stranger. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+A bright, clean city outpatient clinic in Almaty in summer: a reception desk, a plant, a row of chairs with a few waiting people far behind, a corridor with doors. TIMUR (light shirt, no jacket, backpack) stands at the reception desk holding his phone and a passport-like document, a little nervous. Behind the desk a calm Kazakh receptionist, about 40, in a light-blue medical tunic, looks at her computer screen (blank) and holds up a pen as if asking "which day?". A blank calendar on the wall with coloured squares only.
+
+No text, no letters, no numbers, no signs, no logos.
+```
+
+---
+
 ## Поправки (в том же чате)
 
 - **Лицо не похоже:** `Make [TIMUR] look exactly like on the attached
