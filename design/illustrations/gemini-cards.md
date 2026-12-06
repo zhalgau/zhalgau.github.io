@@ -127,6 +127,104 @@ No text, no letters, no numbers.
 
 ---
 
+# Третья пачка (с 06.12)
+
+Вторая пачка принята целиком: map, almaty-walk, dlg-meet, dlg-taxi,
+nauryz (исходники `.jpg`, Gemini отдаёт `.jfif` — это тот же JPEG,
+просто переименуй). Порядок третьей: сначала **CAST-3** — без неё нельзя
+рисовать аул и Астану.
+
+## 6. CAST-3 — Сәуле и люди аула
+
+- **Файл:** `cast-3.png`, 3:2.
+- **Приложить:** `cast-2.png` (стиль и семья Мейрама).
+
+```
+Third character reference sheet in exactly the same style as the attached sheet: warm flat illustration with subtle grain, clean charcoal outlines, plain cream background (#F6EFE4), one row, full body, three-quarter view, soft floor shadow, no scenery, no text, no names, no labels. Aspect ratio 3:2. From left to right:
+
+1. SAULE — 25, Kazakh woman, a journalist in Astana, the eldest daughter of the family on the attached sheet (she resembles her mother a little). Slim, medium height. Black hair in a long ponytail, dark eyes, light-brown skin. Long dark-turquoise wool coat open over a cream turtleneck, black trousers, black ankle boots, a reporter's notebook and a phone in her hand. Smart, lively look.
+
+2. ATA — about 70, Kazakh grandfather, a horse herder in a village in the foothills, father of the man with the dombra on the attached sheet. Lean, weathered, sun-tanned face with deep lines, short white beard, kind narrow eyes. A dark quilted sleeveless jacket over a checked shirt, dark trousers tucked into tall leather riding boots, a black-and-white felt kalpak hat. A horse whip (qamshy) in his hand.
+
+3. AZHE — about 68, Kazakh grandmother, his wife. Short and round, very warm smile. A white headscarf tied at the back, a long dark-green dress with a sleeveless velvet waistcoat with a golden ornament, a string of beads. Holds a small wooden bowl.
+
+4. ERLAN — about 45, Kazakh fisherman from the same village. Sturdy, broad, short black hair with a little grey, short black moustache, sunburnt. A khaki fishing vest over a grey long-sleeve top, rubber boots, a small fishing net over one shoulder.
+
+5. AKERKE — 19, Erlan's daughter, an art student who paints. Slim, black hair in a loose braid, freckles, dark eyes. A loose ochre linen shirt with rolled sleeves and paint stains, light jeans, canvas sneakers, a small sketchbook and a brush.
+
+Keep these faces and clothes in every later image.
+```
+
+## 7. MEDEU — каток в горах (1.4)
+
+- **Файл:** `medeu.png`, 4:3.
+- **Приложить:** `cast-1.png`.
+
+```
+Use the characters exactly as on the attached character sheet (faces, hair, glasses). Draw in the same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red; mid-century storybook feel. Aspect ratio 4:3, landscape.
+
+A sunny winter day at the big open-air ice rink high in the mountains above Almaty: a wide oval of ice in a valley, steep snowy slopes with dark spruce trees all around, a dam wall high behind the rink, bright blue sky. Many small skaters in the background.
+
+- AIGUL and DANIYAR skate together holding hands in the middle; Aigul laughs, Daniyar wobbles a bit and tries to keep his balance. Winter clothes over their usual colours: Aigul in a camel coat with a turquoise knitted hat and scarf, Daniyar in a green knitted hat and a dark down jacket, his glasses slightly fogged.
+- TIMUR and ASEL are NOT in this picture.
+
+No text, no letters, no numbers, no logos, no signs.
+```
+
+## 8. ASTANA — Тимур у Бәйтерека с Сәуле (2.3)
+
+- **Файл:** `astana.png`, 4:3.
+- **Приложить:** `cast-1.png` и `cast-3.png` (после того как она готова).
+
+```
+Use the characters exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+Astana in late April: a wide pedestrian boulevard with young trees and fountains, wide sky, a cool wind. In the background the Baiterek tower: a tall white lattice tower like a stylised tree, holding a big golden glass sphere at the top. Modern glass buildings far away.
+
+- TIMUR (navy jacket, backpack) looks up at the tower with his mouth slightly open, holding his phone to take a photo.
+- SAULE (dark-turquoise coat, ponytail) stands next to him, laughing and pointing up at the golden sphere, explaining something.
+
+Only Timur and Saule. No text, no letters, no numbers, no logos.
+```
+
+## 9. AUL — лето у ата и әже (3.8)
+
+- **Файл:** `aul.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`, `cast-3.png`.
+
+```
+Use the characters exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+Summer evening in a small Kazakh village by a mountain lake in the foothills: a few one-storey houses with flat roofs and fences, a white yurt standing in the meadow next to the grandparents' house, horses grazing, the calm turquoise lake behind, golden steppe grass and blue mountains far away. Warm low sun.
+
+- ATA stands by the horses, holding one by the bridle, showing it to TIMUR, who carefully reaches out to touch the horse's neck.
+- MEIRAM sits on the fence and laughs.
+- AZHE comes out of the yurt with a bowl and a teapot.
+- ERLAN walks up from the lake with a string of fish; AKERKE sits on a rock by the water with her sketchbook, painting the lake.
+
+No text, no letters, no numbers.
+```
+
+## 10. TOI — свадьба Айгүл и Данияра
+
+- **Файл:** `toi.png`, 4:3.
+- **Приложить:** `cast-1.png`, `cast-2.png`.
+
+```
+Use the characters exactly as on the attached character sheets. Same style: warm flat illustration with subtle grain, clean charcoal outlines, cream, turquoise, ochre, apple green, felt red. Aspect ratio 4:3, landscape.
+
+Late summer evening, a Kazakh wedding (toi) in a big restaurant hall decorated with flowers and felt ornaments, long tables with food, warm lights, many guests in the background.
+
+- AIGUL, the bride, in a long white dress and a tall traditional bridal headdress (saukele) with a light veil, and DANIYAR, the groom, in a dark suit with a velvet waistcoat with a golden ornament (glasses as always), stand in the middle, smiling.
+- NURLAN AGA stands in front of them with both palms raised and open, giving a blessing (bata); GULNAR APAI next to him.
+- TIMUR and ASEL stand together at the side in festive clothes (Timur in a dark suit, Asel in a mustard-ochre dress), both with palms open; Asel glances at Timur.
+- MEIRAM and ASKAR in white shirts at the side.
+
+No text, no letters, no numbers, no banners with writing.
+```
+
+---
+
 ## Поправки (в том же чате)
 
 - **Лицо не похоже:** `Make [TIMUR] look exactly like on the attached
