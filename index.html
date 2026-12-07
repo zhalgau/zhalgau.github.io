@@ -956,7 +956,7 @@
   .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:var(--r-sm); padding:7px 14px; font-size:0.84rem; font-weight:700;}
   .upd-bar .upd-x{background:none; border:none; color:#fff; opacity:.75; font-size:1.2rem; line-height:1; padding:4px 8px;}
   body.has-update{padding-bottom:72px;}
-  @media (min-width:1024px){
+  @media (min-width:1024px), (min-width:760px) and (min-device-height:440px){
     :root{--side-w:272px; --side-rail:64px; --words-w:288px; --read-w:680px; --z5-gap:32px;}
     body{--side-bg:color-mix(in srgb, var(--bg) 94%, var(--ink)); --side-current:var(--negiz-tint);
       padding-left:var(--side-w);}
@@ -1163,7 +1163,7 @@
   }
   /* 1024–1279: рядом с панелью шапке главной тесно для двух колонок —
      демо уходит под текст. */
-  @media (min-width:1024px) and (max-width:1279px){
+  @media (min-width:1024px) and (max-width:1279px), (min-width:760px) and (max-width:1023px) and (min-device-height:440px){
     #home.active{grid-template-columns:minmax(0,1fr);}
     .hero-demo{grid-column:1; grid-row:2; max-width:440px; margin:6px 0 0;}
     .hero-rest{grid-row:3;}
@@ -1244,7 +1244,7 @@
   .cheat-rule{background:none; border:none; padding:4px 0; color:var(--negiz-ink); font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer;}
   body.cheat-on main, body.cheat-on .topic-screen{padding-bottom:calc(var(--cheat-h,0px) + 24px);}
   @media (prefers-reduced-motion:reduce){ .cheat{transition:none;} }
-  @media (min-width:1024px){
+  @media (min-width:1024px), (min-width:760px) and (min-device-height:440px){
     .cheat{left:auto; top:0; right:0; bottom:0; width:min(380px, 36vw); max-height:none; border-radius:0;
       border-left:1px solid var(--line); box-shadow:-8px 0 28px rgba(0,0,0,0.14); transform:translateX(105%);}
     .cheat.open{transform:translateX(0);}
@@ -1267,6 +1267,44 @@
   .words-col .cheat.cheat-incol table{font-size:0.8rem; display:block; overflow-x:auto; scrollbar-width:thin;}
   .words-col .cheat.cheat-incol th{font-size:0.6rem; letter-spacing:0; padding-right:4px; hyphens:auto; -webkit-hyphens:auto;}
   .words-col .cheat.cheat-incol td{padding:5px 5px 5px 0;}
+  /* ---------- ПЛАНШЕТ (760–1023): две колонки ----------
+     Каркас тот же, что на ноутбуке, но панель уже, а третьей колонки нет:
+     слова остаются в уроке, шпаргалка открывается кнопкой поверх него.
+     min-device-height отсекает телефон боком и, в отличие от min-height,
+     не меняется, когда открывается экранная клавиатура. */
+  @media (min-width:760px) and (max-width:1023px) and (min-device-height:440px){
+    :root{--side-w:220px; --z5-gap:20px;}
+    .side-head{padding:10px 10px 6px 14px;}
+    .side-foot{position:static;}
+    .side-foot [data-sideact="colors"], .kbd-note{display:none;}
+    body.cheat-on{padding-right:0;}
+    .cheat{width:min(360px, 60vw);}
+    .today{gap:12px;}
+    .tcard{padding:16px;}
+    .finish{flex-wrap:wrap;}
+  }
+  /* Низкий экран: шапка темы не должна съедать урок. */
+  @media (min-width:760px) and (max-width:1023px) and (min-device-height:440px) and (max-height:600px){
+    .topic-topbar{padding-top:10px;}
+    .topic-header{margin:2px 0 0;}
+    .topic-header .marker{height:24px;}
+    .topic-header h2{font-size:1.35rem;}
+    .topic-subtitle{font-size:0.86rem; margin:2px 0 4px;}
+    .subnav{margin:4px 0 14px; padding-top:2px;}
+    html body .topic-screen .subnav .subnav-btn{padding:7px 10px 8px;}
+    #home.home-today.active, #home.active{padding-top:12px;}
+    .today-wrap h1{font-size:1.4rem;}
+    .today-sub{margin-bottom:12px !important;}
+    .cheat-head{padding-top:10px;}
+    .stage-card{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:6px 10px; margin-bottom:6px;}
+    .stage-steps{gap:4px;}
+    .stage-step{font-size:0.7rem; padding:1px 8px;}
+    .stage-hint{flex:1 1 220px; margin:0; font-size:0.74rem; line-height:1.35;}
+    .stage-card .btn{margin-top:0;}
+    .hero h1{font-size:1.5rem;}
+    .hero-main{padding-top:0;}
+  }
+
   /* ---------- K4 · ступени темы и «Участвовать» ----------
      Ступени (по образцу Z2 португальского курса): Узнаю — задания решены;
      Собираю — плюс диалог сыгран в «Участвовать» без «Показать ответ» (банк
@@ -1374,7 +1412,7 @@
 <script>
 /* Версия сборки: пишет tools/stamp-version.js (хук pre-commit), руками не править.
    Сверяется с version.json на сервере — так приложение узнаёт, что вышла новая. */
-var APP_VERSION = "2026-12-06.11";
+var APP_VERSION = "2026-12-07.2";
 </script>
 
 <script>
@@ -11446,7 +11484,7 @@ var APP_VERSION = "2026-12-06.11";
     var pane = el.closest(".pane-quiz");
     if(!pane) return;
     e.preventDefault();
-    if(isLaptop()){ var cb = pane.querySelector(".btn-check"); if(cb) cb.click(); return; }
+    if(isKeyboardLaptop()){ var cb = pane.querySelector(".btn-check"); if(cb) cb.click(); return; }
     var fields = Array.prototype.slice.call(pane.querySelectorAll("input.blank"));
     var next = fields[fields.indexOf(el) + 1];
     if(next){ next.focus(); }
@@ -11893,8 +11931,11 @@ var APP_VERSION = "2026-12-06.11";
      базе, показ — только в @media ≥1024), а рисуется только на ноутбуке. */
 
   var SIDE_KEY = "kkSideV1";
-  var mqLap = window.matchMedia("(min-width:1024px)");
+  var mqLap = window.matchMedia("(min-width:1024px), (min-width:760px) and (min-device-height:440px)");
   function isLaptop(){ return mqLap.matches; }
+  // Планшет получает раскладку ноутбука, но не его клавиатуру: без автофокуса
+  // (иначе выскакивает экранная) и с Enter «к следующему полю».
+  function isKeyboardLaptop(){ return window.matchMedia("(min-width:1024px)").matches; }
   var sideMin = false;
   try{ sideMin = localStorage.getItem(SIDE_KEY) === "min"; }catch(e){}
   var sideOpen = {};          // блок → раскрыт ли; пока не трогали — раскрыт блок текущей темы
@@ -12692,7 +12733,7 @@ var APP_VERSION = "2026-12-06.11";
     hintSt(inp).bank = true;
     wrap.querySelectorAll(".wbank-chip").forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
     // На телефоне фокус открыл бы клавиатуру поверх банка — только с мышью.
-    if(isLaptop()){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+    if(isKeyboardLaptop()){ try{ inp.focus({preventScroll:true}); }catch(e){} }
   }
   function dropBank(inp){
     var st = HINT.get(inp);
