@@ -1,11 +1,14 @@
 {
-  // Статический сайт на Cloudflare Workers (kazakh.skilledu.workers.dev).
-  // Сборки нет — Worker-скрипта тоже: раздаются только файлы из репозитория,
-  // поэтому поле "main" не нужно.
-  "name": "kazakh",
-  "compatibility_date": "2026-09-28",
+  // Курс «Жалғау» на Cloudflare Workers: https://kz.simexio.com
+  // Сборки нет — Worker-скрипта тоже: раздаются только файлы из корня репозитория,
+  // поэтому поле "main" не нужно. Выкладка: `wrangler deploy` из этой папки.
+  "name": "kz",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "kz.simexio.com", "custom_domain": true }
+  ],
   "assets": {
-    // Корень репозитория; что не отдавать наружу — перечислено в .assetsignore
+    // Корень репозитория; что наружу — белый список в .assetsignore
     "directory": "./"
   }
 }
