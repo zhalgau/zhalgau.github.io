@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Курс переехал · Жалғау</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://zhalgau.github.io/">
+<link rel="canonical" href="https://kz.simexio.com/">
 <meta property="og:title" content="Жалғау — как устроен казахский">
-<meta property="og:url" content="https://zhalgau.github.io/">
-<meta property="og:image" content="https://zhalgau.github.io/assets/og-image.png">
+<meta property="og:url" content="https://kz.simexio.com/">
+<meta property="og:image" content="https://kz.simexio.com/assets/og-image.png">
 <style>
   body{margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
        font-family:system-ui,sans-serif; background:#F2F5F7; color:#16202C; padding:16px; box-sizing:border-box;}
@@ -19,19 +19,20 @@
 </head>
 <body>
 <main>
-  <h1 style="font-size:1.3rem">Курс переехал</h1>
-  <p>Новый адрес: <a id="go" href="https://zhalgau.github.io/">zhalgau.github.io</a>. Сейчас откроется сам, ваш прогресс переедет вместе с вами.</p>
-  <p style="font-size:0.85rem; opacity:0.75">Если курс стоял на экране телефона как приложение, удалите старую иконку и установите заново с нового адреса.</p>
+  <h1 style="font-size:1.3rem">Курс переехал · <span lang="kk">Курс көшті</span></h1>
+  <p>Новый адрес: <a id="go" href="https://kz.simexio.com/">kz.simexio.com</a>. Сейчас откроется сам, ваш прогресс переедет вместе с вами. Если не открылось — нажмите на ссылку.</p>
+  <p lang="en" style="font-size:0.9rem">The course has moved to <a id="go2" href="https://kz.simexio.com/">kz.simexio.com</a>. You will be redirected automatically and your progress will be carried over.</p>
+  <p style="font-size:0.85rem; opacity:0.75">Если курс стоял на экране телефона как приложение, удалите старую иконку и установите заново с нового адреса. / If you installed it to your home screen, remove the old icon and install again from the new address.</p>
 </main>
 <script>
-/* Заглушка старого адреса stanislavsidorovich.github.io/Kazakh-grammar/.
+/* Заглушка старого адреса zhalgau.github.io (раньше — stanislavsidorovich.github.io/Kazakh-grammar/).
    Прогресс в localStorage привязан к адресу, поэтому забираем ключи kk*
    отсюда и передаём на новый адрес во фрагменте #import=… — после #
    ничего не уходит на сервер. Новый адрес берёт только те ключи, которых
    у него ещё нет. Старый service worker снимаем, иначе офлайн-кэш
    продолжит показывать прежнюю версию курса вместо этой страницы. */
 (function(){
-  var target = "https://zhalgau.github.io/";
+  var target = "https://kz.simexio.com/";
   var data = {}, n = 0;
   try{
     for(var i = 0; i < localStorage.length; i++){
@@ -44,6 +45,7 @@
     target += "#import=" + encodeURIComponent(b64);
   }
   document.getElementById("go").href = target;
+  document.getElementById("go2").href = target;
 
   var jobs = [];
   try{
